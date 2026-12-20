@@ -2101,6 +2101,133 @@ html[lang=fa] .speech-note{direction:rtl}
  @keyframes sound-bars{from{transform:scaleY(.5)}to{transform:scaleY(1.1)}}
 }
 @media print{.pair-nav,.listen-de,.mini-options,.pair-launch{display:none}}
+
+/* One-click mute and a small mixer */
+.sound-box{display:flex;align-items:center}
+#top #sound-toggle{border-radius:13px 0 0 13px;width:37px;border-inline-end:0}
+#top #sound-menu{display:grid;place-items:center;min-height:44px;width:26px;padding:0;border:1px solid var(--line);border-radius:0 13px 13px 0;color:var(--violet-dark);background:var(--surface);cursor:pointer}
+#top #sound-menu:hover,#top #sound-menu[aria-expanded=true]{background:var(--tint)}
+#sound-menu[aria-expanded=true] svg{transform:rotate(180deg)}
+#sound-panel{position:fixed;z-index:40;width:min(304px,100vw - 16px);max-height:calc(100dvh - 82px);overflow:auto;border:1px solid var(--line);border-radius:22px;padding:14px 18px 18px;color:var(--ink);background:var(--surface);box-shadow:0 16px 54px #14102830,0 3px 8px #14102812;transform-origin:top center}
+html[lang=fa] #sound-panel{direction:rtl}
+.mix-head,.mix-style{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mix-head label,.mix-head output{font-size:.9rem;font-weight:600}
+.mix-style{margin:12px 0 17px}
+#sound-panel button{cursor:pointer;color:var(--ink);background:none;border:0;border-radius:12px;font-weight:600}
+#sound-panel #sound-close{font:400 1.5rem/1 sans-serif;width:36px;height:36px;background:var(--paper)}
+#sound-panel [data-tone]{border:1px solid var(--line);flex:1;padding:12px 3px}
+#sound-panel [data-tone][aria-pressed=true]{color:var(--violet-dark);background:var(--tint);box-shadow:inset 0 0 0 2px currentColor}
+.mix-style svg{display:block;width:32px;stroke:currentColor;stroke-width:3;stroke-linecap:round;margin:0 auto 6px}
+#mix-level{padding:0;width:100%;margin:0 0 10px;accent-color:var(--violet-dark);cursor:pointer;height:36px}
+#sound-panel #sound-preview{width:100%;background:var(--ink);color:var(--surface);min-height:44px}
+#sound-example{font-size:.92rem;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:11px;width:100%;padding:8px 10px;color:var(--ink);background:var(--paper)}
+#sound-wave{display:block;width:100%;margin:9px auto;stroke:var(--violet-dark);stroke-linecap:round;stroke-width:3}
+#sound-wave path:last-child{opacity:0;stroke:var(--ink);stroke-width:2}
+@media(max-width:540px){#top #sound-toggle{min-width:28px;width:31px;height:42px;padding:3px}#top #sound-menu{min-height:42px;width:24px}}
+@media(max-width:350px){#top #sound-toggle{width:28px}#top .review-link{width:29px;min-width:29px}}
+/* The Spree */
+main .hero.journey{box-shadow:0 8px 26px -16px #2b143a55;isolation:isolate}
+main .journey .hero-copy{padding-block:clamp(28px,3.8vw,56px)}
+main .journey .hero-copy p{font-size:clamp(1rem,1.35vw,1.14rem);line-height:1.55}
+main .journey .hero-copy .btn{min-height:49px;padding-inline:20px;box-shadow:0 3px 0 #36193138}
+.scenesky .craters{opacity:0}
+html[data-theme=dark] .scenesky .craters{opacity:.35}
+html[data-theme=dark] .swifts{stroke:#30254b}
+html[data-theme=dark]{--blue-hour:#11183e;--gold-hour:#e28495;--blush:#51498b}
+main .quick-trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 32px}
+main .quick-trips button{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:13px clamp(12px,1.7vw,22px);background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:18px;text-decoration:none;text-align:start;font-size:1rem;font-weight:650;line-height:1.35;cursor:pointer}
+main .quick-trips button{margin:0}
+.quick-trips .arrow{margin-inline-start:auto}
+.quick-trips .trip-art{width:43px;flex:none}
+@media(min-width:781px){
+ html main .journey>.scenesky.panorama,html[lang=fa] main .journey>.scenesky.panorama{mask-image:linear-gradient(90deg,transparent 4%,#000 31%)}
+}
+main .quick-trips button svg:last-child:not(.trip-art){display:block;width:20px;margin-inline-start:auto;flex:none}
+main .quick-trips button:hover{border-color:var(--control-line);box-shadow:0 5px 16px #1f113c0d}
+main .pair-body,main .workbook .sheet{box-shadow:0 12px 36px -24px #29164033}
+main .sample-wrap{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--route2) 12%,var(--surface)),transparent 75%),color-mix(in srgb,var(--route2) 5%,var(--surface))}
+main .switch-pair{box-shadow:0 6px 16px -10px #15233b52}
+@media(max-width:860px){main .quick-trips{gap:7px}main .quick-trips button{gap:8px;font-size:.92rem;padding:10px}}
+@media(max-width:640px){
+ main .quick-trips{margin:10px 0 24px}
+ main .quick-trips button{flex-direction:column;text-align:center;padding:11px 5px 12px;gap:5px;font-size:.83rem;border-radius:15px;text-wrap:balance}
+ html main .quick-trips button .arrow{display:none!important}
+ .quick-trips .trip-art{height:34px;width:38px}
+ main .journey .hero-copy .btn{padding-inline:13px;min-height:45px}
+}
+/* Practice */
+main .sheet:has(.practice-body) .sheet-head{padding:11px clamp(18px,2.4vw,36px);font-weight:600}
+main .practice-body{padding:clamp(18px,2.4vw,36px);padding-top:22px}
+.practice-title{display:flex;align-items:center;gap:12px 20px;justify-content:space-between}
+main .practice-title h1{font-size:clamp(1.85rem,3vw,2.85rem);line-height:1.16;margin:0;text-wrap:balance}
+html[lang=fa] main .practice-title h1{font-size:clamp(1.54rem,2.6vw,2.45rem);line-height:1.45}
+.practice-body .proof-strip{margin:0;padding:0;gap:10px;background:none;color:var(--branch);font-size:.82rem;flex:none}
+.practice-body .proof-strip .fritz{width:59px}
+.practice-body .proof-line{margin-top:5px}
+.practice-body .proof-line:before{height:3px;top:calc(50% - 1.5px);background:color-mix(in srgb,var(--branch) 40%,var(--surface))}
+.practice-body .proof-line i{border-color:var(--branch);width:22px;height:22px}
+.practice-body .proof-line .lit{background:var(--branch)}
+.practice-body .proof-strip bdi{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+main .practice-body>.sub{margin:3px 0 10px}
+main .practice-body .lesson{margin:0 0 12px;padding:0;background:transparent}
+main .practice-body .lesson summary{display:list-item;padding:6px 0;width:fit-content;color:var(--violet-dark);font-weight:650;cursor:pointer}
+main .practice-body .question-block{padding:20px 24px;margin:14px 0 16px;background:color-mix(in srgb,var(--branch) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--branch) 19%,var(--surface));border-inline-start:5px solid var(--branch)}
+main .practice-body .question-block .meta{font-weight:600;color:var(--branch);font-size:.91rem}
+main .practice-body .question{font:400 clamp(1.45rem,2.4vw,2.25rem)/1.44 Georgia,serif;letter-spacing:-.018em;text-align:left;direction:ltr;overflow-wrap:anywhere}
+main .practice-body .question-cue{letter-spacing:0;font:600 .94rem/1.5 'Segoe UI',sans-serif}
+.practice-body .filled-gap{background:var(--route2);color:var(--surface);border-radius:8px;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+main #answer-form #answer{border-radius:13px;padding:12px 15px;min-height:53px;font-size:1.17rem;line-height:1.4;background:var(--surface);caret-color:var(--violet-dark)}
+main #answer-form #answer:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 16%,transparent);border-color:var(--violet-dark);outline:1px solid var(--violet-dark)}
+main #answer-form .key{background:var(--paper);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 0 var(--line);border-radius:9px;min-width:38px;font-size:1.02rem}
+main #answer-form .key:hover{background:var(--tint)}
+main #answer-form .btn.quiet,main .exercise-end .btn.quiet{box-shadow:none}
+main #answer-form .actions{gap:10px;margin-top:16px;scroll-margin-bottom:20px}
+main #answer-form .actions>.btn:first-child{min-width:164px}
+main #answer-form:has(>#feedback.feedback) :is(.field-label,#answer[readonly],.options[disabled]){display:none}
+main #answer-form #feedback.feedback{margin:12px 0;padding:18px 22px;scroll-margin-block:14px;outline:none}
+main #answer-form #feedback.feedback:focus-visible{outline:2px solid var(--control-line)}
+main #answer-form #feedback .answer{font-size:1.12rem;line-height:1.5}
+main #answer-form #feedback.success h3{color:var(--route2)}
+main #answer-form #feedback.feedback:focus-visible{outline-color:var(--ink);outline-width:1px}
+main #answer-form #feedback.success p:has(>span[lang=de]:only-child){display:none}
+main #answer-form .option:has(:checked){background:var(--tint);border-color:var(--violet-dark);box-shadow:inset 0 0 0 1px var(--violet-dark)}
+main .practice-body .exercise-end{margin-top:22px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
+@media(max-width:1000px){
+ .practice-title{flex-wrap:wrap}
+ main .practice-title h1{font-size:1.85rem}
+}
+@media(max-width:700px){
+ main .practice-body{padding:15px}
+ .practice-title{display:block}
+ main .practice-title h1{font-size:1.72rem}
+ .practice-body .proof-strip{margin:5px 0 2px;font-size:.78rem}
+ .practice-body .proof-strip .fritz{display:none}
+ .practice-body .proof-strip>div{display:flex;align-items:center;gap:12px}
+ .practice-body .proof-line{flex:1;margin:0;max-width:145px}
+ .practice-body .proof-line i{height:19px;width:19px;font-size:.71rem}
+ main .practice-body>.sub{font-size:.91rem;line-height:1.5;margin:9px 0 2px}
+ main .practice-body .lesson{margin-bottom:4px}
+ main .practice-body .question-block{padding:14px;margin:9px 0 12px}
+ main .practice-body .question-block .meta{font-size:.82rem}
+ main #answer-form #feedback.feedback{padding:14px}
+ main #answer-form .keyboard{flex-wrap:wrap;gap:5px}
+ main #answer-form .key{min-width:0;width:clamp(28px,9vw,38px);padding:0}
+ main #answer-form .actions{gap:8px}
+ main #answer-form .actions>.btn:first-child{min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .swifts{animation:drift-in 3.8s ease-out both}
+ .ferry{animation:drift-in 4.6s cubic-bezier(.16,.68,.38,1) both}
+ .scenesky .craters{transition:opacity .55s}
+ main .quick-trips button,main .key,main .option,#sound-panel button{transition:transform .18s ease-out,box-shadow .18s ease-out,border-color .16s,background-color .16s}
+ .quick-trips .trip-art{transition:translate .24s cubic-bezier(.2,.8,.2,1.3),rotate .24s ease}
+ .quick-trips button:hover .trip-art{translate:0 -3px;rotate:-6deg}
+ main .quick-trips button:active,main #answer-form .key:active,#sound-panel button:active{transform:scale(.97)}
+ .filled-gap{animation:stamp-word .32s ease-out}
+ @keyframes stamp-word{from{box-shadow:0 0 0 7px color-mix(in srgb,var(--route2) 24%,transparent)}to{box-shadow:0 0 0 0 transparent}}
+ @keyframes drift-in{from{transform:translateX(-73px)}to{transform:none}}
+}
+@media print{.sound-box,.quick-trips{display:none!important}}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -2682,10 +2809,7 @@ function home() {
 <div class="hero-copy"><div class="route-sign" dir="ltr"><i></i> BERLIN LINES <span> A1 — B2 </span></div>
 <h1>German,<span>one stop at a time.</span></h1>
 <p>${introSentence()}</p>
-<div class="actions">${homeActions}</div><div class="links-row"><button data-pair="open" class="pair-launch">${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>Sentence Atlas ${iconArrow}</button></div>
-</div>
-${skyline()}
-</section>
+<div class="actions">${homeActions}</div></div>${skyline()}</section><div class="quick-trips"><button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}Sentence Atlas ${iconArrow}</button></div>
 ${sceneLab()}${lineMap()}<section class="studio" aria-label="Sentence Atlas">
 <div class="station-head"><h2>Sentence Atlas</h2><select id="station" aria-label="Choose a situation">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">Next situation</button></div>
@@ -3054,17 +3178,17 @@ function exercise() {
   const tools = awaiting ? `<button type="submit" class="btn">Check answer ${iconArrow}</button>` : button(current.disputed ? 'Try a replacement' : pausedHint ? 'Pause this topic' : 'Next question','next',{arrow:true});
   return `<div class="workbook">${rail(session.level)}<section class="sheet">
     <div class="sheet-head" data-line="${session.level}"><span>${session.level} · ${test ? (session.mode === 'diagnostic' ? 'Placement' : 'Checkpoint') : review ? 'Spaced review' : 'Unit '+unit.id.split('.')[1]}</span><span>Question ${count}${test || session.mode === 'target' ? '' : ` of about ${session.limit}`}</span></div>
-    <div class="sheet-body">${test?"":proofStrip(skill)}<h1>${esc(title)}</h1>
+    <div class="sheet-body practice-body" data-line="${session.level}"><div class="practice-title"><h1>${esc(title)}</h1>${test?"":proofStrip(skill)}</div>
     ${!test && !review ? `<p class="sub">${esc(unit.goal)}</p><details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>How do I build this?</summary>
       <p><strong>${esc(skill.title)}</strong> · ${esc(skill.rule)}</p>${lesson(skill,item)}</details>` : ''}
     ${session.routeHint ? `<p class="meta small-top">${esc(session.routeHint)}</p>` : ''}
     ${current.delayed?'<p class="meta small-top">Delayed recall · You have seen this prompt before.</p>':!current.fresh ? '<p class="meta small-top">Repeat practice · This question has already appeared.</p>' : ''}
     <div class="question-block">
       <p class="meta">${instruction}</p>
-      <p class="question" lang="de" id="question">${!test&&awaiting&&item.kind==="gap"?esc(prompt).replaceAll("___",'<span class="live-gap">___</span>'):esc(prompt)}${note ? `<span class="question-cue">${esc(note[1])}</span>` : ''}</p>
+      <p class="question" lang="de" id="question">${!test&&awaiting&&item.kind==="gap"?esc(prompt).replaceAll("___",'<span class="live-gap">___</span>'):completedPrompt(prompt,current,item,esc)}${note ? `<span class="question-cue">${esc(note[1])}</span>` : ''}</p>
     </div>
     <form id="answer-form">
-      ${answerInput(current,item)}<p id="form-error" class="error-text" role="status"></p>
+      ${answerInput(current,item)}${!awaiting?feedback(current,skill,item):""}<p id="form-error" class="error-text" role="status"></p>
       <div class="actions">
         ${tools}
         ${!test && !current.result && !current.hint ? button('Hint','hint',{style:'secondary'}) : ''}
@@ -3075,7 +3199,7 @@ function exercise() {
         ${pausedHint && !current.repair ? button('Keep practising','keep',{style:'secondary'}) : ''}
       </div>
     </form>
-    ${feedback(current,skill,item)}
+    ${awaiting?feedback(current,skill,item):""}
     <div class="exercise-end actions">${button('End session','end',{style:'quiet'})}${!test && !review ? button('Cheat sheet','skill-reference',{value:skill.id,style:'quiet'}) : ''}</div>
   </div></section></div>`;
 }
@@ -3264,7 +3388,7 @@ function passagePage(tabs) {
 
 function render(focus = false) {
   const pages = { home, story:storyPage, study: exercise, course, reference: referencePage, masterclass: masterclassPage, progress: progressPage, review: reviewPage, writing: writingPage, placement: placementPage };
-  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view](); if(view==="study")paintGaps();
+  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry(); if(view==="study")paintGaps();
   document.querySelectorAll('[data-nav]').forEach(control => {
     if (control.dataset.nav === (view === 'masterclass' ? 'reference' : view) && view !== 'home') control.setAttribute('aria-current','page');
     else control.removeAttribute('aria-current');
@@ -3293,7 +3417,7 @@ function showResult() {
   render();answerMoment();
   const panel = document.getElementById('feedback');
   panel?.focus({ preventScroll: true });
-  panel?.scrollIntoView({ block:'nearest' });
+  focusResponse(panel);
 }
 
 function exportState() {
@@ -3790,7 +3914,7 @@ function pickStory(){
 }
 function launchStory(){
  const n=pickStory(),r=recordFor(n);
- return `<button class="story-link" data-story="open">${r.done.length?'Continue':'Explore'} the Berlin story ${iconArrow}</button>`;
+ return `<button class="story-link" data-story="open">${tripIcon(1)}${r.done.length?'Continue':'Explore'} the Berlin story ${iconArrow}</button>`;
 }
 function turnInfo(pending){
  const ep=episodes[chapterNo],r=recordFor(chapterNo),k=pending??remaining(r)[0];
@@ -4573,8 +4697,7 @@ function home() {
 <h1>آلمانی یاد بگیرید،<span>ایستگاه به ایستگاه</span></h1>
 <p>${introSentence()}</p>
 <div class="actions">${homeActions}</div>
-<div class="links-row"><button data-pair="open" class="pair-launch">${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>اطلس جمله‌ها ${iconArrow}</button></div>
-</div>${skyline()}</section>${sceneLab()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
+</div>${skyline()}</section><div class="quick-trips"><button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}اطلس جمله‌ها ${iconArrow}</button></div>${sceneLab()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
 <div class="station-head"><h2>اطلس جمله‌ها</h2><select id="station" aria-label="انتخاب موقعیت">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">موقعیت بعدی</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -4944,17 +5067,17 @@ function exercise() {
   const tools = awaiting ? `<button type="submit" class="btn">بررسی پاسخ ${iconArrow}</button>` : button(current.disputed ? 'امتحان پرسش جایگزین' : pausedHint ? 'کنار گذاشتن موقت این موضوع' : 'پرسش بعدی','next',{arrow:true});
   return `<div class="workbook">${rail(session.level)}<section class="sheet">
     <div class="sheet-head" data-line="${session.level}"><span><bdi>${session.level}</bdi> · ${test ? (session.mode === 'diagnostic' ? 'تعیین سطح' : 'آزمون مرحله‌ای') : review ? 'مرور با فاصله' : 'بخش '+faNum(Number(unit.id.split('.')[1]))}</span><span>پرسش ${count}${test || session.mode === 'target' ? '' : ` از حدود ${session.limit}`}</span></div>
-    <div class="sheet-body">${test?"":proofStrip(skill)}<h1>${esc(title)}</h1>
+    <div class="sheet-body practice-body" data-line="${session.level}"><div class="practice-title"><h1>${esc(title)}</h1>${test?"":proofStrip(skill)}</div>
     ${!test && !review ? `<p class="sub">${esc(unit.goal)}</p><details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>این جمله را چطور بسازم؟</summary>
       <p><strong>${esc(skill.title)}</strong> · ${esc(skill.rule)}</p>${lesson(skill,item)}</details>` : ''}
     ${session.routeHint ? `<p class="meta small-top">${esc(session.routeHint)}</p>` : ''}
     ${current.delayed?'<p class="meta small-top">مرور با فاصله · این پرسش را قبلاً دیده‌اید.</p>':!current.fresh ? '<p class="meta small-top">تمرین دوباره · این پرسش قبلاً آمده است.</p>' : ''}
     <div class="question-block">
       <p class="meta">${instruction}</p>
-      <p class="question" lang="de" dir="ltr" id="question">${!test&&awaiting&&item.kind==="gap"?esc(prompt).replaceAll("___",'<span class="live-gap">___</span>'):esc(prompt)}${note ? `<span class="question-cue">${esc(note[1])}</span>` : ''}</p>
+      <p class="question" lang="de" dir="ltr" id="question">${!test&&awaiting&&item.kind==="gap"?esc(prompt).replaceAll("___",'<span class="live-gap">___</span>'):completedPrompt(prompt,current,item,esc)}${note ? `<span class="question-cue">${esc(note[1])}</span>` : ''}</p>
     </div>
     <form id="answer-form">
-      ${answerInput(current,item)}<p id="form-error" class="error-text" role="status"></p>
+      ${answerInput(current,item)}${!awaiting?feedback(current,skill,item):""}<p id="form-error" class="error-text" role="status"></p>
       <div class="actions">
         ${tools}
         ${!test && !current.result && !current.hint ? button('راهنمایی','hint',{style:'secondary'}) : ''}
@@ -4965,7 +5088,7 @@ function exercise() {
         ${pausedHint && !current.repair ? button('ادامهٔ تمرین','keep',{style:'secondary'}) : ''}
       </div>
     </form>
-    ${feedback(current,skill,item)}
+    ${awaiting?feedback(current,skill,item):""}
     <div class="exercise-end actions">${button('پایان نوبت تمرین','end',{style:'quiet'})}${!test && !review ? button('راهنمای این مبحث','skill-reference',{value:skill.id,style:'quiet'}) : ''}</div>
   </div></section></div>`;
 }
@@ -5154,7 +5277,7 @@ function passagePage(tabs) {
 
 function render(focus = false) {
   const pages = { home, story:storyPage, study: exercise, course, reference: referencePage, masterclass: masterclassPage, progress: progressPage, review: reviewPage, writing: writingPage, placement: placementPage };
-  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view](); if(view==="study")paintGaps();
+  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry(); if(view==="study")paintGaps();
   document.querySelectorAll('[data-nav]').forEach(control => {
     if (control.dataset.nav === (view === 'masterclass' ? 'reference' : view) && view !== 'home') control.setAttribute('aria-current','page');
     else control.removeAttribute('aria-current');
@@ -5183,7 +5306,7 @@ function showResult() {
   render();answerMoment();
   const panel = document.getElementById('feedback');
   panel?.focus({ preventScroll: true });
-  panel?.scrollIntoView({ block:'nearest' });
+  focusResponse(panel);
 }
 
 function exportState() {
@@ -5681,7 +5804,7 @@ function pickStory(){
 }
 function launchStory(){
  const n=pickStory(),r=recordFor(n);
- return `<button class="story-link" data-story="open">${r.done.length?'ادامهٔ داستان برلین':'داستان برلین'} ${iconArrow}</button>`;
+ return `<button class="story-link" data-story="open">${tripIcon(1)}${r.done.length?'ادامهٔ داستان برلین':'داستان برلین'} ${iconArrow}</button>`;
 }
 function turnInfo(pending){
  const ep=episodes[chapterNo],r=recordFor(chapterNo),k=pending??remaining(r)[0];
@@ -6250,6 +6373,181 @@ main.addEventListener('click',e=>{
  panel.querySelector('[role=status]').innerHTML=tryResult(editions[language].bySkill.get(id),a,(en,fa)=>language==='fa'?fa:en,escape);
 });
 
+// Chords in D major. Each strike has its own pitch, onset, decay, level and stereo position.
+const motifs={
+ stop:[[0,554,.14,.42,0]],
+ hint:[[0,440,.27,.54,-.14],[.085,554.37,.34,.51,.12]],
+ retry:[[0,369.99,.29,.62,-.09],[.104,293.66,.35,.5,.08]],
+ yes:[[0,587.33,.29,.64,-.18],[.075,880,.4,.6,.18],[.079,440,.33,.31,.06]],
+ second:[[0,587.33,.28,.59,-.18],[.07,739.99,.28,.48,.04],[.143,987.77,.36,.53,.2],[.145,493.88,.34,.26,.08]],
+ ready:[[0,293.66,.56,.47,0],[.008,587.33,.32,.6,-.22],[.084,739.99,.32,.52,-.08],[.16,880,.36,.51,.08],[.264,1174.66,.52,.45,.2],[.267,587.33,.49,.42,0]],
+ finish:[[0,293.66,.57,.53,0],[.005,440,.4,.54,-.2],[.083,587.33,.35,.52,-.13],[.168,739.99,.35,.45,.04],[.265,987.77,.37,.45,.17],[.402,587.33,.52,.47,-.16],[.406,880,.51,.4,0],[.412,1174.66,.56,.43,.18]]
+};
+function strikeBuffer(ctx,name,wood){
+ const score=motifs[name],rate=24000;
+ const length=Math.ceil((Math.max(...score.map(([at,,d])=>at+d))+.07)*rate);
+ const buffer=ctx.createBuffer(2,length,rate),l=buffer.getChannelData(0),r=buffer.getChannelData(1);
+ const tau=2*Math.PI;
+ for(const [at,f,d,level,pan] of score){
+  const n=Math.floor(d*rate),base=Math.round(at*rate);
+  const pitch=wood?f*.75:f;
+  for(let i=0;i<n;i++){
+   const t=i/rate,x=i/n;
+   const phase=tau*pitch*(t+(wood?.00039:.00009)*(1-Math.exp(-125*t)));
+   const attack=1-Math.exp(-t*(wood?780:480));
+   const tail=Math.exp(-(wood?6.6:4.7)*x)*Math.min(1,(1-x)*16);
+   const body=wood?Math.sin(phase)+.3*Math.sin(phase*3.94)*Math.exp(-14*x)+.17*Math.sin(phase*.5)*Math.exp(-9*x)
+    :.86*Math.sin(phase)+.14*Math.sin(phase*1.004)+.19*Math.sin(phase*2.002)*Math.exp(-4*x)+.12*Math.sin(phase*3.015)*Math.exp(-10*x);
+   const tap=.09*Math.sin(phase*(wood?5.86:4.32))*Math.exp(-200*t);
+   const s=(body+tap)*attack*tail*level;
+   l[base+i]+=s*(1-pan);r[base+i]+=s*(1+pan);
+  }
+ }
+ // Two short cross-channel reflections, with zero padding to let the last one decay.
+ for(let i=length-1;i>=0;i--){
+  const left=l[i]+(i>=409?r[i-409]*.1:0)+(i>=1013?l[i-1013]*.04:0);
+  const right=r[i]+(i>=557?l[i-557]*.1:0)+(i>=1137?r[i-1137]*.04:0);
+  l[i]=Math.tanh(left);r[i]=Math.tanh(right);
+ }
+ return buffer;
+}
+let soundEnabled=true,soundContext,mixer,playing,volume=55,timbre='glass';
+const cueCache=new Map();
+try{
+ soundEnabled=localStorage.getItem('berlin-chimes')!=='off';
+ const v=Number(localStorage.getItem('berlin-level'));
+ if(v>=1&&v<=100)volume=v;
+ if(localStorage.getItem('berlin-tone')==='wood')timbre='wood';
+}catch{}
+function unlockSound(){
+ if(!soundEnabled||!window.AudioContext)return;
+ try{
+  if(!soundContext){
+   soundContext=new AudioContext({latencyHint:'interactive'});
+   mixer=soundContext.createGain();mixer.gain.value=.36*volume/100;mixer.connect(soundContext.destination);
+  }
+  if(soundContext.state==='suspended'||soundContext.state==='interrupted')soundContext.resume().catch(()=>{});
+ }catch{}
+}
+function silenceCue(){
+ if(!playing)return;
+ const {source,gain}=playing,t=soundContext.currentTime;
+ gain.gain.setTargetAtTime(0,t,.005);
+ source.stop(t+.033);playing=null;
+}
+function chime(name){
+ if(!soundEnabled||document.hidden||restoring||!motifs[name])return;
+ unlockSound();
+ if(!mixer)return;
+ const ctx=soundContext,key=timbre+name;
+ if(!cueCache.has(key))cueCache.set(key,strikeBuffer(ctx,name,timbre==='wood'));
+ const source=ctx.createBufferSource(),gain=ctx.createGain();
+ source.buffer=cueCache.get(key);
+ source.connect(gain).connect(mixer);
+ source.onended=()=>{source.disconnect();gain.disconnect();if(playing?.source===source)playing=null};
+ silenceCue();
+ playing={source,gain};source.start(ctx.currentTime+.004);
+ if(!byId('sound-panel').hidden)drawSample(source.buffer,true);
+}
+function drawSample(buffer,animate){
+  const wave=byId('sound-wave');
+  const samples=buffer.getChannelData(0),step=Math.floor(samples.length/52);
+  let path='';
+  for(let i=0;i<52;i++){
+   let peak=0;
+   for(let j=i*step;j<(i+1)*step;j++)peak=Math.max(peak,Math.abs(samples[j]));
+   const h=Math.round(Math.sqrt(peak)*17)+1;
+   path+='M'+(3+5*i)+' '+(20-h)+'v'+2*h;
+  }
+  wave.firstElementChild.setAttribute('d',path);
+  wave.lastElementChild.getAnimations?.().forEach(a=>a.cancel());
+  if(animate&&!reduced.matches&&wave.lastElementChild.animate)wave.lastElementChild.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(260px)',opacity:1}],{duration:buffer.duration*1000,easing:'linear'});
+}
+function showSample(){
+ const name=byId('sound-example').value,key=timbre+name;
+ if(!cueCache.has(key)&&window.AudioBuffer){
+  const factory={createBuffer:(numberOfChannels,length,sampleRate)=>new AudioBuffer({numberOfChannels,length,sampleRate})};
+  cueCache.set(key,strikeBuffer(factory,name,timbre==='wood'));
+ }
+ if(cueCache.has(key))drawSample(cueCache.get(key),false);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceCue()});
+function soundControl(){
+ const b=byId('sound-toggle');
+ if(!b)return;
+ b.setAttribute('aria-pressed',String(soundEnabled));
+ b.setAttribute('aria-label',voice('Sound effects','جلوه‌های صوتی'));
+ b.title=soundEnabled?voice('Mute sounds','قطع صدا'):voice('Turn on sounds','روشن کردن صدا');
+ b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/>'+(soundEnabled?'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>':'<path d="m16 10 5 5m0-5-5 5"/>')+'</svg>';
+ if(!byId('sound-menu')){
+  const holder=document.createElement('div'),label=voice('Sound settings','تنظیمات صدا');
+  holder.className='sound-box';b.before(holder);holder.append(b);
+  holder.insertAdjacentHTML('beforeend',`<button id="sound-menu" type="button" aria-expanded="false" aria-label="${label}" title="${label}" aria-controls="sound-panel"><svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <section id="sound-panel" hidden aria-label="${label}">
+  <div class="mix-head"><strong>${label}</strong><button type="button" id="sound-close" aria-label="${voice('Close','بستن')}">×</button></div>
+  <div class="mix-style"><button type="button" data-tone="glass"><svg aria-hidden="true" viewBox="0 0 32 28"><path d="M2 14h4m4-8v16m6-20v24m6-17v10m6-7v4"/></svg>${voice('Glass','صدای شیشه')}</button>
+  <button type="button" data-tone="wood"><svg aria-hidden="true" viewBox="0 0 32 28"><path d="M3 5v18M10 8v12M17 10v8M24 12v4M30 13v2"/></svg>${voice('Wood','صدای چوب')}</button></div>
+  <div class="mix-head"><label for="mix-level">${voice('Volume','بلندی صدا')}</label><output for="mix-level" dir="ltr"></output></div>
+  <input id="mix-level" type="range" min="0" max="100" step="1" dir="ltr">
+  <select id="sound-example" aria-label="${voice('Choose a sound to preview','انتخاب صدا برای پخش نمونه')}">
+  ${[['ready','Ready for review','آمادهٔ مرور'],['yes','Correct answer','پاسخ درست'],['second','Second independent answer','دومین پاسخ بدون کمک'],['retry','Try again','تلاش دوباره'],['hint','Hint','راهنمایی'],['finish','Session complete','پایان تمرین'],['stop','Station','ایستگاه']].map(([value,en,fa])=>'<option value="'+value+'">'+voice(en,fa)+'</option>').join('')}
+  </select>
+  <svg id="sound-wave" aria-hidden="true" viewBox="0 0 260 40"><path/><path d="M1 0v40"/></svg>
+  <button type="button" id="sound-preview"></button></section>`);
+ }
+ const panel=byId('sound-panel');
+ for(const el of panel.querySelectorAll('[data-tone]'))el.setAttribute('aria-pressed',String(el.dataset.tone===timbre));
+ byId('mix-level').value=soundEnabled?volume:0;
+ panel.querySelector('output').textContent=byId('mix-level').value+'%';
+ byId('sound-preview').textContent=soundEnabled?voice('▶  Preview sound','پخش نمونه'):voice('Turn on and preview','روشن کردن صدا و پخش نمونه');
+}
+function saveMix(){
+ try{
+  localStorage.setItem('berlin-chimes',soundEnabled?'on':'off');localStorage.setItem('berlin-tone',timbre);localStorage.setItem('berlin-level',volume);
+ }catch{}
+ if(!soundEnabled)silenceCue();
+ if(mixer)mixer.gain.setTargetAtTime(soundEnabled?.36*volume/100:0,soundContext.currentTime,.009);
+ soundControl();
+}
+function showMixer(open,focus=false){
+ const panel=byId('sound-panel'),menu=byId('sound-menu');
+ if(!panel||panel.hidden===!open)return;
+ panel.hidden=!open;menu.setAttribute('aria-expanded',String(open));
+ if(open){
+  showSample();
+  const box=menu.getBoundingClientRect();
+  panel.style.left=Math.max(8,Math.min(innerWidth-panel.offsetWidth-8,box.left-panel.offsetWidth/2+box.width/2))+'px';
+  panel.style.top=box.bottom+10+'px';
+  move(panel,[{opacity:.3,transform:'translateY(-5px) scale(.98)'},{opacity:1,transform:'none'}],170);
+  if(focus)panel.querySelector('[aria-pressed=true]').focus();
+ }else if(focus)menu.focus();
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='mix-level')return;
+ soundEnabled=+e.target.value>0;if(soundEnabled)volume=+e.target.value;saveMix();
+});
+document.addEventListener('change',e=>{
+ if(['mix-level','sound-example'].includes(e.target.id)){
+  if(soundEnabled)chime(byId('sound-example').value);else showSample();
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!e.target.closest('.sound-box'))showMixer(false);
+ if(!b)return;
+ if(b.id==='sound-menu')showMixer(byId('sound-panel').hidden,!e.detail);
+ else if(b.id==='sound-close')showMixer(false,true);
+ else if(b.id==='sound-toggle'){soundEnabled=!soundEnabled;saveMix();if(soundEnabled)chime('yes')}
+ else if(b.dataset.tone||b.id==='sound-preview'){
+  if(b.dataset.tone)timbre=b.dataset.tone;
+  if(b.id==='sound-preview')soundEnabled=true;
+  saveMix();if(soundEnabled)chime(byId('sound-example').value);else showSample();
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showMixer(false,true)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.sound-box'))showMixer(false)});
+window.addEventListener('resize',()=>showMixer(false));
+
 // A little house sparrow in a BVG-yellow waistcoat.
 function fritz(mood='ready'){
  return `<svg class="fritz ${mood}" viewBox="0 0 112 102" aria-hidden="true" focusable="false">
@@ -6272,59 +6570,27 @@ function fritz(mood='ready'){
  <path d="M35 31q31-3 55 0-16 12-55 0Z" fill="#241c40"/>
  <circle cx="56" cy="17" r="7" fill="#ffcd4f" stroke-width="2"/><path d="M53 17h6"/></g></g></svg>`;
 }
-let soundEnabled=true, soundContext, mixer, lastCue=0;
-try{soundEnabled=localStorage.getItem('berlin-chimes')!=='off'}catch{}
-function soundControl(){
- const b=document.getElementById('sound-toggle');
- if(!b)return;
- b.setAttribute('aria-pressed',String(soundEnabled));
- b.setAttribute('aria-label',voice('Sound effects','جلوه‌های صوتی'));
- b.title=soundEnabled?voice('Mute sounds','قطع صدا'):voice('Turn on sounds','روشن کردن صدا');
- b.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/>'+(soundEnabled?'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>':'<path d="m16 10 5 5m0-5-5 5"/>')+'</svg>';
+function prioritizeRetry(){
+ const retry=query('#answer-form [data-action=repair]'),next=query('#answer-form [data-action=next]');
+ if(!retry||!next)return;
+ next.before(retry);
+ retry.classList.remove('secondary');
+ next.classList.add('secondary');
 }
-function unlockSound(){
- if(!soundEnabled||!window.AudioContext)return;
- try{
-  if(!soundContext){
-   soundContext=new AudioContext();
-   mixer=soundContext.createGain();mixer.gain.value=.18;mixer.connect(soundContext.destination);
-  }
-  if(soundContext.state==='suspended')soundContext.resume().catch(()=>{});
- }catch{}
+function completedPrompt(prompt,current,item,escapeText){
+ const result=current.result;
+ if(current.disputed||!result?.correct||!result.answer||current.format==='sentence'||item.kind!=='gap'||prompt.split('___').length!==2)return escapeText(prompt);
+ return escapeText(prompt).replace('___',()=>'<mark class="filled-gap">'+escapeText(result.answer)+'</mark>');
 }
-const chimes={
- stop:[[0,494,.095]], hint:[[0,440,.14],[.06,587,.18]],
- retry:[[0,392,.15],[.095,330,.18]],
- yes:[[0,587,.2],[.076,880,.29]],
- ready:[[0,587,.22],[.08,740,.2],[.16,880,.24],[.27,1175,.42]],
- finish:[[0,440,.22],[.08,587,.24],[.17,740,.24],[.28,880,.34],[.42,1175,.48],[.42,587,.5]]
-};
-function chime(name){
- if(!soundEnabled||document.hidden||restoring)return;
- unlockSound();
- if(!mixer||!soundContext||performance.now()-lastCue<65)return;
- lastCue=performance.now();
- const t=soundContext.currentTime+.009;
- for(const [delay,hz,duration] of chimes[name]){
-  for(const [multiple,gain] of [[1,name==='stop'?.32:.65],[2.005,.09]]){
-   const o=soundContext.createOscillator(),env=soundContext.createGain(),start=t+delay;
-   o.type='sine';o.frequency.setValueAtTime(hz*multiple,start);
-   env.gain.setValueAtTime(0,start);
-   env.gain.linearRampToValueAtTime(gain,start+.009);
-   env.gain.exponentialRampToValueAtTime(.0001,start+duration);
-   o.connect(env).connect(mixer);
-   o.onended=()=>{o.disconnect();env.disconnect()};
-   o.start(start);o.stop(start+duration+.01);
-  }
- }
+function focusResponse(panel){
+ if(!panel)return;
+ const actions=panel.parentElement.querySelector('#answer-form>.actions');
+ const available=innerHeight-(byId('top').getBoundingClientRect().bottom+24);
+ const height=actions?actions.getBoundingClientRect().bottom-panel.getBoundingClientRect().top:Infinity;
+ const options={block:'nearest',behavior:reduced.matches?'instant':'smooth'};
+ if(height<available&&actions.getBoundingClientRect().bottom>innerHeight-12)actions.scrollIntoView(options);
+ else panel.scrollIntoView({...options,block:height>available?'start':'nearest'});
 }
-document.addEventListener('click',e=>{
- if(!e.target.closest('#sound-toggle'))return;
- soundEnabled=!soundEnabled;
- try{localStorage.setItem('berlin-chimes',soundEnabled?'on':'off')}catch{}
- if(mixer)mixer.gain.setTargetAtTime(soundEnabled?.18:0,soundContext.currentTime,.009);
- soundControl();if(soundEnabled)chime('yes');
-});
 function proofStrip(skill){
  const r=editions[language].stateFor(skill.id),ready=editions[language].trained(skill.id);
  const n=ready?3:Math.min(3,r.proofs.length);
@@ -6351,7 +6617,7 @@ function answerMoment(){
  if(!el||!c?.result||c.disputed)return;
  const good=c.result.correct, before=c.result.previous, after=editions[language].stateFor(c.skillId);
  const promoted=good&&c.result.independent&&before?.status!==after.status&&editions[language].trained(c.skillId);
- chime(c.reveal?'hint':promoted?'ready':good?'yes':'retry');
+ chime(c.reveal?'hint':promoted?'ready':good&&c.result.independent&&after.proofs.length===2?'second':good?'yes':'retry');
  move(el,[{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'none'}],210);
  if(good){
   const bird=query('.fritz',el);
@@ -6391,6 +6657,14 @@ main.addEventListener('submit',e=>{
 
 const pairData=[["A2.02.1","Inside or into?","داخل یا به داخل؟","Ich laufe [im Park].","I’m running in the park.","دارم توی پارک می‌دوم.","Ich laufe [in den Park].","I’m running into the park.","دارم می‌دوم و وارد پارک می‌شوم.","Both runners move. With im, the whole run takes place inside the park. In den marks the boundary you cross to get there.","در هر دو جمله در حال دویدنید. با im از اول داخل پارک هستید. با in den از بیرون وارد پارک می‌شوید.","You’re already inside the pool, swimming laps.","داخل استخر هستید و طول استخر را شنا می‌کنید.","Ich schwimme [im] Becken.","ins","The pool is where you swim. Im is short for in dem.","استخر محل شناست. im همان in dem است.","You step off the pavement and enter a café.","از پیاده‌رو وارد کافه می‌شوید.","Ich gehe [ins] Café.","im","The café is your destination. In + das becomes ins.","کافه مقصد شماست. in و das با هم می‌شوند ins."],["A1.03.1","What comes first?","از کجا شروع کنیم؟","[Ich] fahre morgen nach Berlin.","I’m going to Berlin tomorrow.","فردا به برلین می‌روم.","[Morgen] fahre ich nach Berlin.","Tomorrow I’m going to Berlin.","فردا می‌روم برلین.","You can open with the traveller or the time. The verb fahre keeps second place. Listen for how Morgen sets the scene before you hear who is going.","می‌توانید اول از مسافر بگویید یا از زمان سفر. فعل fahre در جایگاه دوم می‌ماند. وقتی Morgen اول می‌آید، پیش از اینکه بدانیم چه کسی می‌رود، زمان سفر را می‌فهمیم.","Start with the time. You’re working from home today.","با زمان شروع کنید. امروز در خانه کار می‌کنید.","Heute [arbeite ich] zu Hause.","ich arbeite","Heute already fills the first slot. Put arbeite next.","جای اول را Heute گرفته، پس بلافاصله بعدش arbeite می‌آید.","After the course you’re going out for a meal together.","بعد از کلاس با هم برای غذا خوردن بیرون می‌روید.","Nach dem Kurs [gehen wir] essen.","wir gehen","Three words, one time phrase. Gehen is the second part of the sentence.","هر سه واژه روی‌هم یک عبارت زمانی‌اند. جایگاه دوم به gehen می‌رسد."],["A1.07.2","How do you say yes?","چطور جواب مثبت بدهیم؟","Kommst du mit? – [Ja], ich komme mit.","Are you coming along? Yes, I am.","با ما می‌آیی؟ آره، می‌آیم.","Kommst du nicht mit? – [Doch], ich komme mit.","Aren’t you coming along? I am!","با ما نمی‌آیی؟ چرا، می‌آیم!","Your plan hasn’t changed. What changed is the question. Use doch to push back against the suggestion that you’re staying behind.","تصمیمتان عوض نشده، سؤال عوض شده است. با doch می‌گویید برخلاف تصور طرف مقابل، اتفاقاً با او می‌روید.","You’ve got time. Your friend thinks you haven’t.","وقت دارید، اما دوستتان فکر می‌کند وقت ندارید.","Hast du keine Zeit? – [Doch], ich habe Zeit.","Nein","Doch reverses keine Zeit. Nein would confirm it.","با Doch فرضِ وقت نداشتن را رد می‌کنید. Nein آن را تأیید می‌کند.","You’d like some tea. Answer the positive question.","چای می‌خواهید. به این پرسش مثبت جواب بدهید.","Möchtest du Tee? – [Ja], gern.","Doch","There’s no negative assumption to correct. Ja is enough.","اینجا فرض منفی‌ای نیست که بخواهید رد کنید. Ja کافی است."],["A1.09.3","Optional or forbidden?","اختیاری یا ممنوع؟","Du [musst] heute nicht arbeiten.","You don’t have to work today.","امروز لازم نیست کار کنی.","Du [darfst] heute nicht arbeiten.","You’re not allowed to work today.","امروز اجازه نداری کار کنی.","Think about the choice you still have. With musst … nicht, you can choose. With darfst … nicht, someone has ruled it out.","ببینید هنوز حق انتخاب دارید یا نه. با musst … nicht کار کردن اختیاری است. با darfst … nicht کسی اجازهٔ کار کردن به شما نداده است.","The sign says parking is forbidden.","روی تابلو نوشته پارک ممنوع.","Hier [darfst] du nicht parken.","musst","The sign removes permission to park.","تابلو می‌گوید اجازهٔ پارک ندارید.","The museum is free. Tell a friend there’s no need to pay.","ورود به موزه رایگان است. به دوستتان بگویید نیازی به پرداخت نیست.","Du [musst] nichts bezahlen.","darfst","There’s no charge. You’re talking about an obligation.","پولی از شما نمی‌گیرند. صحبت از این است که پرداخت الزامی نیست."],["A2.08.1","Two ways to give a reason","دو راه برای دلیل آوردن","Ich bleibe hier, [denn der Zug fällt aus].","I’m staying here because the train’s been cancelled.","اینجا می‌مانم، چون قطار لغو شده.","Ich bleibe hier, [weil der Zug ausfällt].","I’m staying here because the train is cancelled.","چون قطار لغو شده، اینجا می‌مانم.","The reason stays the same. Denn connects two main clauses. Weil starts a dependent clause, where fällt and aus come back together at the end in standard writing.","دلیل در هر دو یکی است. denn دو جملهٔ اصلی را به هم وصل می‌کند. بعد از weil در نوشتار معیار، دو بخش فعل در پایان بند وابسته به هم می‌پیوندند.","Your bus leaves early. Finish the explanation with weil.","اتوبوس زود راه می‌افتد. دلیل را با weil کامل کنید.","Ich stehe früh auf, weil der Bus früh [abfährt].","fährt ab","Join ab and fährt at the end of the weil clause.","بعد از weil در پایان جمله ab و fährt را به هم بچسبانید.","The shop closes soon. Use denn.","مغازه به‌زودی می‌بندد. از denn استفاده کنید.","Beeil dich, denn der Laden [macht gleich zu].","gleich zumacht","After denn, macht follows der Laden. Zu closes the clause.","بعد از denn فعل macht پس از der Laden می‌آید و zu در آخر می‌ماند."],["A2.10.1","Still here?","هنوز اینجایی؟","[Seit] einem Jahr wohne ich hier.","I’ve lived here for a year and still do.","یک سال است که اینجا زندگی می‌کنم.","[Vor] einem Jahr bin ich hier eingezogen.","I moved in here a year ago.","یک سال پیش به اینجا اسباب‌کشی کردم.","Seit measures a stretch of time reaching into the present. Vor points to an event at one moment in the past. Notice how the verb changes too.","با seit از مدتی حرف می‌زنیم که تا همین حالا ادامه دارد. vor به زمان رخدادی در گذشته اشاره می‌کند. به تغییر زمان فعل هم دقت کنید.","Your German course began two months ago. You’re still learning.","دو ماه است که آلمانی یاد می‌گیرید و هنوز ادامه می‌دهید.","Ich lerne [seit] zwei Monaten Deutsch.","vor","You’re describing the whole period up to now.","از کل این مدت تا همین حالا حرف می‌زنید.","You signed up for the course two months ago.","دو ماه پیش در کلاس ثبت‌نام کردید.","Ich habe mich [vor] zwei Monaten angemeldet.","seit","Signing up happened at a particular point in the past.","ثبت‌نام در یک زمان مشخص در گذشته اتفاق افتاده است."],["B1.02.1","Once or every time?","یک بار یا هر بار؟","[Als] ich in Berlin war, besuchte ich Lea.","When I was in Berlin, I visited Lea.","آن دفعه که برلین بودم، به دیدن لئا رفتم.","[Immer wenn] ich in Berlin war, besuchte ich Lea.","Whenever I was in Berlin, I visited Lea.","هر بار که برلین بودم، به دیدن لئا می‌رفتم.","The verbs stay in the past. Als frames one stay, even if it lasted years. Immer wenn turns the visits into a recurring pattern.","فعل‌ها در هر دو جمله گذشته‌اند. als از یک دورهٔ مشخص می‌گوید، حتی اگر چند سال طول کشیده باشد. immer wenn نشان می‌دهد دیدارها تکرار می‌شدند.","Tell the story of your first day in Hamburg.","ماجرای اولین روزتان در هامبورگ را تعریف کنید.","[Als] ich zum ersten Mal in Hamburg war, regnete es.","Immer wenn","You can have only one first visit.","اولین سفر فقط یک بار اتفاق می‌افتد.","This happened on every visit to your grandparents.","این اتفاق در هر دیدار با پدربزرگ و مادربزرگ تکرار می‌شد.","[Immer wenn] wir zu Besuch kamen, gab es Kuchen.","Als","The cake appeared on each separate occasion.","هر بار که به دیدنشان می‌رفتید، کیک داشتند."],["B1.06.1","Same person, different case","یک نفر، دو حالت دستوری","Die Frau, [die] ich sehe, wohnt hier.","The woman I see lives here.","زنی که می‌بینم اینجا زندگی می‌کند.","Die Frau, [der] ich helfe, wohnt hier.","The woman I help lives here.","زنی که به او کمک می‌کنم اینجا زندگی می‌کند.","Keep Frau feminine singular. Now look inside the commas. Sehen takes an accusative object, helfen a dative one. That gives you die or der.","Frau در هر دو جمله مؤنث مفرد است. حالا به فعل بین دو ویرگول نگاه کنید. sehen مفعول آکوزاتیو می‌خواهد و helfen داتیو. برای همین ضمیر از die به der تغییر می‌کند.","You called the colleague yesterday.","دیروز به همکارتان زنگ زدید.","Der Kollege, [den] ich gestern angerufen habe, ist hier.","dem","Anrufen takes accusative. Think Ich habe ihn angerufen.","فعل anrufen آکوزاتیو می‌گیرد. به Ich habe ihn angerufen فکر کنید.","You thanked the colleague yesterday.","دیروز از همکارتان تشکر کردید.","Der Kollege, [dem] ich gestern gedankt habe, ist hier.","den","Danken takes dative. Think Ich habe ihm gedankt.","فعل danken داتیو می‌گیرد. به Ich habe ihm gedankt فکر کنید."],["B1.09.1","A plan or a wish?","برنامه یا آرزو؟","Wenn ich Zeit [habe], komme ich mit.","If I have time, I’ll come along.","اگر وقت داشته باشم، با شما می‌آیم.","Wenn ich Zeit [hätte], würde ich mitkommen.","If I had time, I’d come along.","اگر وقت داشتم، با شما می‌آمدم.","Habe leaves the possibility open. Hätte suggests you don’t have time now. The imagined result takes würde and the whole infinitive mitkommen.","با habe احتمال آمدن هنوز هست. hätte اینجا نشان می‌دهد احتمالاً وقت ندارید. برای نتیجهٔ فرضی از würde و مصدر کامل mitkommen استفاده می‌کنید.","You can’t afford a car. Imagine what you would do.","پول خرید ماشین ندارید. تصور کنید اگر داشتید چه می‌کردید.","Wenn ich mehr Geld [hätte], würde ich ein Auto kaufen.","habe","Hätte marks the situation you’re imagining.","با hätte روشن می‌کنید که این موقعیت فرضی است.","You might genuinely get off work early. Make a firm promise if you do.","ممکن است واقعاً زودتر تعطیل شوید. برای آن موقع قول قطعی بدهید.","Wenn ich früher frei [habe], rufe ich dich an.","hätte","The condition is open and the promise is definite.","شرط هنوز ممکن است و قولتان قطعی است."],["B2.05.1","In progress or complete?","در حال انجام یا تمام‌شده؟","Die Tür [wird] geöffnet.","Someone is opening the door.","دارند در را باز می‌کنند.","Die Tür [ist] geöffnet.","The door is open.","در باز است.","Keep geöffnet fixed. Wird puts us in the middle of the action. Ist describes the state you find when you arrive.","واژهٔ geöffnet ثابت می‌ماند. با wird خودِ عمل باز کردن را می‌بینید. با ist از وضعیت دری می‌گویید که حالا باز است.","The team is still cleaning the hall.","کارکنان هنوز مشغول تمیز کردن سالن‌اند.","Die Halle [wird] gerade gereinigt.","ist","The cleaning is underway, so use the process passive.","نظافت در جریان است، پس از مجهول فرایندی استفاده کنید.","The entrance has been shut since Monday.","ورودی از دوشنبه تا حالا بسته است.","Der Eingang [ist] seit Montag geschlossen.","wird","Seit Montag describes how long the resulting state has lasted.","seit Montag می‌گوید این وضعیت چه مدتی ادامه داشته است."],["B2.04.2","Who says so?","به گفتهٔ چه کسی؟","Er [will] den Unfall gesehen haben.","He claims he saw the accident.","خودش می‌گوید تصادف را دیده است.","Er [soll] den Unfall gesehen haben.","He is said to have seen the accident.","می‌گویند او تصادف را دیده است.","The event stays in the past. Will gives the witness’s own account. Soll passes on what others say about him. Neither tells us whether the story is true.","زمان حادثه در هر دو جمله گذشته است. با will حرف خودِ شاهد را نقل می‌کنیم. با soll می‌گوییم دیگران درباره‌اش چه گفته‌اند. از هیچ‌کدام نمی‌شود فهمید ادعا درست است یا نه.","Lea herself claims to have written the report.","خود لئا ادعا می‌کند که گزارش را نوشته است.","Lea [will] den Bericht geschrieben haben.","soll","The subject and the source of the claim are the same person.","فاعل و کسی که ادعا را مطرح کرده یک نفرند.","Other people say the director has resigned.","دیگران می‌گویند مدیر استعفا داده است.","Der Direktor [soll] zurückgetreten sein.","will","The information comes from others.","خبر را از زبان دیگران نقل می‌کنید."],["B2.11.1","Who or what?","چه کسی یا چه چیزی؟","[Nur Lea] hat den Bericht gelesen.","Lea was the only reader.","فقط لئا گزارش را خواند.","Lea hat [nur den Bericht] gelesen.","The report was the only thing Lea read.","لئا فقط گزارش را خواند.","In the first reading, the contrast is with other readers. In the second, it’s with other documents. In speech, listen for the stressed word as well.","در برداشت اول، لئا را با خوانندگان دیگر مقایسه می‌کنیم. در دومی، گزارش را با نوشته‌های دیگر. در گفتار به تکیهٔ واژه‌ها هم گوش بدهید.","Everyone else stayed home. Sara alone came to the office.","بقیه در خانه ماندند. فقط سارا به دفتر آمد.","[Nur Sara kam] ins Büro.","Sara kam nur","Put nur next to the person you’re singling out.","nur را کنار نام کسی بگذارید که از بقیه جدا می‌کنید.","Max ordered coffee and nothing else.","ماکس فقط قهوه سفارش داد و چیز دیگری نگرفت.","[Max hat nur Kaffee] bestellt.","Nur Max hat Kaffee","The contrast is between coffee and other possible orders.","اینجا قهوه را با سفارش‌های احتمالی دیگر مقایسه می‌کنیم."]];
 const recallPairs={"A2.02.1":["You walk into the kitchen. Use the full two-word phrase with in.","وارد آشپزخانه می‌شوید. عبارت دوکلمه‌ای را با in بنویسید.","Ich gehe [in die] Küche.","You cross into the kitchen. Küche is feminine and the destination takes accusative. In der Küche would mean you were already inside.","از بیرون به آشپزخانه می‌روید. Küche مؤنث است و برای مقصد آکوزاتیو می‌خواهیم. in der Küche یعنی از قبل داخل آشپزخانه هستید."],"A1.03.1":["Use wir and fahren. Tomorrow you’re travelling to Leipzig.","با wir و fahren بگویید فردا به لایپزیگ می‌روید.","Morgen [fahren wir] nach Leipzig.","Morgen takes the opening slot. Fahren comes next, then wir.","جای اول به Morgen می‌رسد. بعد از آن اول fahren و بعد wir می‌آید."],"A1.07.2":["Someone thinks you don’t drink tea. Contradict them with one word.","کسی فکر می‌کند چای نمی‌نوشید. با یک کلمه نظرش را رد کنید.","Trinkst du keinen Tee? – [Doch], sehr gern!","Doch contradicts the negative assumption in keinen Tee.","با Doch فرضِ چای ننوشیدن را رد می‌کنید."],"A1.09.3":["Nobody is allowed to swim here. Use the right form of dürfen.","هیچ‌کس اجازه ندارد اینجا شنا کند. شکل مناسب dürfen را بنویسید.","Hier [darf] man nicht schwimmen.","Man takes the same verb form as er. Nicht dürfen expresses a ban.","فعل با man مثل er صرف می‌شود. nicht dürfen ممنوعیت را نشان می‌دهد."],"A2.08.1":["The shop is closing. Put zumachen into the weil clause.","مغازه دارد می‌بندد. فعل zumachen را در بند weil بیاورید.","Ich muss los, weil der Laden gleich [zumacht].","Der Laden macht zu becomes weil der Laden zumacht. The prefix rejoins the verb.","در Der Laden macht zu پیشوند جداست. بعد از weil دوباره به فعل می‌چسبد و zumacht می‌شود."],"A2.10.1":["You started here in May and you’re still working here. Supply the preposition.","از ماه مه تا حالا اینجا کار می‌کنید. حرف اضافه را بنویسید.","Ich arbeite [seit] Mai hier.","May is the starting point of a period continuing up to now.","ماه مه آغاز دوره‌ای است که تا امروز ادامه دارد."],"B1.02.1":["You saw the sea for the first time at age ten. Supply the connector.","ده‌ساله بودید که اولین بار دریا را دیدید. حرف ربط را بنویسید.","[Als] ich zehn war, sah ich zum ersten Mal das Meer.","Als introduces a single period in the past.","ده‌سالگی یک دورهٔ مشخص در گذشته است، پس als می‌آید."],"B1.06.1":["Use a relative pronoun. You trust the doctor.","به این پزشک اعتماد دارید. ضمیر موصولی را بنویسید.","Die Ärztin, [der] ich vertraue, ist heute da.","Vertrauen takes dative. Die Ärztin gives you feminine singular, so the pronoun is der.","فعل vertrauen داتیو می‌خواهد و Ärztin مؤنث مفرد است. پس ضمیر der می‌آید."],"B1.09.1":["Imagine a different situation. Use the short hypothetical form of sein.","وضعیتی فرضی را تصور کنید. شکل کوتاه فرضیِ sein را بنویسید.","Wenn ich jetzt in Berlin [wäre], würde ich dich besuchen.","Wäre places you in an imagined present. War would put you in the actual past.","wäre برای تصور وضعیتی در زمان حال است. war به گذشتهٔ واقعی اشاره می‌کند."],"B2.05.1":["The bridge is still being repaired. Supply the passive auxiliary.","هنوز مشغول تعمیر پل‌اند. فعل کمکی مجهول را بنویسید.","Die Brücke [wird] gerade repariert.","The repair is underway. Ist repariert would describe the finished result.","تعمیر هنوز ادامه دارد. ist repariert یعنی تعمیر تمام شده است."],"B2.04.2":["The journalist claims she personally saw the files. Use a modal verb.","خبرنگار ادعا می‌کند که خودش پرونده‌ها را دیده است. فعل وجهی را بنویسید.","Die Journalistin [will] die Akten gesehen haben.","She is the source of the claim. With soll the report would come from other people.","خود خبرنگار این را می‌گوید. اگر soll بیاوریم، خبر را از قول دیگران نقل می‌کنیم."],"B2.11.1":["Use nur and Max to say that nobody else has a key.","با nur و Max بگویید هیچ‌کس جز ماکس کلید ندارد.","[Nur Max] hat einen Schlüssel.","Nur focuses on Max. Max hat nur einen Schlüssel usually limits the number of keys.","تأکید روی ماکس است. در Max hat nur einen Schlüssel معمولاً تعداد کلیدها را محدود می‌کنیم."]};
+function tripIcon(i){
+ const ink=['#594197','#9b4332','#13625d'][i],fill=['#c8b7ff','#ffb478','#74d9bd'][i];
+ return `<svg class="trip-art" width="44" height="40" viewBox="0 0 46 40" aria-hidden="true" fill="${fill}" stroke="${ink}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${[
+ '<g transform="rotate(-12 23 20)"><path d="M4 8h38v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8z"/><path d="M30 9v22" stroke-dasharray="3 4"/><path d="m12 20 4 4 7-8" fill="none"/></g>',
+ '<path d="M4 8q9-4 19 2 9-6 19-2v25q-9-4-19 2-9-6-19-2z"/><path d="M23 10v24M10 15l7 1m-7 5 7 1m12-6 7-1m-7 7 5-1" fill="none"/>',
+ '<path d="m3 10 13-5 14 5 13-5v25l-13 5-14-5-13 5z"/><path d="M16 6v24m14-20v24" opacity=".5"/><path d="M9 26q3-10 10-6t16-5" fill="none" stroke-dasharray="2 4"/><circle cx="35" cy="14" r="4" fill="#fff5c3"/>'
+ ][i]}</svg>`;
+}
 function skyline(){
  const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
  const blocks=(tone,y,seed)=>series(21,i=>{
@@ -6401,6 +6675,8 @@ function skyline(){
  const trees=(x,y,r,fill)=>`<g transform="translate(${x} ${y}) scale(${r})" fill="${fill}"><path d="M-2 0L-1-36H2L4 0M-1-8l-10-19 13 14"/><circle cx="-10" cy="-33" r="13"/><circle cx="4" cy="-44" r="17"/><circle cx="15" cy="-30" r="11"/></g>`;
  return `<svg class="panorama scenesky" viewBox="0 0 840 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
+ <linearGradient id="beam"><stop stop-color="#fffad0" stop-opacity=".85"/><stop offset="1" stop-color="#ffce6d" stop-opacity="0"/></linearGradient>
+ <linearGradient id="trainGold" x2="0" y2="1"><stop stop-color="#ffe273"/><stop offset=".68" stop-color="#ffbd29"/><stop offset="1" stop-color="#ee861e"/></linearGradient>
  <linearGradient id="spreeSky" x2="0" y2="1"><stop stop-color="var(--blue-hour)"/><stop offset=".46" stop-color="var(--blush)"/><stop offset=".69" stop-color="var(--gold-hour)"/></linearGradient>
  <linearGradient id="spree" x2="0" y2="1"><stop stop-color="var(--haze)"/><stop offset="1" stop-color="#34316a"/></linearGradient>
  <radialGradient id="aura"><stop stop-color="#fffaaa" stop-opacity=".85"/><stop offset="1" stop-color="#ffac78" stop-opacity="0"/></radialGradient>
@@ -6413,10 +6689,11 @@ function skyline(){
  </defs>
  <path fill="url(#spreeSky)" d="M0 0h840v460H0z"/>
  <circle cx="564" cy="174" r="193" fill="url(#aura)"/>
- <circle cx="564" cy="174" r="97" fill="var(--sun-disc)"/>
+ <g class="solar"><circle cx="564" cy="174" r="97" fill="var(--sun-disc)"/><circle cx="564" cy="174" r="104" fill="none" stroke="var(--sun-disc)" opacity=".34"/>
+ <g class="craters" fill="#cfb9c9"><circle cx="532" cy="127" r="18"/><circle cx="560" cy="112" r="7"/><circle cx="506" cy="166" r="10"/><circle cx="615" cy="144" r="21"/></g></g>
  <g fill="#fff5c3">${series(36,i=>`<circle class="spark" style="--delay:${i%7*.17}s" cx="${(i*173)%841}" cy="${(i*i*113)%143}" r="${i%3*.45+.75}"/>`)}</g>
  <g fill="var(--clouds)" opacity=".68"><path d="M44 106h282q-6-12-47-10-7-22-48-15-34-36-80 6-37-4-55 12zM611 118h259V95q-46-9-66 7-22-62-85-7-35-9-42 14zM412 163h163l-63-4q-12-16-45-3z"/><path d="M638 126h129v2H638zM306 110h66v2h-66zM397 170h94v2h-94z"/></g>
- <g stroke="#46365a" fill="none" stroke-width="2.4" stroke-linecap="round">${[[501,76,1],[532,59,.76],[562,87,.6],[368,150,.72],[344,143,.56]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-11-3Q-3-4 0 2Q3-4 10-5"/>`).join('')}</g>
+ <g class="swifts" stroke="#46365a" fill="none" stroke-width="2.4" stroke-linecap="round">${[[501,76,1],[532,59,.76],[562,87,.6],[368,150,.72],[344,143,.56]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-11-3Q-3-4 0 2Q3-4 10-5"/>`).join('')}</g>
  <g opacity=".54">${blocks('#925374',288,34)}</g>
  <g transform="translate(423 0)">
  <path d="M-9 254-2 77h4l10 177" fill="#51365e"/><path d="M-6 202-2 110" stroke="#fcaf80" stroke-width="2"/>
@@ -6435,10 +6712,11 @@ function skyline(){
  <path d="M0 303h840v11H0z" fill="#221d39"/><path d="M0 304h840M0 315h840" stroke="#feab7e" stroke-width="2"/>
  ${series(6,i=>`<path d="M${i*166+16} 390h29v10h-29zm-4 13h36v3h-36z" fill="#282141"/>`)}
  <g class="bahn">
+ <path d="M702 287l128-33v57l-128-20" fill="url(#beam)"/>
  <path d="M92 271h582v21H92z" fill="#251e3b"/>
  ${series(4,i=>`<g transform="translate(${i*160+70} 0)">
  <path d="M-2 264h159v32H-2z" fill="#251e3b"/>
- <path d="M0 292v-32q0-6 9-6h131q8 0 10 5l${i===3?'9 23':'0 23'}v12q0 5-7 5H8q-8 0-8-7" fill="#ffc638" stroke="#3b2540" stroke-width="2"/>
+ <path d="M0 292v-32q0-6 9-6h131q8 0 10 5l${i===3?'9 23':'0 23'}v12q0 5-7 5H8q-8 0-8-7" fill="url(#trainGold)" stroke="#3b2540" stroke-width="2"/>
  <path d="M9 255h126" stroke="#fff491" stroke-width="3"/>
  <path d="M1 292h149" stroke="#e68035" stroke-width="4"/>
  ${series(7,j=>`<rect x="${6+j*20}" y="263" width="17" height="${j===1||j===5?33:18}" fill="#382541" rx="2"/><rect x="${8+j*20}" y="265" width="13" height="13" fill="${j%3?'#ffe9a8':'#ffc688'}" rx="1"/>${(i+j)%3===1?`<circle cx="${14+j*20}" cy="274" r="3" fill="#674059"/><path d="M${9+j*20} 279q5-7 10 0" fill="#674059"/>`:''}`)}
@@ -6447,6 +6725,11 @@ function skyline(){
  </g>
  <path fill="url(#rails)" d="M0 292h840v12H0z"/>
  ${series(4,i=>`<path d="M${i*217+82} 304v-78q0-12 13-12h11" fill="none" stroke="#292040" stroke-width="4"/><path d="M${i*217+97} 216h16" stroke="#fff198" stroke-width="5" stroke-linecap="round"/>`)}
+ <g class="ferry"><g transform="translate(437 418)">
+ <path d="M-78 3h95m-73 4h59" stroke="#ffca95" stroke-width="2"/>
+ <path d="M-39-9h80L30 1h-60Z" fill="#221d39"/><path d="M-29-10v-10h48l10 10ZM-11-21v-7H4v7" fill="#ffd89b" stroke="#322248" stroke-width="2"/>
+ <path stroke="#51365e" stroke-width="5" stroke-dasharray="5 3" d="M-26-15h45"/><path d="M-10-28v-8h8" stroke="#292040" stroke-width="2" fill="none"/>
+ </g></g>
  <path d="M710 460q49-52 130-65v65M0 460v-45l313 45" fill="#1e1937"/>
  ${series(8,i=>trees(745+i*17,456-i*7,1+i*.19,'#211b39'))}
  </svg>`;
@@ -6836,7 +7119,7 @@ document.addEventListener('click',e=>{
  try{localStorage.setItem('satz-fuer-satz-theme',preference)}catch{}
  applyTheme();
  if(e.detail){
- move(query('.panorama circle[cx="485"]'),[{transform:'translateY(64px)',opacity:.3},{transform:'translateY(0)',opacity:1}],650);
+ move(query('.panorama .solar'),[{transform:'translateY(55px)',opacity:.3},{transform:'translateY(0)',opacity:1}],690);
  move(query('.bahn'),[{transform:'translateX(-270px)'},{transform:'translateX(0)'}],1200);
  }
  }
