@@ -1991,6 +1991,116 @@ main .journey{box-shadow:0 5px 0 color-mix(in srgb,var(--poster-ink) 12%,transpa
 }
 @media(prefers-reduced-motion:reduce){main .btn:active:not(:disabled){transform:none}}
 @media print{.fritz,.ticket-burst,#sound-toggle,.proof-strip{display:none!important}}
+
+html{--blue-hour:#7366ab;--blush:#ff998b;--gold-hour:#ffc883;--sun-disc:#fff1b1;--clouds:#ffd49f;--haze:#f58f82}
+html[data-theme=dark]{--blue-hour:#171b46;--blush:#625296;--gold-hour:#ee8693;--sun-disc:#fff8db;--clouds:#8671ac;--haze:#9873ac}
+main .hero.journey{overflow:hidden;background:var(--sky-left);border-radius:26px}
+.route-sign{display:flex;align-items:center;gap:10px;font:700 .72rem/1.1 'Segoe UI',sans-serif;letter-spacing:.14em;margin-block:0 18px;width:fit-content;color:var(--poster-ink)}
+.route-sign i{width:26px;height:4px;background:currentColor;display:inline-flex;align-items:center;justify-content:space-between}
+.route-sign i:before,.route-sign i:after{content:'';border-radius:50%;border:2px solid currentColor;width:6px;height:6px;background:var(--sky-left)}
+.route-sign span{letter-spacing:.05em;padding:5px 7px;border:1px solid currentColor;border-radius:6px}
+main .journey .hero-copy{padding:clamp(22px,3.2vw,42px);width:50%}
+main .journey .hero-copy p{max-width:38ch;text-wrap:pretty}
+main .journey .hero-copy h1{font-size:clamp(2.6rem,4.7vw,4.4rem)}
+html[lang=fa] main .journey .hero-copy h1{font-size:clamp(2rem,3.7vw,3.6rem);line-height:1.32}
+main .journey .links-row{display:flex;gap:10px 22px;flex-wrap:wrap}
+main .hero .links-row button{font-size:.92rem;padding:3px 0}
+.pair-launch{display:inline-flex;align-items:center;gap:6px;color:var(--poster-ink);font-weight:700;background:none;border:0;border-bottom:1px solid;cursor:pointer}
+.pair-launch svg{width:17px}
+.links-row .story-link svg{display:none}
+html main .journey>.scenesky.panorama{width:66%;mask-image:linear-gradient(90deg,transparent 0%,#000 29%);max-height:none}
+html[lang=fa] main .journey>.scenesky.panorama{mask-image:linear-gradient(-90deg,transparent 0%,#000 29%);width:66%;transform:scaleX(-1);mask-image:linear-gradient(90deg,transparent 0%,#000 29%)}
+.pair-lab{margin:28px 0 24px;scroll-margin-block-start:12px}
+.pair-head,.mini-top,.pair-nav,.mini-options,.sayline,.switch-pair,.syntax{display:flex;align-items:center;gap:12px}
+.pair-head,.mini-top{justify-content:space-between}
+.pair-head{margin:0 2px 16px}
+.pair-head h2{font:400 clamp(1.85rem,2.7vw,2.45rem)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--ink);margin:4px 0 0}
+html[lang=fa] .pair-head h2{font:700 clamp(1.45rem,2.2vw,2rem)/1.5 Vazirmatn,Tahoma,sans-serif;letter-spacing:0}
+.mini-top{font-weight:700;font-size:.81rem;color:var(--violet-dark)}
+html[lang=en] .mini-top{letter-spacing:.1em;text-transform:uppercase}
+.mini-top span{display:flex;gap:4px}
+.mini-top i{width:24px;height:6px;border-radius:20px;background:var(--line)}
+.mini-top .done{background:var(--route2)}
+.pair-nav{gap:7px;min-width:0}
+.pair-nav select{width:auto;max-width:100%;min-width:0;cursor:pointer;border:1px solid var(--control-line);background-color:var(--surface);color:var(--ink);border-radius:12px;font-weight:600;min-height:44px;padding-inline:12px}
+.pair-nav .btn{font-size:1.3rem;padding:6px 12px}
+.pair-body{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.sample-wrap,.mini-quiz{min-width:0;padding:clamp(20px,2.5vw,36px);line-height:1.55}
+.sample-wrap{background:color-mix(in srgb,var(--route2) 7%,var(--surface))}
+.mini-quiz{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.mini-quiz>.btn{align-self:flex-start;margin-top:12px}
+.switch-pair{background:var(--surface);border:1px solid var(--line);padding:4px;gap:5px;border-radius:15px;max-width:100%;width:fit-content;margin-inline:auto;flex-wrap:wrap}
+.switch-pair button{flex:1 0 auto;max-width:100%;min-height:41px;border-radius:11px;border:0;cursor:pointer;background:none;color:var(--ink);font-weight:650;padding:7px 17px;font-family:'Segoe UI',sans-serif;overflow-wrap:anywhere}
+.switch-pair button[aria-pressed=true]{color:var(--surface);background:var(--route2)}
+.park-plan{width:100%;max-height:160px;display:block;margin:16px auto}
+.chronology{max-width:330px;margin:12px auto 24px;text-align:center}
+.chronology div{display:flex;justify-content:space-between;color:var(--route2);font-weight:600}
+.chronology span:only-child{margin:auto}
+.door-frame{width:100%;height:145px;margin-block:16px}
+.door-frame .opening{transform-origin:94px 25px;transform:scaleX(1.7)}
+@media(prefers-reduced-motion:no-preference){
+ .door-frame .opening{animation:open-door 1.15s ease-out both}
+ @keyframes open-door{from{transform:scaleX(2.42)}to{transform:scaleX(1.3)}}
+}
+.sayline{justify-content:space-between;margin:12px 0 5px;flex-wrap:wrap;direction:ltr}
+.sayline p,.mini-quiz p,.sample-wrap p{margin:0}
+.pair-body .sayline p[lang=de]{font:normal clamp(1.55rem,2.3vw,2.05rem)/1.42 Georgia,serif;color:var(--ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+.sayline>p{min-width:0;flex:1 1 60%;text-align:left}
+.sayline mark{background:transparent;color:var(--route2);box-shadow:inset 0 -.28em color-mix(in srgb,var(--route2) 16%,transparent)}
+.listen-de{border:1px solid var(--control-line);background:var(--surface);color:var(--violet-dark);width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;border-radius:50%}
+.listen-de:is(:hover,.speaking){color:var(--surface);background:var(--violet-dark)}
+.speech-note{width:100%;color:var(--muted)}
+html[lang=fa] .speech-note{direction:rtl}
+.translation{font-size:.96rem;color:var(--muted)}
+.sample-wrap .pair-why{font-size:.98rem;margin-top:16px;border-top:1px solid color-mix(in srgb,var(--route2) 24%,transparent);padding-top:14px}
+.mini-quiz .mini-prompt{margin-top:19px;font-size:1.1rem;line-height:1.6}
+.mini-options{margin:16px 0 5px;flex-wrap:wrap}
+.mini-options button{min-width:90px;white-space:normal;height:auto;padding-block:10px}
+.mini-options [aria-pressed=true]{background:var(--tint);border-color:var(--violet-dark)}
+.mini-result:not(:empty){margin-top:16px;color:var(--ink)}
+.mini-result b{color:var(--violet-dark)}
+#pair-draft{display:inline-block;width:8.5em;max-width:100%;border:1px solid var(--control-line);background:var(--field);color:var(--ink);font:inherit;font-size:.81em;line-height:1.4;padding:6px 10px;border-radius:10px}
+#pairs button,#pair-draft{scroll-margin-block:120px 24px}
+.pair-summary h3{margin:10px 0}
+.syntax{min-height:105px;justify-content:center;flex-wrap:wrap;padding:16px 0;gap:6px}
+.syntax span{background:var(--surface);padding:7px 11px;border-radius:10px;font-weight:600;border:1px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.syntax .key-bit{background:var(--route2);color:var(--surface);border-color:transparent}
+.stop-info .sayline{width:100%;margin:0}
+.stop-info .sayline p.sample{margin-block:14px 18px}
+@media(min-width:781px) and (max-width:1020px){
+ main .journey .hero-copy{width:54%;padding:24px}
+ main .journey .hero-copy h1{font-size:4.7vw}
+ main .journey .links-row{gap:5px 14px}
+ main .journey .hero-copy .links-row button{font-size:.82rem}
+}
+@media(max-width:780px){
+ html main .journey>.panorama.scenesky,html[lang=fa] main .journey>.panorama.scenesky{height:auto;max-height:310px;width:100%;aspect-ratio:1.92;mask-image:linear-gradient(transparent,#000 20%);transform:none}
+ main .journey .hero-copy,html[lang=fa] main .journey .hero-copy{width:100%;padding:24px 23px 4px}
+ main .journey .hero-copy h1{font-size:clamp(2.15rem,9vw,3.6rem)}
+ html[lang=fa] main .journey .hero-copy h1{font-size:clamp(1.65rem,7vw,2.5rem)}
+ .pair-body{grid-template-columns:1fr}
+ .pair-head{align-items:flex-start;flex-direction:column}
+ .pair-nav{width:100%}.pair-nav select{flex:1}
+ .mini-quiz{border-top:1px solid var(--line)}
+ .route-sign{margin-bottom:12px}
+ main .journey .hero-copy .links-row{gap:4px 14px}
+ main .journey .hero-copy .links-row button{font-size:.82rem}
+}
+@media(max-width:460px){
+ main .journey .hero-copy,html[lang=fa] main .journey .hero-copy{padding-inline:16px}
+ .sample-wrap,.mini-quiz{padding:16px}
+ main .journey .hero-copy .links-row button{font-size:.78rem}
+ .switch-pair button{padding-inline:10px}
+ main .journey .hero-copy .links-row .pair-launch{width:100%;justify-content:center;border:0}
+ main .journey .hero-copy .links-row{justify-content:space-around}
+}
+@media(prefers-reduced-motion:no-preference){
+ .trail{stroke-dasharray:1;animation:draw-walk .96s cubic-bezier(.2,.6,.35,1) both}
+ @keyframes draw-walk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .speaking svg{animation:sound-bars .65s ease-in-out infinite alternate}
+ @keyframes sound-bars{from{transform:scaleY(.5)}to{transform:scaleY(1.1)}}
+}
+@media print{.pair-nav,.listen-de,.mini-options,.pair-launch{display:none}}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -2569,14 +2679,14 @@ function home() {
     ? button(practiceLabel,'continue',{style:'light',arrow:true}) + button(placementActionLabel(),'diagnostic',{style:'clear'})
     : button(placementActionLabel(),'diagnostic',{style:'light',arrow:true}) + button(practiceLabel,'continue',{style:'clear'});
   return `<section class="hero journey">
-<div class="hero-copy">
+<div class="hero-copy"><div class="route-sign" dir="ltr"><i></i> BERLIN LINES <span> A1 — B2 </span></div>
 <h1>German,<span>one stop at a time.</span></h1>
-<p>From A1 to B2, practise the German you’ll use in Berlin. Take the short test or choose a unit on the map.</p>
-<div class="actions">${homeActions}</div><div class="links-row">${launchStory()}<button class="story-link" data-jump>Sentence Atlas ${iconArrow}</button></div>
+<p>${introSentence()}</p>
+<div class="actions">${homeActions}</div><div class="links-row"><button data-pair="open" class="pair-launch">${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>Sentence Atlas ${iconArrow}</button></div>
 </div>
-${panorama()}
+${skyline()}
 </section>
-${lineMap()}<section class="studio" aria-label="Sentence Atlas">
+${sceneLab()}${lineMap()}<section class="studio" aria-label="Sentence Atlas">
 <div class="station-head"><h2>Sentence Atlas</h2><select id="station" aria-label="Choose a situation">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">Next situation</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -3802,7 +3912,7 @@ function stopInfo(i){
  const u=units[i],s=u.skills.find(x=>!trained(x.id))||u.skills[0];
  return `<div class="stop-meta">${fritz()}<b>${u.id.replace('.',' · Unit ')}</b><span>${stopStatus(u)}</span></div>
  <h3>${esc(u.title)}</h3><p>${esc(u.goal)}</p>
- <p class="sample" lang="de">${esc(s.reference.examples[0])}</p>
+ <div class="sayline"><p class="sample" lang="de" dir="ltr">${esc(s.reference.examples[0])}</p>${listenButton(s.reference.examples[0])}</div>
  <div class="actions"><button class="btn" data-unit="${i}">Open unit ${iconArrow}</button>${button('Cheat sheet','skill-reference',{value:s.id,style:'secondary'})}</div>`;
 }
 function lineMap(){
@@ -3938,7 +4048,7 @@ function topicMasterclass(skill){
  <h4>${say('What changes and why?','چه چیزی تغییر می‌کند و چرا؟')}</h4>
  ${target?`<p><strong>${say('Aim for','منظور ما')}</strong> · ${esc(target)}</p>`:''}
  <div class="topic-examples">
- <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><p lang="de" dir="ltr">${esc(authored.model)}</p></div>
+ <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><div class="sayline"><p lang="de" dir="ltr">${esc(authored.model)}</p>${listenButton(authored.model)}</div></div>
  <div class="topic-example"><span>${label}</span><p lang="de" dir="ltr">${esc(authored.contrast)}</p></div>
  </div>
  <p class="topic-explanation">${esc(authored.explanation)}</p>
@@ -4459,12 +4569,12 @@ function home() {
     ? button(practiceLabel,'continue',{style:'light',arrow:true}) + button(placementActionLabel(),'diagnostic',{style:'clear'})
     : button(placementActionLabel(),'diagnostic',{style:'light',arrow:true}) + button(practiceLabel,'continue',{style:'clear'});
   return `<section class="hero journey">
-<div class="hero-copy">
+<div class="hero-copy"><div class="route-sign" dir="ltr"><i></i> BERLIN LINES <span> A1 — B2 </span></div>
 <h1>آلمانی یاد بگیرید،<span>ایستگاه به ایستگاه</span></h1>
-<p>از <bdi>A1</bdi> تا <bdi>B2</bdi>، آلمانی را در موقعیت‌های روزمرهٔ برلین تمرین کنید. با آزمون کوتاه تعیین سطح شروع کنید یا از روی نقشه درس دلخواهتان را انتخاب کنید.</p>
+<p>${introSentence()}</p>
 <div class="actions">${homeActions}</div>
-<div class="links-row">${launchStory()}<button class="story-link" data-jump>اطلس جمله‌ها ${iconArrow}</button></div>
-</div>${panorama()}</section>${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
+<div class="links-row"><button data-pair="open" class="pair-launch">${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>اطلس جمله‌ها ${iconArrow}</button></div>
+</div>${skyline()}</section>${sceneLab()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
 <div class="station-head"><h2>اطلس جمله‌ها</h2><select id="station" aria-label="انتخاب موقعیت">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">موقعیت بعدی</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -5812,7 +5922,7 @@ function topicMasterclass(skill){
  <h4>${say('What changes and why?','چه چیزی تغییر می‌کند و چرا؟')}</h4>
  ${target?`<p><strong>${say('Aim for','منظور ما')}</strong> · ${esc(target)}</p>`:''}
  <div class="topic-examples">
- <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><p lang="de" dir="ltr">${esc(authored.model)}</p></div>
+ <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><div class="sayline"><p lang="de" dir="ltr">${esc(authored.model)}</p>${listenButton(authored.model)}</div></div>
  <div class="topic-example"><span>${label}</span><p lang="de" dir="ltr">${esc(authored.contrast)}</p></div>
  </div>
  <p class="topic-explanation">${esc(authored.explanation)}</p>
@@ -6279,6 +6389,285 @@ main.addEventListener('submit',e=>{
  });
 });
 
+const pairData=[["A2.02.1","Inside or into?","داخل یا به داخل؟","Ich laufe [im Park].","I’m running in the park.","دارم توی پارک می‌دوم.","Ich laufe [in den Park].","I’m running into the park.","دارم می‌دوم و وارد پارک می‌شوم.","Both runners move. With im, the whole run takes place inside the park. In den marks the boundary you cross to get there.","در هر دو جمله در حال دویدنید. با im از اول داخل پارک هستید. با in den از بیرون وارد پارک می‌شوید.","You’re already inside the pool, swimming laps.","داخل استخر هستید و طول استخر را شنا می‌کنید.","Ich schwimme [im] Becken.","ins","The pool is where you swim. Im is short for in dem.","استخر محل شناست. im همان in dem است.","You step off the pavement and enter a café.","از پیاده‌رو وارد کافه می‌شوید.","Ich gehe [ins] Café.","im","The café is your destination. In + das becomes ins.","کافه مقصد شماست. in و das با هم می‌شوند ins."],["A1.03.1","What comes first?","از کجا شروع کنیم؟","[Ich] fahre morgen nach Berlin.","I’m going to Berlin tomorrow.","فردا به برلین می‌روم.","[Morgen] fahre ich nach Berlin.","Tomorrow I’m going to Berlin.","فردا می‌روم برلین.","You can open with the traveller or the time. The verb fahre keeps second place. Listen for how Morgen sets the scene before you hear who is going.","می‌توانید اول از مسافر بگویید یا از زمان سفر. فعل fahre در جایگاه دوم می‌ماند. وقتی Morgen اول می‌آید، پیش از اینکه بدانیم چه کسی می‌رود، زمان سفر را می‌فهمیم.","Start with the time. You’re working from home today.","با زمان شروع کنید. امروز در خانه کار می‌کنید.","Heute [arbeite ich] zu Hause.","ich arbeite","Heute already fills the first slot. Put arbeite next.","جای اول را Heute گرفته، پس بلافاصله بعدش arbeite می‌آید.","After the course you’re going out for a meal together.","بعد از کلاس با هم برای غذا خوردن بیرون می‌روید.","Nach dem Kurs [gehen wir] essen.","wir gehen","Three words, one time phrase. Gehen is the second part of the sentence.","هر سه واژه روی‌هم یک عبارت زمانی‌اند. جایگاه دوم به gehen می‌رسد."],["A1.07.2","How do you say yes?","چطور جواب مثبت بدهیم؟","Kommst du mit? – [Ja], ich komme mit.","Are you coming along? Yes, I am.","با ما می‌آیی؟ آره، می‌آیم.","Kommst du nicht mit? – [Doch], ich komme mit.","Aren’t you coming along? I am!","با ما نمی‌آیی؟ چرا، می‌آیم!","Your plan hasn’t changed. What changed is the question. Use doch to push back against the suggestion that you’re staying behind.","تصمیمتان عوض نشده، سؤال عوض شده است. با doch می‌گویید برخلاف تصور طرف مقابل، اتفاقاً با او می‌روید.","You’ve got time. Your friend thinks you haven’t.","وقت دارید، اما دوستتان فکر می‌کند وقت ندارید.","Hast du keine Zeit? – [Doch], ich habe Zeit.","Nein","Doch reverses keine Zeit. Nein would confirm it.","با Doch فرضِ وقت نداشتن را رد می‌کنید. Nein آن را تأیید می‌کند.","You’d like some tea. Answer the positive question.","چای می‌خواهید. به این پرسش مثبت جواب بدهید.","Möchtest du Tee? – [Ja], gern.","Doch","There’s no negative assumption to correct. Ja is enough.","اینجا فرض منفی‌ای نیست که بخواهید رد کنید. Ja کافی است."],["A1.09.3","Optional or forbidden?","اختیاری یا ممنوع؟","Du [musst] heute nicht arbeiten.","You don’t have to work today.","امروز لازم نیست کار کنی.","Du [darfst] heute nicht arbeiten.","You’re not allowed to work today.","امروز اجازه نداری کار کنی.","Think about the choice you still have. With musst … nicht, you can choose. With darfst … nicht, someone has ruled it out.","ببینید هنوز حق انتخاب دارید یا نه. با musst … nicht کار کردن اختیاری است. با darfst … nicht کسی اجازهٔ کار کردن به شما نداده است.","The sign says parking is forbidden.","روی تابلو نوشته پارک ممنوع.","Hier [darfst] du nicht parken.","musst","The sign removes permission to park.","تابلو می‌گوید اجازهٔ پارک ندارید.","The museum is free. Tell a friend there’s no need to pay.","ورود به موزه رایگان است. به دوستتان بگویید نیازی به پرداخت نیست.","Du [musst] nichts bezahlen.","darfst","There’s no charge. You’re talking about an obligation.","پولی از شما نمی‌گیرند. صحبت از این است که پرداخت الزامی نیست."],["A2.08.1","Two ways to give a reason","دو راه برای دلیل آوردن","Ich bleibe hier, [denn der Zug fällt aus].","I’m staying here because the train’s been cancelled.","اینجا می‌مانم، چون قطار لغو شده.","Ich bleibe hier, [weil der Zug ausfällt].","I’m staying here because the train is cancelled.","چون قطار لغو شده، اینجا می‌مانم.","The reason stays the same. Denn connects two main clauses. Weil starts a dependent clause, where fällt and aus come back together at the end in standard writing.","دلیل در هر دو یکی است. denn دو جملهٔ اصلی را به هم وصل می‌کند. بعد از weil در نوشتار معیار، دو بخش فعل در پایان بند وابسته به هم می‌پیوندند.","Your bus leaves early. Finish the explanation with weil.","اتوبوس زود راه می‌افتد. دلیل را با weil کامل کنید.","Ich stehe früh auf, weil der Bus früh [abfährt].","fährt ab","Join ab and fährt at the end of the weil clause.","بعد از weil در پایان جمله ab و fährt را به هم بچسبانید.","The shop closes soon. Use denn.","مغازه به‌زودی می‌بندد. از denn استفاده کنید.","Beeil dich, denn der Laden [macht gleich zu].","gleich zumacht","After denn, macht follows der Laden. Zu closes the clause.","بعد از denn فعل macht پس از der Laden می‌آید و zu در آخر می‌ماند."],["A2.10.1","Still here?","هنوز اینجایی؟","[Seit] einem Jahr wohne ich hier.","I’ve lived here for a year and still do.","یک سال است که اینجا زندگی می‌کنم.","[Vor] einem Jahr bin ich hier eingezogen.","I moved in here a year ago.","یک سال پیش به اینجا اسباب‌کشی کردم.","Seit measures a stretch of time reaching into the present. Vor points to an event at one moment in the past. Notice how the verb changes too.","با seit از مدتی حرف می‌زنیم که تا همین حالا ادامه دارد. vor به زمان رخدادی در گذشته اشاره می‌کند. به تغییر زمان فعل هم دقت کنید.","Your German course began two months ago. You’re still learning.","دو ماه است که آلمانی یاد می‌گیرید و هنوز ادامه می‌دهید.","Ich lerne [seit] zwei Monaten Deutsch.","vor","You’re describing the whole period up to now.","از کل این مدت تا همین حالا حرف می‌زنید.","You signed up for the course two months ago.","دو ماه پیش در کلاس ثبت‌نام کردید.","Ich habe mich [vor] zwei Monaten angemeldet.","seit","Signing up happened at a particular point in the past.","ثبت‌نام در یک زمان مشخص در گذشته اتفاق افتاده است."],["B1.02.1","Once or every time?","یک بار یا هر بار؟","[Als] ich in Berlin war, besuchte ich Lea.","When I was in Berlin, I visited Lea.","آن دفعه که برلین بودم، به دیدن لئا رفتم.","[Immer wenn] ich in Berlin war, besuchte ich Lea.","Whenever I was in Berlin, I visited Lea.","هر بار که برلین بودم، به دیدن لئا می‌رفتم.","The verbs stay in the past. Als frames one stay, even if it lasted years. Immer wenn turns the visits into a recurring pattern.","فعل‌ها در هر دو جمله گذشته‌اند. als از یک دورهٔ مشخص می‌گوید، حتی اگر چند سال طول کشیده باشد. immer wenn نشان می‌دهد دیدارها تکرار می‌شدند.","Tell the story of your first day in Hamburg.","ماجرای اولین روزتان در هامبورگ را تعریف کنید.","[Als] ich zum ersten Mal in Hamburg war, regnete es.","Immer wenn","You can have only one first visit.","اولین سفر فقط یک بار اتفاق می‌افتد.","This happened on every visit to your grandparents.","این اتفاق در هر دیدار با پدربزرگ و مادربزرگ تکرار می‌شد.","[Immer wenn] wir zu Besuch kamen, gab es Kuchen.","Als","The cake appeared on each separate occasion.","هر بار که به دیدنشان می‌رفتید، کیک داشتند."],["B1.06.1","Same person, different case","یک نفر، دو حالت دستوری","Die Frau, [die] ich sehe, wohnt hier.","The woman I see lives here.","زنی که می‌بینم اینجا زندگی می‌کند.","Die Frau, [der] ich helfe, wohnt hier.","The woman I help lives here.","زنی که به او کمک می‌کنم اینجا زندگی می‌کند.","Keep Frau feminine singular. Now look inside the commas. Sehen takes an accusative object, helfen a dative one. That gives you die or der.","Frau در هر دو جمله مؤنث مفرد است. حالا به فعل بین دو ویرگول نگاه کنید. sehen مفعول آکوزاتیو می‌خواهد و helfen داتیو. برای همین ضمیر از die به der تغییر می‌کند.","You called the colleague yesterday.","دیروز به همکارتان زنگ زدید.","Der Kollege, [den] ich gestern angerufen habe, ist hier.","dem","Anrufen takes accusative. Think Ich habe ihn angerufen.","فعل anrufen آکوزاتیو می‌گیرد. به Ich habe ihn angerufen فکر کنید.","You thanked the colleague yesterday.","دیروز از همکارتان تشکر کردید.","Der Kollege, [dem] ich gestern gedankt habe, ist hier.","den","Danken takes dative. Think Ich habe ihm gedankt.","فعل danken داتیو می‌گیرد. به Ich habe ihm gedankt فکر کنید."],["B1.09.1","A plan or a wish?","برنامه یا آرزو؟","Wenn ich Zeit [habe], komme ich mit.","If I have time, I’ll come along.","اگر وقت داشته باشم، با شما می‌آیم.","Wenn ich Zeit [hätte], würde ich mitkommen.","If I had time, I’d come along.","اگر وقت داشتم، با شما می‌آمدم.","Habe leaves the possibility open. Hätte suggests you don’t have time now. The imagined result takes würde and the whole infinitive mitkommen.","با habe احتمال آمدن هنوز هست. hätte اینجا نشان می‌دهد احتمالاً وقت ندارید. برای نتیجهٔ فرضی از würde و مصدر کامل mitkommen استفاده می‌کنید.","You can’t afford a car. Imagine what you would do.","پول خرید ماشین ندارید. تصور کنید اگر داشتید چه می‌کردید.","Wenn ich mehr Geld [hätte], würde ich ein Auto kaufen.","habe","Hätte marks the situation you’re imagining.","با hätte روشن می‌کنید که این موقعیت فرضی است.","You might genuinely get off work early. Make a firm promise if you do.","ممکن است واقعاً زودتر تعطیل شوید. برای آن موقع قول قطعی بدهید.","Wenn ich früher frei [habe], rufe ich dich an.","hätte","The condition is open and the promise is definite.","شرط هنوز ممکن است و قولتان قطعی است."],["B2.05.1","In progress or complete?","در حال انجام یا تمام‌شده؟","Die Tür [wird] geöffnet.","Someone is opening the door.","دارند در را باز می‌کنند.","Die Tür [ist] geöffnet.","The door is open.","در باز است.","Keep geöffnet fixed. Wird puts us in the middle of the action. Ist describes the state you find when you arrive.","واژهٔ geöffnet ثابت می‌ماند. با wird خودِ عمل باز کردن را می‌بینید. با ist از وضعیت دری می‌گویید که حالا باز است.","The team is still cleaning the hall.","کارکنان هنوز مشغول تمیز کردن سالن‌اند.","Die Halle [wird] gerade gereinigt.","ist","The cleaning is underway, so use the process passive.","نظافت در جریان است، پس از مجهول فرایندی استفاده کنید.","The entrance has been shut since Monday.","ورودی از دوشنبه تا حالا بسته است.","Der Eingang [ist] seit Montag geschlossen.","wird","Seit Montag describes how long the resulting state has lasted.","seit Montag می‌گوید این وضعیت چه مدتی ادامه داشته است."],["B2.04.2","Who says so?","به گفتهٔ چه کسی؟","Er [will] den Unfall gesehen haben.","He claims he saw the accident.","خودش می‌گوید تصادف را دیده است.","Er [soll] den Unfall gesehen haben.","He is said to have seen the accident.","می‌گویند او تصادف را دیده است.","The event stays in the past. Will gives the witness’s own account. Soll passes on what others say about him. Neither tells us whether the story is true.","زمان حادثه در هر دو جمله گذشته است. با will حرف خودِ شاهد را نقل می‌کنیم. با soll می‌گوییم دیگران درباره‌اش چه گفته‌اند. از هیچ‌کدام نمی‌شود فهمید ادعا درست است یا نه.","Lea herself claims to have written the report.","خود لئا ادعا می‌کند که گزارش را نوشته است.","Lea [will] den Bericht geschrieben haben.","soll","The subject and the source of the claim are the same person.","فاعل و کسی که ادعا را مطرح کرده یک نفرند.","Other people say the director has resigned.","دیگران می‌گویند مدیر استعفا داده است.","Der Direktor [soll] zurückgetreten sein.","will","The information comes from others.","خبر را از زبان دیگران نقل می‌کنید."],["B2.11.1","Who or what?","چه کسی یا چه چیزی؟","[Nur Lea] hat den Bericht gelesen.","Lea was the only reader.","فقط لئا گزارش را خواند.","Lea hat [nur den Bericht] gelesen.","The report was the only thing Lea read.","لئا فقط گزارش را خواند.","In the first reading, the contrast is with other readers. In the second, it’s with other documents. In speech, listen for the stressed word as well.","در برداشت اول، لئا را با خوانندگان دیگر مقایسه می‌کنیم. در دومی، گزارش را با نوشته‌های دیگر. در گفتار به تکیهٔ واژه‌ها هم گوش بدهید.","Everyone else stayed home. Sara alone came to the office.","بقیه در خانه ماندند. فقط سارا به دفتر آمد.","[Nur Sara kam] ins Büro.","Sara kam nur","Put nur next to the person you’re singling out.","nur را کنار نام کسی بگذارید که از بقیه جدا می‌کنید.","Max ordered coffee and nothing else.","ماکس فقط قهوه سفارش داد و چیز دیگری نگرفت.","[Max hat nur Kaffee] bestellt.","Nur Max hat Kaffee","The contrast is between coffee and other possible orders.","اینجا قهوه را با سفارش‌های احتمالی دیگر مقایسه می‌کنیم."]];
+const recallPairs={"A2.02.1":["You walk into the kitchen. Use the full two-word phrase with in.","وارد آشپزخانه می‌شوید. عبارت دوکلمه‌ای را با in بنویسید.","Ich gehe [in die] Küche.","You cross into the kitchen. Küche is feminine and the destination takes accusative. In der Küche would mean you were already inside.","از بیرون به آشپزخانه می‌روید. Küche مؤنث است و برای مقصد آکوزاتیو می‌خواهیم. in der Küche یعنی از قبل داخل آشپزخانه هستید."],"A1.03.1":["Use wir and fahren. Tomorrow you’re travelling to Leipzig.","با wir و fahren بگویید فردا به لایپزیگ می‌روید.","Morgen [fahren wir] nach Leipzig.","Morgen takes the opening slot. Fahren comes next, then wir.","جای اول به Morgen می‌رسد. بعد از آن اول fahren و بعد wir می‌آید."],"A1.07.2":["Someone thinks you don’t drink tea. Contradict them with one word.","کسی فکر می‌کند چای نمی‌نوشید. با یک کلمه نظرش را رد کنید.","Trinkst du keinen Tee? – [Doch], sehr gern!","Doch contradicts the negative assumption in keinen Tee.","با Doch فرضِ چای ننوشیدن را رد می‌کنید."],"A1.09.3":["Nobody is allowed to swim here. Use the right form of dürfen.","هیچ‌کس اجازه ندارد اینجا شنا کند. شکل مناسب dürfen را بنویسید.","Hier [darf] man nicht schwimmen.","Man takes the same verb form as er. Nicht dürfen expresses a ban.","فعل با man مثل er صرف می‌شود. nicht dürfen ممنوعیت را نشان می‌دهد."],"A2.08.1":["The shop is closing. Put zumachen into the weil clause.","مغازه دارد می‌بندد. فعل zumachen را در بند weil بیاورید.","Ich muss los, weil der Laden gleich [zumacht].","Der Laden macht zu becomes weil der Laden zumacht. The prefix rejoins the verb.","در Der Laden macht zu پیشوند جداست. بعد از weil دوباره به فعل می‌چسبد و zumacht می‌شود."],"A2.10.1":["You started here in May and you’re still working here. Supply the preposition.","از ماه مه تا حالا اینجا کار می‌کنید. حرف اضافه را بنویسید.","Ich arbeite [seit] Mai hier.","May is the starting point of a period continuing up to now.","ماه مه آغاز دوره‌ای است که تا امروز ادامه دارد."],"B1.02.1":["You saw the sea for the first time at age ten. Supply the connector.","ده‌ساله بودید که اولین بار دریا را دیدید. حرف ربط را بنویسید.","[Als] ich zehn war, sah ich zum ersten Mal das Meer.","Als introduces a single period in the past.","ده‌سالگی یک دورهٔ مشخص در گذشته است، پس als می‌آید."],"B1.06.1":["Use a relative pronoun. You trust the doctor.","به این پزشک اعتماد دارید. ضمیر موصولی را بنویسید.","Die Ärztin, [der] ich vertraue, ist heute da.","Vertrauen takes dative. Die Ärztin gives you feminine singular, so the pronoun is der.","فعل vertrauen داتیو می‌خواهد و Ärztin مؤنث مفرد است. پس ضمیر der می‌آید."],"B1.09.1":["Imagine a different situation. Use the short hypothetical form of sein.","وضعیتی فرضی را تصور کنید. شکل کوتاه فرضیِ sein را بنویسید.","Wenn ich jetzt in Berlin [wäre], würde ich dich besuchen.","Wäre places you in an imagined present. War would put you in the actual past.","wäre برای تصور وضعیتی در زمان حال است. war به گذشتهٔ واقعی اشاره می‌کند."],"B2.05.1":["The bridge is still being repaired. Supply the passive auxiliary.","هنوز مشغول تعمیر پل‌اند. فعل کمکی مجهول را بنویسید.","Die Brücke [wird] gerade repariert.","The repair is underway. Ist repariert would describe the finished result.","تعمیر هنوز ادامه دارد. ist repariert یعنی تعمیر تمام شده است."],"B2.04.2":["The journalist claims she personally saw the files. Use a modal verb.","خبرنگار ادعا می‌کند که خودش پرونده‌ها را دیده است. فعل وجهی را بنویسید.","Die Journalistin [will] die Akten gesehen haben.","She is the source of the claim. With soll the report would come from other people.","خود خبرنگار این را می‌گوید. اگر soll بیاوریم، خبر را از قول دیگران نقل می‌کنیم."],"B2.11.1":["Use nur and Max to say that nobody else has a key.","با nur و Max بگویید هیچ‌کس جز ماکس کلید ندارد.","[Nur Max] hat einen Schlüssel.","Nur focuses on Max. Max hat nur einen Schlüssel usually limits the number of keys.","تأکید روی ماکس است. در Max hat nur einen Schlüssel معمولاً تعداد کلیدها را محدود می‌کنیم."]};
+function skyline(){
+ const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const blocks=(tone,y,seed)=>series(21,i=>{
+  const x=i*44-18,h=28+(i*137+seed)%57;
+  return `<g transform="translate(${x} ${y-h})"><path fill="${tone}" d="M0 0h46v${h}H0zM-1 0l8 -10h32l8 10M32 -8v-10h5v10"/>${series(Math.floor(h/13)*4,j=>`<rect x="${4+10*(j%4)}" y="${5+Math.floor(j/4)*13}" width="5" height="8" fill="${(j*5+i*3)%11<3?'#ffc989':'#231f48'}" opacity="${(j+i)%2?.45:.22}"/>`)}</g>`
+ });
+ const dome=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#57345c"><path d="M-25 34h50v-34Q26-22 4-29L3-39H-3l-1 10Q-26-22-25 0Z"/><path d="M0-51v19m-4-14h8m-31 46h54" stroke="#57345c" stroke-width="3"/><path d="M-17 0Q-16-20 0-28M17 0Q16-20 0-28M0-28V0" fill="none" stroke="#b86970" stroke-width="2"/>${series(5,i=>`<path d="M${i*9-19} 9v14" stroke="#ee9c72" stroke-width="4"/>`)}</g>`;
+ const trees=(x,y,r,fill)=>`<g transform="translate(${x} ${y}) scale(${r})" fill="${fill}"><path d="M-2 0L-1-36H2L4 0M-1-8l-10-19 13 14"/><circle cx="-10" cy="-33" r="13"/><circle cx="4" cy="-44" r="17"/><circle cx="15" cy="-30" r="11"/></g>`;
+ return `<svg class="panorama scenesky" viewBox="0 0 840 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+ <linearGradient id="spreeSky" x2="0" y2="1"><stop stop-color="var(--blue-hour)"/><stop offset=".46" stop-color="var(--blush)"/><stop offset=".69" stop-color="var(--gold-hour)"/></linearGradient>
+ <linearGradient id="spree" x2="0" y2="1"><stop stop-color="var(--haze)"/><stop offset="1" stop-color="#34316a"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#fffaaa" stop-opacity=".85"/><stop offset="1" stop-color="#ffac78" stop-opacity="0"/></radialGradient>
+ <pattern id="arches" x="30" width="166" height="94" patternUnits="userSpaceOnUse" y="304">
+ <path fill="#292143" d="M0 0h166v94h-8V81a75 63 0 0 0-150 0v13H0Z"/>
+ <path fill="none" stroke="#765279" stroke-width="5" d="M2 91V80a81 68 0 0 1 162 0v11"/>
+ <path stroke="#b16a70" stroke-width="2" fill="none" d="M0 68a85 72 0 0 1 166 0"/><path d="M0 51 24 24 0 24M166 51 142 24h24M78 10h10v13H78z" fill="#4a365f"/>
+ </pattern>
+ <pattern id="rails" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M3 0v14M11 0v14" stroke="#322248" stroke-width="2"/></pattern>
+ </defs>
+ <path fill="url(#spreeSky)" d="M0 0h840v460H0z"/>
+ <circle cx="564" cy="174" r="193" fill="url(#aura)"/>
+ <circle cx="564" cy="174" r="97" fill="var(--sun-disc)"/>
+ <g fill="#fff5c3">${series(36,i=>`<circle class="spark" style="--delay:${i%7*.17}s" cx="${(i*173)%841}" cy="${(i*i*113)%143}" r="${i%3*.45+.75}"/>`)}</g>
+ <g fill="var(--clouds)" opacity=".68"><path d="M44 106h282q-6-12-47-10-7-22-48-15-34-36-80 6-37-4-55 12zM611 118h259V95q-46-9-66 7-22-62-85-7-35-9-42 14zM412 163h163l-63-4q-12-16-45-3z"/><path d="M638 126h129v2H638zM306 110h66v2h-66zM397 170h94v2h-94z"/></g>
+ <g stroke="#46365a" fill="none" stroke-width="2.4" stroke-linecap="round">${[[501,76,1],[532,59,.76],[562,87,.6],[368,150,.72],[344,143,.56]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-11-3Q-3-4 0 2Q3-4 10-5"/>`).join('')}</g>
+ <g opacity=".54">${blocks('#925374',288,34)}</g>
+ <g transform="translate(423 0)">
+ <path d="M-9 254-2 77h4l10 177" fill="#51365e"/><path d="M-6 202-2 110" stroke="#fcaf80" stroke-width="2"/>
+ <path d="M0 88V12" stroke="#51365e" stroke-width="4"/><path d="M0 66V11" stroke="#ffb881" stroke-width="4" stroke-dasharray="6 6"/>
+ <path d="M-8 66H8V78H-8z" fill="#352850"/><circle cy="96" r="22" fill="#4d3058"/><path d="M-21 91h42m-42 9h42m-39 6h36" stroke="#f09b78" stroke-width="2"/>
+ <path d="M3 75q32 22 0 42 21-4 19-24Q19 78 3 75" fill="#ffca82"/>
+ </g>
+ ${dome(637,207,1.33)}${dome(591,220,.61)}${dome(682,220,.61)}
+ <path d="M464 256v-80h6l6-41 6 41h7v80m4 0v-46l12-24 14 24v46" fill="#744463"/>
+ <g>${blocks('#4a345b',312,32)}</g>
+ ${series(18,i=>trees(i*59,312,.6+(i*19%14)/12,'#342448'))}
+ <path d="M0 316h840v144H0z" fill="url(#spree)"/>
+ ${series(78,i=>`<rect class="water" style="--delay:${i%8*.17}s" x="${(i*179)%840}" y="${354+(i*83%106)}" width="${12+i*11%65}" height="2.6" rx="1" fill="${i%3?'#f8aa84':'#161934'}" opacity=".47"/>`)}
+ ${series(17,i=>`<path d="M${502+(i*17)%90} ${355+i*6}h${27+(i*221)%60}" stroke="#ffda91" stroke-width="3" opacity=".81"/>`)}
+ <path fill="url(#arches)" d="M0 304h840v94H0z"/>
+ <path d="M0 303h840v11H0z" fill="#221d39"/><path d="M0 304h840M0 315h840" stroke="#feab7e" stroke-width="2"/>
+ ${series(6,i=>`<path d="M${i*166+16} 390h29v10h-29zm-4 13h36v3h-36z" fill="#282141"/>`)}
+ <g class="bahn">
+ <path d="M92 271h582v21H92z" fill="#251e3b"/>
+ ${series(4,i=>`<g transform="translate(${i*160+70} 0)">
+ <path d="M-2 264h159v32H-2z" fill="#251e3b"/>
+ <path d="M0 292v-32q0-6 9-6h131q8 0 10 5l${i===3?'9 23':'0 23'}v12q0 5-7 5H8q-8 0-8-7" fill="#ffc638" stroke="#3b2540" stroke-width="2"/>
+ <path d="M9 255h126" stroke="#fff491" stroke-width="3"/>
+ <path d="M1 292h149" stroke="#e68035" stroke-width="4"/>
+ ${series(7,j=>`<rect x="${6+j*20}" y="263" width="17" height="${j===1||j===5?33:18}" fill="#382541" rx="2"/><rect x="${8+j*20}" y="265" width="13" height="13" fill="${j%3?'#ffe9a8':'#ffc688'}" rx="1"/>${(i+j)%3===1?`<circle cx="${14+j*20}" cy="274" r="3" fill="#674059"/><path d="M${9+j*20} 279q5-7 10 0" fill="#674059"/>`:''}`)}
+ ${i===3?'<path d="M143 262h8l6 19h-13z" fill="#312043"/><circle cx="152" cy="289" r="4" fill="#fffad9"/>':''}
+ </g>`)}
+ </g>
+ <path fill="url(#rails)" d="M0 292h840v12H0z"/>
+ ${series(4,i=>`<path d="M${i*217+82} 304v-78q0-12 13-12h11" fill="none" stroke="#292040" stroke-width="4"/><path d="M${i*217+97} 216h16" stroke="#fff198" stroke-width="5" stroke-linecap="round"/>`)}
+ <path d="M710 460q49-52 130-65v65M0 460v-45l313 45" fill="#1e1937"/>
+ ${series(8,i=>trees(745+i*17,456-i*7,1+i*.19,'#211b39'))}
+ </svg>`;
+}
+
+
+const pairMemory=new Map();
+let sceneIndex=0,sceneChosen=false;
+const tr=(a,b)=>language==='fa'?b:a;
+function introSentence(){
+ const api=editions[language],current=state.session?.current;
+ if(current&&!state.session.ended&&state.session.mode!=='checkpoint'&&state.session.mode!=='diagnostic'){
+  const skill=api.bySkill.get(current.skillId);
+  if(skill)return tr('Pick up where you left off with ','تمرین «')+'<strong>'+safeText(skill.title)+'</strong>'+tr('.','» را از همان‌جا که ماندید ادامه دهید.');
+ }
+ return tr('Build sentences you can use in Berlin. Start with a short placement test or try a lesson below.','جمله‌هایی بسازید که در برلین به کارتان می‌آیند. با آزمون تعیین سطح شروع کنید یا درس کوتاه پایین صفحه را امتحان کنید.');
+}
+const sub=(s)=>safeText(s).replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
+const plain=s=>s.replace(/[\[\]]/g,'');
+const sceneKey=()=>pairData[sceneIndex][0];
+function selectScene(){
+ if(sceneChosen)return;
+ const api=editions[language],choice=[...api.dueSkills().map(s=>s.id),...state.history.slice(-15).reverse().filter(e=>!e.correct&&!e.disputed).map(e=>e.skillId),...state.placementPlan];
+ const index=choice.map(id=>pairData.findIndex(x=>x[0]===id)).find(i=>i>=0);
+ if(index!==undefined)sceneIndex=index;
+}
+function cardState(){
+ if(!pairMemory.has(sceneKey()))pairMemory.set(sceneKey(),{side:0,turn:0,chosen:null,tried:[],order:Math.random()>.5?0:1});
+ return pairMemory.get(sceneKey());
+}
+function parkPlan(side){
+ const track=side?'M18 127 Q65 101 117 120 T202 126':'M201 126C262 131 302 64 216 55C125 46 92 116 201 126';
+ return `<svg class="park-plan" viewBox="0 0 342 170" aria-hidden="true">
+ <clipPath id="park-clip"><rect width="342" height="170" rx="16"/></clipPath><g clip-path="url(#park-clip)">
+ <rect width="342" height="170" rx="16" fill="#ffebbd"/>
+ <path d="M66-4Q42 47 67 85T32 175M-4 86Q51 76 129 118M100 6h250M120 159h240" fill="none" stroke="#fff9e6" stroke-width="16"/>
+ <rect x="85" y="15" width="242" height="132" rx="34" fill="#97d3a9" stroke="#245f55" stroke-dasharray="4 4" stroke-width="2"/>
+ <path d="M0 134Q62 97 117 120T202 126C262 131 302 64 216 55C125 46 92 116 201 126" fill="none" stroke="#fff9e6" stroke-width="13"/>
+ ${[[114,55],[142,40],[181,82],[238,35],[292,77],[281,115],[304,101],[212,94],[115,91],[261,44]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><ellipse cy="9" rx="12" ry="5" fill="#36866e" opacity=".55"/><path d="M0 9V0" stroke="#37304e" stroke-width="4"/><path fill="${i%2?'#2a876c':'#17685e'}" d="M0 3q-17 0-7-17 7-14 14 0Q17 3 0 3"/></g>`).join('')}
+ <path class="trail" d="${track}" pathLength="1" stroke="#5333b0" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="${side?18:201}" cy="${side?127:126}" r="6" fill="white" stroke="#5333b0" stroke-width="3"/>
+ <path d="M201 126q-32-37 0-37t0 37" fill="#ed6048" stroke="#2a203e" stroke-width="3"/><circle cx="201" cy="104" r="5" fill="#fff5c3"/>
+ <path fill="#f3a978" d="M7 9h28v29H7zm1 36h38v20H8zm58 95h26v23H66z"/></g>
+ </svg>`;
+}
+const schematics=[
+ null,['Ich|fahre|morgen|nach Berlin','Morgen|fahre|ich|nach Berlin',[0,2]],
+ ['Kommst du mit?|Ja','Kommst du nicht mit?|Doch',[1,1]],
+ ['Freiwillig|✓|✕','Verboten|✕',[0,0]],
+ ['denn|der Zug|fällt|aus','weil|der Zug|ausfällt',[2,2]],
+ ['vor einem Jahr|→|heute','damals|•|heute',[2,0]],
+ ['Berlin|●','Berlin|● ● ●',[1,1]],
+ ['sehen|→|die','helfen|→|der',[2,2]],
+ ['habe|→|komme','hätte|→|würde kommen',[0,0]],
+ ['öffnen|→|wird geöffnet','geöffnet|✓|ist geöffnet',[2,2]],
+ ['Er selbst|→|will','Andere|→|soll',[0,0]],
+ ['Nur Lea|hat|den Bericht|gelesen','Lea|hat|nur den Bericht|gelesen',[0,2]]
+];
+function diagram(side){
+ if(!sceneIndex)return parkPlan(side);
+ if(sceneIndex===5||sceneIndex===6){
+  const time=sceneIndex===5;
+  const marks=time?[27,309]:side?[27,96,162,243,302]:[165];
+  return `<div class="chronology" dir="ltr"><svg viewBox="0 0 336 52" aria-hidden="true">
+  <path d="M15 30h302l-7-7m7 7-7 7" fill="none" stroke="var(--control-line)" stroke-width="3"/>
+  ${time&&!side?'<path class="trail" pathLength="1" d="M27 30H309" stroke="var(--route2)" stroke-linecap="round" stroke-width="8"/>':''}
+  ${marks.map(x=>`<circle cx="${x}" cy="30" r="8" fill="${time&&side&&x===309?'var(--surface)':'var(--route2)'}" stroke="var(--route2)" stroke-width="3"/>`).join('')}
+  </svg><div lang="de">${time?'<span>vor einem Jahr</span><span>heute</span>':'<span>'+(side?'mehrere Besuche':'ein Besuch')+'</span>'}</div></div>`;
+ }
+ if(sceneIndex===9)return `<svg class="door-frame" viewBox="0 0 280 140" aria-hidden="true">
+ <rect x="15" y="12" width="250" height="118" rx="20" fill="#ffda91"/>
+ <path d="M15 110h250" stroke="#e29857" stroke-width="5"/>
+ <path d="M90 112V22h100v90" stroke="#392853" stroke-width="7" fill="#adcfed"/>
+ <circle cx="158" cy="48" r="13" fill="#fff4b1"/>
+ <path d="M94 110V85l32-23 27 18 19-16 14 22v24" fill="#227e6a"/>
+ <path d="M94 109H186" stroke="#392853" stroke-width="5"/>
+ <g class="${side?'':'opening'}"><path d="M94 25 131 39v87l-37-15Z" fill="#c56c53" stroke="#392853" stroke-width="4"/><circle cx="122" cy="83" r="4" fill="#ffdd6b"/></g>
+ </svg>`;
+ const d=schematics[sceneIndex],bits=d[side].split('|');
+ return '<div class="syntax" dir="ltr" lang="de">'+bits.map((s,i)=>'<span class="'+(i===d[2][side]?'key-bit':'')+'">'+s+'</span>').join('')+'</div>';
+}
+function sceneCard(){
+ const row=pairData[sceneIndex],st=cardState(),s=st.side,a=3+3*s;
+ return `<div class="sample-stage" data-line="${row[0].slice(0,2)}">
+ <div class="switch-pair" role="group" aria-label="${tr('Compare examples','مقایسهٔ مثال‌ها')}" dir="ltr">${[0,1].map(k=>`<button data-side="${k}" aria-pressed="${s===k}" lang="de">${safeText(row[3+k*3].match(/\[(.+?)\]/)[1])}</button>`).join('')}</div>
+ <div aria-live="polite" aria-atomic="true">${diagram(s)}
+ <div class="sayline"><p lang="de" dir="ltr">${sub(row[a])}</p>${listenButton(plain(row[a]))}</div>
+ <p class="translation">${tr(row[a+1],row[a+2])}</p></div></div>`;
+}
+function listenButton(text){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return '';
+ const name=tr('Listen in German','شنیدن به آلمانی');
+ return `<button type="button" class="listen-de" data-speak="${safeText(text).replaceAll('"','&quot;')}" aria-label="${name}" title="${name}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M7.5 5v14M12 2v20M16.5 6v12M21 9v6"/></svg></button>`;
+}
+function finalChallenge(st){
+ const row=recallPairs[sceneKey()],text=row[2];
+ const [left,right]=text.split(/\[.+?\]/);
+ const response=st.checked?st.correct?tr('You got it.','درست است.'):tr('Give it another try.','یک بار دیگر امتحان کنید.'):'';
+ return `<div class="mini-top"><b>${tr('From memory','از حفظ')} · <bdi dir="ltr">3 / 3</bdi></b><span aria-hidden="true"><i class="done"></i><i class="done"></i><i class="${st.correct?'done':''}"></i></span></div>
+ <p id="final-task" class="mini-prompt">${tr(...row)}</p>
+ <form id="pair-recall">
+ <div class="sayline"><p lang="de" dir="ltr">${st.correct||st.reveal?sub(text):safeText(left)+'<input type="text" autocomplete="off" spellcheck="false" aria-label="'+tr('Missing words','جای خالی')+'" id="pair-draft" aria-describedby="final-task" maxlength="60">'+safeText(right)}</p></div>
+ <div class="mini-result" role="status">${response&&!st.reveal?'<strong>'+response+'</strong>':''}${st.checked||st.reveal?'<p>'+tr(row[3],row[4])+'</p>':''}</div>
+ <div class="actions">${st.correct?'<button class="btn" type="button" data-pair="advance">'+tr('Finish','پایان')+'</button>':st.reveal?'<button class="btn" type="button" data-pair="hide">'+tr('Try from memory','دوباره از حفظ')+'</button>':'<button type="submit" class="btn">'+tr('Check','بررسی')+'</button><button type="button" data-pair="show" class="btn secondary">'+tr('Show answer','نمایش پاسخ')+'</button>'}</div></form>`;
+}
+function testCard(){
+ const st=cardState(),row=pairData[sceneIndex];
+ if(st.turn===2)return finalChallenge(st);
+ if(st.turn===3){
+  return `<div class="pair-summary">${fritz('win')}<h3>${tr('Say it your way','حالا نوبت شماست')}</h3>
+  <p>${tr('Change one detail in each sentence and say both versions out loud. Then try the graded exercises.','در هر جمله یک نکته را تغییر دهید و هر دو را بلند بگویید. بعد سراغ تمرین‌های اصلی بروید.')}</p>
+  <div class="actions"><button class="btn" data-action="target" data-value="${row[0]}">${tr('Practise this topic','تمرین این مبحث')}</button>
+  <button class="btn secondary" data-pair="next">${tr('Next pair','مثال بعدی')}</button><button class="return-stop" data-pair="again">${tr('Repeat','تکرار')}</button></div></div>`;
+ }
+ const k=11+6*st.turn,source=row[k+2],key=source.match(/\[(.+?)\]/)[1];
+ const ok=st.chosen===key,ordered=(st.order+st.turn)%2?[row[k+3],key]:[key,row[k+3]];
+ return `<div class="mini-top"><b>${tr('Your turn','نوبت شما')} · <bdi dir="ltr">${st.turn+1} / 3</bdi></b><span aria-hidden="true">${[0,1,2].map(n=>'<i class="'+(st.turn>n||(st.turn===n&&ok)?'done':'')+'"></i>').join('')}</span></div>
+ <p class="mini-prompt">${tr(row[k],row[k+1])}</p>
+ <div class="sayline"><p lang="de" dir="ltr">${ok?sub(source):safeText(source.replace(/\[.+?\]/,'____'))}</p>${ok?listenButton(plain(source)):''}</div>
+ <div class="mini-options" dir="ltr">${ordered.map((o,i)=>`<button class="btn secondary" data-option="${i}" lang="de" ${ok?'aria-disabled="true"':''} aria-pressed="${o===st.chosen}">${st.tried.includes(o)?(o===key?'✓ ':'✕ '):''}${safeText(o)}</button>`).join('')}</div>
+ <div aria-live="polite" class="mini-result">${st.chosen!==null?`<p><b>${ok?tr('Exactly.','درست است.'):tr('Try again.','دوباره امتحان کنید.')}</b> ${tr(row[k+4],row[k+5])}</p>`:''}</div>
+ ${ok?`<button class="btn" data-pair="advance">${st.turn===0?tr('Try another','یک تمرین دیگر'):tr('Try from memory','حالا از حفظ')}</button>`:''}`;
+}
+function sceneLab(){
+ selectScene();
+ const row=pairData[sceneIndex];
+ return `<section class="pair-lab" id="pairs" aria-labelledby="pair-title">
+ <div class="pair-head"><div><div class="mini-top">${tr('One small change','یک تغییر کوچک')}</div><h2 id="pair-title" tabindex="-1">${tr(row[1],row[2])}</h2></div>
+ <div class="pair-nav"><select aria-label="${tr('Choose a contrast','انتخاب موضوع')}" id="pairs-menu">${['A1','A2','B1','B2'].map(l=>'<optgroup label="'+l+'">'+pairData.map((r,i)=>r[0].startsWith(l)?'<option value="'+i+'" '+(sceneIndex===i?'selected':'')+'>'+l+' · '+tr(r[1],r[2])+'</option>':'').join('')+'</optgroup>').join('')}</select>
+ <button class="btn secondary" data-pair="next" aria-label="${tr('Next pair','مثال بعدی')}">${tr('→','←')}</button></div></div>
+ <div class="pair-body"><div class="sample-wrap">${sceneCard()}<p class="pair-why">${tr(row[9],row[10])}</p></div>
+ <div class="mini-quiz">${testCard()}</div></div></section>`;
+}
+function refreshScene(i){
+ sceneChosen=true;sceneIndex=i;
+ byId('pairs').outerHTML=sceneLab();
+ if(byId('pair-draft'))byId('pair-draft').value=cardState().draft||'';
+ byId('pair-title').focus({preventScroll:true});
+ byId('pairs').scrollIntoView({block:'start'});
+}
+main.addEventListener('change',e=>{if(e.target.id==='pairs-menu')refreshScene(+e.target.value)});
+main.addEventListener('input',e=>{if(e.target.id==='pair-draft')cardState().draft=e.target.value});
+main.addEventListener('submit',e=>{
+ if(e.target.id!=='pair-recall')return;
+ e.preventDefault();
+ const area=byId('pair-draft');if(!area)return;
+ const st=cardState(),expected=recallPairs[sceneKey()][2].match(/\[(.+?)\]/)[1];
+ const value=area.value.trim().normalize('NFC').replace(/\s+/g,' ');
+ if(!value){area.focus();query('.mini-result').textContent=tr('Type the missing words.','جای خالی را پر کنید.');return}
+ st.checked=true;st.correct=value===expected||(['Als','Doch'].includes(expected)&&value===expected.toLowerCase());
+ st.draft=value;
+ chime(st.correct?'yes':'retry');
+ query('.mini-quiz').innerHTML=testCard();
+ if(st.correct)query('[data-pair=advance]').focus();
+ else{const field=byId('pair-draft');field.value=value;field.focus();field.select()}
+});
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const data=b.dataset;
+ if(data.speak){readGerman(b);return}
+ if(data.pair==='open'){
+  byId('pair-title').focus({preventScroll:true});byId('pairs').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return;
+ }
+ if(data.pair==='next'){
+  const sorted=Array.from(byId('pairs-menu').options,x=>+x.value);
+  refreshScene(sorted[(sorted.indexOf(sceneIndex)+1)%sorted.length]);return
+ }
+ if(!(data.pair||data.side||data.option))return;
+ sceneChosen=true;
+ const st=cardState(),r=pairData[sceneIndex];
+ if(data.side){
+  if(st.side===+data.side)return;
+  st.side=+data.side;
+  const before=all('.syntax span').map(node=>[node.textContent.toLowerCase(),node.getBoundingClientRect()]);
+  query('.sample-stage').outerHTML=sceneCard();
+  query('[data-side="'+st.side+'"]').focus({preventScroll:true});
+  for(const node of all('.syntax span')){
+   const old=before.find(([name])=>name===node.textContent.toLowerCase())?.[1],now=node.getBoundingClientRect();
+   if(old)move(node,[{transform:'translate('+(old.x-now.x)+'px,'+(old.y-now.y)+'px)'},{transform:'none'}],340);
+   else move(node,[{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],190);
+  }
+  chime('stop');return;
+ }
+ if(data.pair==='advance'){st.turn++;st.chosen=null;st.tried=[];chime(st.turn===3?'ready':'stop')}
+ if(data.pair==='again'){pairMemory.delete(sceneKey());refreshScene(sceneIndex);return}
+ if(data.pair==='show'||data.pair==='hide'){st.reveal=data.pair==='show';st.checked=false;st.draft=''}
+ if(data.option){
+  if(b.getAttribute('aria-disabled')==='true')return;
+  const k=11+6*st.turn,key=r[k+2].match(/\[(.+?)\]/)[1];
+  st.chosen=Number(data.option)===(st.order+st.turn)%2?key:r[k+3];
+  if(!st.tried.includes(st.chosen))st.tried.push(st.chosen);
+  chime(st.chosen===key?'yes':'retry');
+ }
+ const box=query('.mini-quiz');box.innerHTML=testCard();
+ const next=byId('pair-draft')||query('[data-pair=advance]',box)||query(data.option?'[data-option="'+data.option+'"]':'button:not(.listen-de)',box);
+ next?.focus({preventScroll:true});next?.scrollIntoView({block:'nearest'});
+ if(st.turn===3)celebrate(query('.fritz',box));
+});
+function readGerman(btn){
+ const synth=window.speechSynthesis;
+ const already=btn.matches('.speaking');synth.cancel();
+ all('.speaking').forEach(x=>x.classList.remove('speaking'));
+ if(already)return;
+ const msg=new SpeechSynthesisUtterance(btn.dataset.speak),voices=synth.getVoices();
+ const german=voices.find(v=>v.localService&&/^de[-_]/i.test(v.lang));
+ const fail=()=>{
+  btn.classList.remove('speaking');
+  if(btn.parentElement&&!btn.parentElement.querySelector('.speech-note')){
+   const p=document.createElement('small');p.className='speech-note';p.role='status';
+   p.textContent=tr('To listen, enable a German voice on your device.','برای شنیدن جمله، صدای آلمانی را در دستگاهتان فعال کنید.');
+   btn.after(p);
+  }
+ };
+ if(!german){fail();return}
+ msg.voice=german;msg.lang=german.lang;msg.rate=.88;msg.onend=()=>btn.classList.remove('speaking');
+ msg.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))fail()};
+ btn.classList.add('speaking');synth.speak(msg);
+}
+if(window.speechSynthesis)window.speechSynthesis.getVoices();
+
 const htmlRoot=document.documentElement;
 const byId=id=>document.getElementById(id);
 const query=(sel,parent=main)=>parent.querySelector(sel);
@@ -6357,6 +6746,7 @@ function snap(){
 }
 function revive(m){
  const api=editions[language];
+ if(byId('pair-draft'))byId('pair-draft').value=cardState().draft||'';
  all('details').forEach((el,i)=>{if(i<m.open.length)el.open=m.open[i]});
  all('.grammar-chart').forEach((chart,i)=>{
   const chosen=all('.chart-control',chart).find(b=>b.dataset.value===m.charts[i]);
