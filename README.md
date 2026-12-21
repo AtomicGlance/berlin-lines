@@ -16,7 +16,8 @@ Try switching between the two on the home page and watch the route change. There
 
 ### Finding your way around
 
-- **Visual lessons** opens 16 illustrated comparisons. Switch from *Ich fahre heute nach Berlin* to *Heute fahre ich nach Berlin* and watch which words move. The verb stays in the second carriage.
+- **Visual lessons** has 48 illustrated comparisons, 12 per level. Switch from *Ich fahre heute nach Berlin* to *Heute fahre ich nach Berlin* and watch which words move. The verb stays in the second carriage.
+- **Match the picture** shows you a German sentence and two scenes. Pick the one that fits. If you miss, you’ll see the sentence that goes with the picture you chose. You can try again without affecting your progress.
 - **Sentences** has a diagram for each of the 138 topics. Hide the second phrase, say the whole sentence aloud, then reveal it to check. Choose **Practise this topic** when you’re ready for a fresh question.
 - **Find my starting point** gives you a short placement test and suggests what to practise first.
 - **Cheat sheets** holds 138 grammar topics. Open a masterclass to compare examples and try a sentence of your own.
@@ -37,7 +38,9 @@ The writing checker uses local grammar rules and examples. It can miss mistakes 
 
 ### فارسی
 
-در «درس‌های تصویری» می‌توانید ۱۶ جفت مثال را با هم مقایسه کنید. مثلاً در درس اول به‌جای «Ich» روی «Heute» بزنید و ببینید کدام واژه‌ها جابه‌جا می‌شوند. فعل در واگن دوم می‌ماند.
+در «درس‌های تصویری» می‌توانید ۴۸ جفت مثال را با هم مقایسه کنید، ۱۲ جفت برای هر سطح. مثلاً در درس جایگاه فعل به‌جای «Ich» روی «Heute» بزنید و ببینید کدام واژه‌ها جابه‌جا می‌شوند. فعل در واگن دوم می‌ماند.
+
+در «تصویر درست را پیدا کن» یک جملهٔ آلمانی و دو تصویر می‌بینید. اگر تصویر دیگری را انتخاب کنید، جملهٔ مربوط به همان تصویر را هم می‌بینید. می‌توانید دوباره امتحان کنید. این تمرین روی امتیاز تسلط شما اثری ندارد.
 
 در بخش «جمله‌ها» هر ۱۳۸ مبحث نمودار دارند. عبارت دوم را پنهان کنید، جمله را از حفظ بگویید و بعد پاسختان را بررسی کنید. برای حل یک سؤال تازه، «تمرین این مبحث» را بزنید.
 
