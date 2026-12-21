@@ -2228,6 +2228,81 @@ main .practice-body .exercise-end{margin-top:22px;padding-top:10px;border-top:1p
  @keyframes drift-in{from{transform:translateX(-73px)}to{transform:none}}
 }
 @media print{.sound-box,.quick-trips{display:none!important}}
+
+main .quick-trips{grid-template-columns:repeat(4,minmax(0,1fr))}
+main .quick-trips button{padding-inline:clamp(10px,1.15vw,18px);gap:10px}
+@media(max-width:970px){main .quick-trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){main .quick-trips button{flex-direction:row;align-items:center;text-align:start;padding:9px 8px;gap:6px;line-height:1.32}main .quick-trips button .trip-art{width:32px}}
+.visual-room,.word-path{--vis-a:var(--violet-dark);--vis-b:var(--route2);--vis-tint:color-mix(in srgb,var(--route2) 12%,var(--surface));--vis-soft:color-mix(in srgb,var(--violet-dark) 11%,var(--surface));overflow-wrap:anywhere}
+.visual-room{margin:36px 0 42px;scroll-margin-block-start:14px}
+.visual-bar,.vis-choose,.vis-switch,.visual-foot,.vis-pair{display:flex;align-items:center;gap:12px}
+.visual-bar{justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
+.visual-bar h2{margin:4px 0 0;font:400 clamp(1.85rem,2.7vw,2.45rem)/1.15 Georgia,serif;letter-spacing:-.03em}
+html[lang=fa] .visual-bar h2{font:700 clamp(1.45rem,2.2vw,2rem)/1.5 Vazirmatn,Tahoma,sans-serif;letter-spacing:0}
+.visual-frame,.word-path{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.vis-choose{background:var(--tint);padding:12px 16px;justify-content:center;gap:8px}
+.vis-choose select,.visual-room button:not(.btn,.listen-de),.word-path button{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:44px;color:var(--ink);font-weight:650;cursor:pointer;padding:7px 14px}
+.vis-choose select{width:min(490px,100%);min-width:0;font-size:1rem;text-align:center;border-color:var(--control-line)}
+.visual-room .vis-choose button{font-size:1.25rem}
+.vis-switch{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:var(--surface);border:1px solid var(--line);flex-wrap:wrap}
+.visual-room .vis-switch button:not(.btn){border:0;flex:auto;min-height:40px}
+.visual-room .vis-switch button[aria-pressed=true]:not(.btn){color:var(--surface);background:var(--ink)}
+.vis-pair{align-items:stretch;gap:0}
+.vis-canvas,.vis-caption{min-width:0;flex:1;padding:clamp(20px,3vw,42px);display:flex;align-items:center;justify-content:center}
+.vis-canvas{background:linear-gradient(165deg,#c7e9fd 0%,#ffe8c8 100%);padding:0;overflow:hidden}
+.vis-canvas svg{display:block;width:100%;height:auto;max-height:354px;direction:ltr}
+html[data-theme=dark] .vis-canvas{background:linear-gradient(160deg,#b5adea,#fac6b8)}
+.vis-caption{flex-direction:column;align-items:flex-start;gap:18px}
+.vis-caption .vis-switch{font-family:'Segoe UI',sans-serif;max-width:100%}
+.vis-german,.path-sentence{direction:ltr;text-align:left;font:400 clamp(1.45rem,2.3vw,2.05rem)/1.5 Georgia,serif;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.vis-german mark,.path-sentence mark{background:var(--vis-tint);color:var(--vis-b);border-radius:.23em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.vis-note{color:var(--muted);margin-top:13px;font-size:1.06rem;line-height:1.6}
+.visual-foot{justify-content:space-between;padding:15px 20px;gap:18px;border-top:1px solid var(--line)}
+.visual-foot button{flex-shrink:0}
+.visual-foot span{color:var(--muted);font-size:.92rem;line-height:1.55}
+.word-path{padding:clamp(16px,2.2vw,30px);margin-bottom:20px;break-inside:avoid}
+.visual-room .word-path{margin:0;border:0;border-radius:0}
+.word-path .visual-bar{gap:6px}
+.word-path .visual-bar strong{color:var(--muted);font-size:.95rem}
+main .word-path .visual-bar button{color:var(--vis-a);border-color:var(--control-line);font-size:.89rem}
+.path-sentence mark,.vis-german mark{padding-inline:0}
+.path-sentence mark:first-of-type{color:var(--vis-a);background:var(--vis-soft)}
+.path-rail{display:grid;grid-template-columns:1fr 1fr;position:relative;gap:clamp(10px,2.5vw,36px);margin-top:22px;text-align:center;isolation:isolate}
+.path-rail:before{content:'';position:absolute;inset:14px 25% auto;height:4px;background:linear-gradient(90deg,var(--vis-a) 50%,var(--vis-b) 50%);z-index:-1}
+.link-node{color:var(--vis-a);min-width:0}
+.link-node:last-child{color:var(--vis-b)}
+.link-node>span{display:grid;place-items:center;width:32px;height:32px;border:3px solid currentColor;border-radius:100%;margin:auto;background:var(--surface);font:700 15px/1 'Segoe UI',sans-serif}
+.link-node b,.link-node small{display:block}
+main .word-path .path-rail .link-node b[lang=de]{text-align:center;line-height:1.45;margin:8px 0 4px;font:650 clamp(1.02rem,1.45vw,1.3rem)/1.45 'Segoe UI',sans-serif}
+main .word-path .path-sentence[lang=de]{font:400 clamp(1.4rem,2.2vw,2rem)/1.5 Georgia,serif}
+.vis-minutes,.vis-hours{transform-origin:0 0}
+.link-node b{font:650 clamp(1.02rem,1.45vw,1.3rem)/1.4 'Segoe UI',sans-serif;margin:8px 0 4px;color:inherit}
+.link-node small{font-size:.97rem;color:var(--muted);line-height:1.5}
+html[lang=fa] .link-node small{direction:rtl}
+@media(max-width:760px){
+ .vis-pair,.visual-foot{flex-direction:column}
+ .vis-canvas,.vis-caption{flex:auto}
+ .visual-foot{align-items:stretch}
+ .vis-choose{gap:5px;padding:9px}
+ .visual-room .vis-choose button:not(.btn){padding:4px 10px}
+ .vis-choose select{font-size:.9rem;padding-inline:4px}
+ .visual-room .vis-switch{max-width:100%}
+ .visual-room .vis-switch button:not(.btn){padding:8px 10px;font-size:.92rem}
+ .visual-room .visual-bar>.vis-switch{width:100%}
+ .word-path .visual-bar{margin-bottom:10px}
+ .vis-caption{gap:12px;padding:16px}
+ .vis-note{font-size:.98rem}
+ .vis-canvas svg{max-height:245px}
+ .link-node small{font-size:.9rem}
+ .word-path{padding:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .visual-room button:not(.btn),.word-path button{transition:background .16s ease,color .16s ease,transform .15s ease}
+ .visual-room button:active,.word-path button:active{transform:scale(.97)}
+ .vis-canvas svg{animation:picture-enter .26s ease-out}
+ @keyframes picture-enter{from{opacity:.6}to{opacity:1}}
+}
+@media print{.word-path button,.visual-room .visual-foot{display:none}.path-rail:before{border-top:2px solid currentColor}.vis-canvas,.path-sentence mark,.vis-german mark{print-color-adjust:exact}}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -2809,8 +2884,8 @@ function home() {
 <div class="hero-copy"><div class="route-sign" dir="ltr"><i></i> BERLIN LINES <span> A1 — B2 </span></div>
 <h1>German,<span>one stop at a time.</span></h1>
 <p>${introSentence()}</p>
-<div class="actions">${homeActions}</div></div>${skyline()}</section><div class="quick-trips"><button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}Sentence Atlas ${iconArrow}</button></div>
-${sceneLab()}${lineMap()}<section class="studio" aria-label="Sentence Atlas">
+<div class="actions">${homeActions}</div></div>${skyline()}</section><div class="quick-trips">${galleryLink()}<button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}Sentence Atlas ${iconArrow}</button></div>
+${sceneLab()}${visualGallery()}${lineMap()}<section class="studio" aria-label="Sentence Atlas">
 <div class="station-head"><h2>Sentence Atlas</h2><select id="station" aria-label="Choose a situation">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">Next situation</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -4163,6 +4238,7 @@ function topicMasterclass(skill){
  return `<details class="topic-masterclass" id="deep-${skill.id}">
  <summary>${say('Masterclass · understand and use this pattern','کلاس کامل · این ساختار را بفهمید و به کار ببرید')}</summary>
  <div class="topic-body">
+ ${linkDiagram(skill.id)}
  ${rehearsal(skill,say,esc)}
  <h4>${say('The rule','قاعده')}</h4>
  <p>${esc(skill.rule)}</p>
@@ -4697,7 +4773,7 @@ function home() {
 <h1>آلمانی یاد بگیرید،<span>ایستگاه به ایستگاه</span></h1>
 <p>${introSentence()}</p>
 <div class="actions">${homeActions}</div>
-</div>${skyline()}</section><div class="quick-trips"><button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}اطلس جمله‌ها ${iconArrow}</button></div>${sceneLab()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
+</div>${skyline()}</section><div class="quick-trips">${galleryLink()}<button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}اطلس جمله‌ها ${iconArrow}</button></div>${sceneLab()}${visualGallery()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
 <div class="station-head"><h2>اطلس جمله‌ها</h2><select id="station" aria-label="انتخاب موقعیت">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">موقعیت بعدی</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -6036,6 +6112,7 @@ function topicMasterclass(skill){
  return `<details class="topic-masterclass" id="deep-${skill.id}">
  <summary>${say('Masterclass · understand and use this pattern','کلاس کامل · این ساختار را بفهمید و به کار ببرید')}</summary>
  <div class="topic-body">
+ ${linkDiagram(skill.id)}
  ${rehearsal(skill,say,esc)}
  <h4>${say('The rule','قاعده')}</h4>
  <p>${esc(skill.rule)}</p>
@@ -6950,6 +7027,226 @@ function readGerman(btn){
  btn.classList.add('speaking');synth.speak(msg);
 }
 if(window.speechSynthesis)window.speechSynthesis.getVoices();
+
+const wordLinks={"A1.01.1":["Kommen","Sie","Formal verb form","فعل در خطاب رسمی","Polite address","خطاب محترمانه"],"A1.01.2":["Wir","sind","Speaker and others","گوینده و دیگران","First person plural","اول شخص جمع"],"A1.02.1":["Du","hast","One familiar person","یک مخاطب خودمانی","Second person singular","دوم شخص مفرد"],"A1.02.2":["Liest","du","Stem vowel changes","تغییر واکهٔ ریشه","Informal singular","مفرد خودمانی"],"A1.03.1":["Nach der Arbeit","hole","One opening phrase","یک عبارت در آغاز","Verb in slot two","فعل در جایگاه دوم"],"A1.03.2":["Wann","öffnet","Ask about time","پرسش دربارهٔ زمان","Verb follows directly","فعل بلافاصله بعد از آن"],"A1.04.1":["Das","Küchenfenster","Neuter article","حرف تعریف خنثی","Final noun sets gender","جنسیت از بخش آخر"],"A1.04.2":["Zwei","Töchter","More than one","بیش از یکی","Plural with umlaut","جمع با اوملاوت"],"A1.05.1":["Ein Bus","wartet","Nominative subject","فاعل در نومیناتیو","Singular verb","فعل مفرد"],"A1.05.2":["Anna","ihren Schlüssel","Owner","صاحب کلید","Masculine accusative","مذکر در آکوزاتیو"],"A1.05.3":["kaufe","Brot","Buying","خریدن","Unspecified amount","مقدار نامشخص"],"A1.05.4":["ist","eine erfahrene Ärztin","Linking verb","فعل ربطی","Role in nominative","نقش در نومیناتیو"],"A1.06.1":["brauchen","einen größeren Tisch","What do we need?","چه لازم داریم؟","Accusative object","مفعول آکوزاتیو"],"A1.06.2":["mein Schlüssel","ihn","Masculine noun","اسم مذکر","Object pronoun","ضمیر مفعولی"],"A1.06.3":["gibt es","zwei Aufzüge","Fixed singular verb","فعل همیشه مفرد","What exists","آنچه وجود دارد"],"A1.07.1":["keinen","Kaffee","Negative article","حرف تعریف منفی","Masculine object","مفعول مذکر"],"A1.07.2":["nicht","Doch","Negative question","پرسش منفی","Contradict the negative","رد کردن برداشت منفی"],"A1.08.1":["denn","der Bus fällt aus","Reason connector","پیوند علّت","Main clause order","ترتیب جملهٔ اصلی"],"A1.08.2":["Jeden Freitag","gehen","Recurring time","زمان تکرارشونده","Verb in slot two","فعل در جایگاه دوم"],"A1.09.1":["rufe","an","Conjugated stem","بخش صرف‌شده","Detached prefix","پیشوند جداشده"],"A1.09.2":["möchte","gehen","Wish","خواسته","Infinitive at the end","مصدر در پایان"],"A1.09.3":["musst","nicht","Necessity","ضرورت","Removes the obligation","رفع اجبار"],"A1.10.1":["Lies","den ersten Satz","Informal command","دستور خودمانی","What to read","آنچه باید خواند"],"A1.10.2":["Unterschreiben","Sie","Verb first","فعل در آغاز","Polite addressee","مخاطب رسمی"],"A1.11.1":["am Montag","um halb acht","Day","روز","Clock time","ساعت"],"A1.11.2":["zu Hause","nach Hause","Location","مکان","Destination","مقصد"],"A1.11.3":["nach Wien","in die Schweiz","City without article","شهر بدون حرف تعریف","Country with article","کشور با حرف تعریف"],"A1.11.4":["drei Liter","zwei Eier","Unit of measure","واحد اندازه‌گیری","Counted items","چیزهای شمردنی"],"A1.11.5":["zum Bahnhof","im Café","To a destination","به‌سوی مقصد","At a location","در یک مکان"],"A1.12.1":["war ich krank","hatte Fieber","Past state","وضعیت در گذشته","Symptom with haben","نشانهٔ بیماری با haben"],"A1.12.2":["habe ich gearbeitet","arbeite ich","Completed event","رویداد تمام‌شده","Plan in present tense","برنامهٔ آینده با فعل حال"],"A2.01.1":["helfe","den neuen Nachbarn","Verb takes dative","فعل با داتیو","Plural recipients","گیرندگان جمع"],"A2.01.2":["mir","helfen","Dative pronoun","ضمیر داتیو","Verb sets the case","حالت را فعل تعیین می‌کند"],"A2.02.1":["joggen","im Park","Movement","حرکت","Within one place","در محدودهٔ یک مکان"],"A2.02.2":["mit dem Rad","für einen guten Zweck","Dative after mit","داتیو پس از mit","Accusative after für","آکوزاتیو پس از für"],"A2.02.3":["Komm","herein","Come towards me","به سمت من بیا","From outside to inside","از بیرون به داخل"],"A2.02.4":["auf den Tisch","auf dem Tisch","New position","مقصد جابه‌جایی","Resulting location","محل استقرار"],"A2.03.1":["sind nach Bonn gefahren","habe meine Schwester zum Bahnhof gefahren","We travelled","خودمان رفتیم","I drove someone","کسی را رساندم"],"A2.03.2":["abgesagt","geändert","After the prefix","بعد از پیشوند","Before the stem","پیش از ریشه"],"A2.03.3":["durfte","spielen","Past permission","اجازه در گذشته","Bare infinitive","مصدر بدون zu"],"A2.04.1":["Ich","mich","Subject","فاعل","Refers back to me","اشاره به خودم"],"A2.04.2":["mir","die Hände","Dative reflexive","ضمیر بازتابی داتیو","Body part as object","عضو بدن در نقش مفعول"],"A2.04.3":["Wir","einander","Multiple people","چند نفر","Reciprocal action","عمل دوطرفه"],"A2.05.1":["heiß","heiße","After the linking verb","بعد از فعل ربطی","Before the noun","پیش از اسم"],"A2.05.2":["Ein kalter Wind","Der kalte Wind","Adjective marks gender","صفت نشانگر جنسیت است","Article marks gender","حرف تعریف نشانگر جنسیت است"],"A2.06.1":["genauso schnell wie","schneller als","Equal speed","سرعت برابر","Greater speed","سرعت بیشتر"],"A2.06.2":["lieber","Am liebsten","Stronger preference","ترجیح بیشتر","Favourite","انتخاب اول"],"A2.06.3":["im dritten Stock","eine halbe Stunde","Position in a sequence","جایگاه در ترتیب","Fraction of an hour","کسری از ساعت"],"A2.07.1":["dein Fahrrad","meins","Possessive with noun","ملکی همراه اسم","Stands alone","ضمیر ملکی مستقل"],"A2.07.2":["Jemand","niemand","An unknown person","فردی نامشخص","No one","هیچ‌کس"],"A2.07.3":["einen Stift","keinen","Masculine object","مفعول مذکر","Negative substitute","جانشین منفی اسم"],"A2.07.4":["Welchen Mantel","Was für einen Mantel","Which specific one?","کدام پالتو؟","What kind?","چه نوع پالتویی؟"],"A2.07.5":["den Schlüssel","irgendwo","Known object","چیز مشخص","Unknown place","جای نامعلوم"],"A2.08.1":["weil","muss","Reason clause begins","آغاز جملهٔ علّی","Finite verb last","فعل صرف‌شده در پایان"],"A2.08.2":["Wenn du Zeit hast","gehen","Whole first slot","تمام جایگاه اول","Main verb next","سپس فعل جملهٔ اصلی"],"A2.08.3":["Solange","Sobald","Throughout a period","در تمام مدت","As soon as","به‌محض اینکه"],"A2.09.1":["wann","abfährt","Embedded question","پرسش غیرمستقیم","Prefix stays attached","پیشوند جدا نمی‌شود"],"A2.09.2":["ob","ist","Yes or no?","بله یا نه؟","Verb at the end","فعل در پایان"],"A2.09.3":["Wem","Wessen","To whom?","به چه کسی؟","Whose?","مال چه کسی؟"],"A2.10.1":["Seit einem Jahr","Vor einem Jahr","Continuing until now","ادامه تا امروز","A point in the past","نقطه‌ای در گذشته"],"A2.10.2":["von acht bis zwölf","eine Stunde","Start and end","آغاز و پایان","Duration","مدت"],"A2.11.1":["Deshalb","komme","Result in first slot","بیان نتیجه در آغاز","Finite verb follows","سپس فعل صرف‌شده"],"A2.11.2":["dem Kind den Ball","ihn dem Kind","Two noun phrases","دو گروه اسمی","Pronoun first","اول ضمیر"],"A2.11.3":["Was machst du","denn","Question","پرسش","Adds curiosity","لحن کنجکاوانه"],"A2.11.4":["man","einem","General subject","فاعل عام","Dative counterpart","صورت داتیو"],"A2.12.1":["Könnten","Sie","Polite request","درخواست مؤدبانه","Formal address","خطاب رسمی"],"A2.12.2":["habe vor","aufzustehen","Intention","قصد","Inside the verb","جای zu درون فعل"],"B1.01.1":["schrieb","wartete","Stem changes","تغییر ریشه","Regular past ending","پایانهٔ گذشتهٔ باقاعده"],"B1.01.2":["ankam","war der Zug schon abgefahren","Past reference point","نقطهٔ مرجع در گذشته","Earlier event","رویداد پیشین"],"B1.02.1":["Als ich klein war","Wenn es regnete","One stage of life","یک دوره از زندگی","Repeated occasions","موقعیت‌های تکراری"],"B1.02.2":["gegessen hatten","gingen","First event","رویداد اول","Later event","رویداد بعدی"],"B1.03.1":["Die Tür","des Hauses","Part","جزء","Whole in genitive","کل در گنیتیو"],"B1.03.2":["den","Kollegen","Accusative article","حرف تعریف آکوزاتیو","Weak noun ending","پایانهٔ اسم ضعیف"],"B1.03.3":["Trotz","des Regens","Concession","با وجودِ","Genitive complement","متمم گنیتیو"],"B1.03.4":["Die","Anmeldung","Feminine article","حرف تعریف مؤنث","Noun ending in -ung","اسم با پسوند ‎-ung"],"B1.03.5":["Max’","Leas","After an x","پس از x","Possessive ending","پایانهٔ ملکی"],"B1.04.1":["Mit","frischem Brot","Dative required","نیاز به داتیو","Adjective shows case","صفت نشانگر حالت است"],"B1.04.2":["unsere","alten Freunde","Possessive determiner","تعیین‌کنندهٔ ملکی","Plural with adjective","اسم جمع همراه صفت"],"B1.04.3":["zerbrechlich","aus Glas","Property","ویژگی","Material","جنس"],"B1.04.4":["denselben Schlüssel","ihn","One shared key","یک کلید مشترک","Same object again","اشاره به همان کلید"],"B1.05.1":["warten auf","Warten auf","Verb and preposition","فعل و حرف اضافه","Noun keeps the link","حفظ حرف اضافه با اسم"],"B1.05.2":["Worauf","Auf das Ergebnis","Ask about a thing","پرسش دربارهٔ یک چیز","Same preposition","همان حرف اضافه"],"B1.05.3":["danke dir","brauche dich","Dative after danken","داتیو با danken","Accusative after brauchen","آکوزاتیو با brauchen"],"B1.05.4":["aus Holz","von meiner Schwester","Material","جنس","Source","منشأ"],"B1.05.5":["mir","bekannt","Person in dative","شخص در داتیو","Adjective sets case","صفت تعیین‌کنندهٔ حالت"],"B1.05.6":["Montags","Am Montag","Every Monday","دوشنبه‌ها","One Monday here","اینجا یک دوشنبهٔ مشخص"],"B1.06.1":["Die Frau","der","Feminine singular","مؤنث مفرد","Dative with helfen","داتیو با helfen"],"B1.06.2":["die Kollegin","mit der","Person described","شخص مورد نظر","Dative after mit","داتیو پس از mit"],"B1.07.1":["kann morgen kommen","hoffe, pünktlich zu sein","Modal plus infinitive","فعل وجهی و مصدر","Hope with zu","امید داشتن همراه zu"],"B1.07.2":["Ich öffne das Fenster","damit die Kinder besser schlafen können","Action","عمل","Purpose with a new subject","هدف با فاعلی دیگر"],"B1.07.3":["darauf","dass du morgen kommst","Points forward","اشاره به ادامهٔ جمله","What I look forward to","آنچه منتظرش هستم"],"B1.08.1":["Obwohl es regnet","Trotzdem","Concessive clause","جملهٔ وابسته با «با اینکه»","Adverb in main clause","قید در جملهٔ اصلی"],"B1.08.2":["nicht am Dienstag","sondern am Mittwoch","Rejected day","روز ردشده","Correction","روز درست"],"B1.09.1":["hätte","würde ich öfter kochen","Imagined condition","شرط فرضی","Imagined result","نتیجهٔ فرضی"],"B1.09.2":["An deiner Stelle","würde ich früher losfahren","Your situation","موقعیت تو","Advice","پیشنهاد"],"B1.10.1":["wird","repariert","Passive auxiliary","فعل کمکی مجهول","Action on the bridge","کاری که روی پل انجام می‌شود"],"B1.10.2":["muss","bezahlt werden","Obligation","الزام","Passive infinitive","مصدر مجهول"],"B1.10.3":["kalt geworden","repariert worden","Change of state","تغییر حالت","Completed passive action","عمل انجام‌شده در مجهول"],"B1.11.1":["Am Samstag treffen wir uns","werde den Termin bestätigen","Scheduled plan","قرار از پیش تعیین‌شده","Commitment","تعهد"],"B1.11.2":["regnet es","kommen drei Gäste","Weather subject","فاعل صوری برای هوا","Plural subject","فاعل جمع"],"B1.11.3":["morgen wegen des Streiks","mit dem Auto nach Bonn","Time and reason","زمان و علت","Means and destination","وسیله و مقصد"],"B1.12.1":["es","mir","Accusative pronoun","ضمیر آکوزاتیو","Dative pronoun","ضمیر داتیو"],"B1.12.2":["Nicht heute, sondern morgen","bringe","One contrast in slot one","یک تقابل در جایگاه اول","Verb in slot two","فعل در جایگاه دوم"],"B2.01.1":["wohne ich in Berlin","hatte ich schon zehn Jahre in Köln gelebt","Still true now","همچنان برقرار","Before a past move","پیش از نقل مکان در گذشته"],"B2.01.2":["Bis Freitag","geschrieben haben","Future deadline","مهلت آینده","Completed by then","تا آن زمان تمام شده"],"B2.02.1":["losgefahren wäre","hätte ich den Zug erreicht","Unreal past condition","شرط خلاف واقع در گذشته","Missed result","نتیجه‌ای که رخ نداد"],"B2.02.2":["geschlafen hätte","wäre ich jetzt wacher","Imagined past","گذشتهٔ فرضی","Present consequence","پیامد در زمان حال"],"B2.02.3":["Hätte ich Ihre Nummer","würde ich Sie anrufen","Condition without wenn","شرط بدون wenn","Consequence","نتیجه"],"B2.03.1":["habe","arbeiten müssen","Perfect auxiliary","فعل کمکی پرفکت","Two infinitives","دو مصدر"],"B2.03.2":["brauchst nur","anzurufen","Limited requirement","الزام محدود","Infinitive with zu","مصدر همراه zu"],"B2.03.3":["höre sie unten singen","scheint zu üben","Perception","ادراک حسی","Appearance","آنچه به نظر می‌رسد"],"B2.03.4":["setzt uns über","übersetzt","Crossing the water","عبور از آب","Translating","ترجمه کردن"],"B2.03.5":["behauptet","verloren zu haben","Present claim","ادعای فعلی","Earlier loss","گم کردن در گذشته"],"B2.04.1":["brennt noch Licht","muss noch da sein","Evidence","نشانه","Strong inference","استنباط قوی"],"B2.04.2":["will den Unfall gesehen haben","soll unverletzt sein","His own claim","ادعای خودش","Other people’s report","گفتهٔ دیگران"],"B2.05.1":["wird gerade geöffnet","ist sie geöffnet","In progress","در حال انجام","Resulting state","حالت حاصل"],"B2.05.2":["wird hier getanzt","darf bis Mitternacht getanzt werden","Activity without a subject","فعالیت بدون فاعل","Permission in the passive","اجازه در ساخت مجهول"],"B2.05.3":["Die Kundin","bekommt den Betrag erstattet","Recipient as subject","گیرنده در نقش فاعل","Refund received","بازپرداخت مبلغ"],"B2.06.1":["lässt sich leicht öffnen","ist leicht zu öffnen","Possible with sich lassen","بیان امکان با sich lassen","Equivalent with sein","معادل آن با sein"],"B2.06.2":["Der Antrag ist","Sie haben","Document as subject","مدرک در نقش فاعل","Responsible person","شخص مسئول"],"B2.07.1":["einen Mann","dessen Hund","Masculine antecedent","مرجع مذکر","His dog","سگ او"],"B2.07.2":["gestern gelieferten","Stühle","Modifier before noun","توصیف پیش از اسم","Noun being described","اسم توصیف‌شده"],"B2.07.3":["mit Frau Kaya","der neuen Projektleiterin","Dative after mit","داتیو پس از mit","Same case in apposition","بدل با همان حالت"],"B2.08.1":["erklärte","sei","Reporting verb","فعل نقل قول","Reported statement","نقل قول غیرمستقیم"],"B2.08.2":["Die Zeugen erklärten","sie hätten nichts gehört","Source of report","منبع گفته","Distinct reported form","صورت متمایز نقل قول"],"B2.08.3":["sagte","habe den Brief bereits gelesen","Reporting moment","زمان نقل قول","Earlier action","عمل پیشین"],"B2.09.1":["Selbst wenn","zumal","Even if","حتی اگر","Especially because","به‌ویژه چون"],"B2.09.2":["Je öfter","desto sicherer","Increasing frequency","افزایش دفعات","Increasing confidence","افزایش تسلط"],"B2.09.3":["ohne dass","außer wenn","What did not happen","آنچه رخ نداد","Exception","استثنا"],"B2.09.4":["sodass","so kalt, dass","Result of an event","نتیجهٔ یک رویداد","Degree and result","شدت و پیامد"],"B2.10.1":["Obwohl es regnete","Trotz des Regens","Clause with a verb","جمله با فعل","Noun in genitive","اسم در گنیتیو"],"B2.10.2":["trifft","eine Entscheidung","Light verb","فعل سبک","Noun carries the meaning","اسم حامل معناست"],"B2.10.3":["Infolge des Unfalls","Anhand der Fotos","Cause","علت","Evidence used","مدرک مورد استفاده"],"B2.11.1":["Nur","Lena","Focus particle","واژهٔ محدودکننده","The only reader","تنها خواننده"],"B2.11.2":["es","dass du gehst","Placeholder","جای‌نگهدار","What I regret","آنچه از آن ناراحتم"],"B2.11.3":["erfahren","dass der Kurs ausfällt","Verb bracket closes","پایان چارچوب فعلی","Clause after the bracket","جملهٔ وابسته پس از آن"],"B2.12.1":["weder günstig","noch flexibel","First rejected quality","ویژگی اول نفی می‌شود","Second rejected quality","ویژگی دوم نفی می‌شود"],"B2.12.2":["Die Stadt sperrt die Brücke","Deshalb","Cause","علت","Introduces the effect","آغاز بیان پیامد"]};
+function pictureArt(type,side,parts){
+ const s=!!side,ink='#232142',cream='#fff9e6',mint='#55c6ac',pink='#ff907c',gold='#ffd158',blue='#7462cb';
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const group=(x,y,inside,extra='')=>`<g transform="translate(${x} ${y})" ${extra}>${inside}</g>`;
+ const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+ const box=(x,y,w,h,fill,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+ const line=(d,fill='none',attr='')=>`<path d="${d}" fill="${fill}" ${attr}/>`;
+ const tag=(x,y,t,size=17,fill=ink)=>`<text x="${x}" y="${y}" font-size="${size}" stroke="none" fill="${fill}" text-anchor="middle">${t}</text>`;
+ const arrow=(x,y,w,color=ink)=>group(x,y,line('M0 0H'+w+'m-9 -7 9 7-9 7','none',`stroke="${color}" stroke-width="4"`));
+ const tree=(x,y)=>group(x,y,dot(0,-29,18,mint)+line('M0 0v-30l-7-6M0-22l8-6'));
+ const person=(x,y,name,jacket,hair=ink)=>group(x,y,
+  line('M-34 29q3-28 34-28t34 28z',jacket)+dot(0,-13,23,'#ffc399')+line('M-23-14q-4-31 25-26 22 0 22 27l-10-12q-10 10-37 11',hair)+dot(-8,-12,1.5,ink)+dot(8,-12,1.5,ink)+line('M-5-3q5 5 10 0')+tag(0,51,name));
+ const cloud=(x,y)=>group(x,y,line('M0 0q1-13 18-12 15-30 37 0 13-5 18 12Z',cream,'stroke="none" opacity=".8"'));
+ const town=()=>dot(339,53,29,gold)+cloud(35,49)+cloud(224,74)+
+  `<g stroke="none" opacity=".24">${repeat(13,i=>box(34*i-5,106+(i*37)%57,36,82,blue,1))}</g>`+box(-10,163,440,106,'#a8dfbf',0);
+ const timeline=(x1,x2,a,b,progress=true)=>line('M40 143H380m-11-8 11 8-11 8')+
+  (progress?line('M'+x1+' 143H'+x2,'none','stroke="#5541b0" stroke-width="9"'):'')+
+  dot(x1,143,10,gold)+dot(x2,143,10,mint)+tag(x1,177,a,16)+tag(x2,177,b,16);
+ const bike=(x,y,c)=>group(x,y,dot(-21,0,15,cream)+dot(21,0,15,cream)+line('M-21 0l17-19 25 19H-21M21 0l-10-32h9M-4-19l-5-7h-5')+line('M-8-26l9-15 12 9M-8-26l11 8-3 15','none',`stroke="${c}" stroke-width="8"`)+dot(5,-51,8,'#feb587'));
+ const key=(x,y)=>group(x,y,line('M-10-6h49v16h-9v-5h-9v6h-8V6h-23a16 16 0 1 1 0-12Z',gold)+dot(-28,0,5,cream));
+ let art='';
+ if(parts.length>1){
+  const pos=type==='clause'?(s?3:2):1;
+  art=town()+box(0,169,420,10,ink,0)+repeat(4,i=>group(i*100+11,0,dot(23,160,9,ink)+dot(78,160,9,ink)+box(0,88,98,68,i===pos?gold:cream)+box(7,94,84,7,i===pos?pink:mint,3)+tag(49,132,parts[i].replace('.',''),parts[i].length>9?15:18).replace('<text','<text data-word="'+parts[i].toLowerCase().replace('.','')+'"')))+tag(pos*100+60,66,'Verb',18)+line('M'+(pos*100+60)+' 73v12')+tag(210,209,type==='prefix'?'anrufen':type==='clause'?'Ich gehe ins Bett, …':'1     +     2     +     3     +     4',19);
+ }else if(type==='clock'){
+  art=dot(146,122,98,ink)+dot(146,118,97,gold)+dot(146,118,86,cream)+repeat(12,i=>{
+   const a=i*Math.PI/6;return tag(146+Math.sin(a)*69,124-Math.cos(a)*69,i||12,17);
+  })+group(146,118,'<g class="vis-hours">'+line('M0 0v-42','none',`transform="rotate(${s?240:225})" stroke-width="8"`)+'</g><g class="vis-minutes">'+line('M0 0v-60','none',`transform="rotate(${s?0:180})" stroke="#b12d35" stroke-width="5"`)+'</g>'+dot(0,0,6,ink))+box(266,93,128,53,ink)+tag(330,128,s?'08:00':'07:30',28,cream);
+ }else if(type==='home'){
+  art=town()+tree(40,176)+tree(369,179)+box(217,85,116,112,cream)+line('M195 98l79-66 78 66z',pink)+box(277,132,36,65,blue,2)+box(228,117,33,38,'#a4d8ff',2)+
+   (s?person(93,165,'Mina',gold)+arrow(138,162,65):group(244,136,dot(0,0,12,'#ffc399')+line('M-12 0q1-23 23-5z',ink)+dot(-4,1,1,ink)+dot(4,1,1,ink))+tag(245,182,'Mina'));
+ }else if(type==='bottle'){
+  const bottle=group(0,0,line('M-10 0h20v27q14 10 14 26v43q0 7-7 7h-34q-7 0-7-7V53q0-16 14-26z',mint)+box(-13,-3,26,12,gold,2)+box(-24,50,48,36,cream,1)+dot(0,68,11,pink)+line('M-13 40v5m0 46v4','none','stroke="white" stroke-width="4"'));
+  art=box(0,196,420,70,'#fdcf9d',0)+box(182,164,18,62,'#9b6159',2)+box(345,164,18,62,'#9b6159',2)+box(150,145,247,20,'#f49b5b',5)+box(28,24,91,94,cream)+line('M37 33h73v76H37z','#8bccf1')+dot(85,55,14,gold)+line('M37 72h73M72 33v76')+
+   (s?'':line('M134 160Q164 30 242 64l-12-15m12 15-17 4','none','stroke-dasharray="6 6" stroke-width="4"'))+group(271,41,`<g class="vis-bottle" transform="translate(${s?'0 0':'-148 70'})">${bottle}</g>`);
+ }else if(type==='race'){
+  art=box(24,36,372,179,cream,17)+line('M66 119h309M97 46v158M370 46v158','none','stroke-dasharray="5 6"')+tag(60,85,'Lea')+tag(60,171,'Tom')+'<g class="vis-bike">'+bike(s?320:220,102,blue)+'</g>'+bike(220,190,'#b5462e')+arrow(115,89,s?145:57)+arrow(115,174,57);
+ }else if(type==='since'){
+  art=box(45,28,110,76,cream)+box(45,28,110,24,pink)+tag(100,84,'−2',26)+box(267,28,110,76,cream)+box(267,28,110,24,mint)+tag(322,84,'heute',21)+timeline(100,322,'vor 2 Jahren','jetzt',s)+tag(210,214,s?'wohnen':'umziehen',20);
+ }else if(type==='departure'){
+  const x=s?98:261;
+  art=group(x-60,47,box(0,0,120,48,gold)+repeat(5,i=>box(i*22+7,7,17,20,cream,2))+dot(23,48,8,ink)+dot(92,48,8,ink))+line('M'+x+' 105v28')+
+  (s?timeline(98,290,'Abfahrt','Ankunft'):line('M38 143H380m-10-7 10 7-10 7')+dot(x,143,10,gold)+tag(x,178,'Ankunft + Abfahrt'))+tag(210,218,s?'zuerst  →  danach':'gleichzeitig',18);
+ }else if(type==='keys'){
+  art=person(80,124,'Mia',pink)+person(340,124,'Ali',mint)+
+   (s?key(210,82)+key(210,162):key(210,116)+line('M128 151q80 53 162 0l-13 2m13-2-2 12'))+tag(210,216,s?'2 Schlüssel':'1 Schlüssel',21);
+ }else if(type==='help'){
+  art=person(78,123,'Frau',gold)+person(342,123,'ich',mint)+tag(210,95,s?'helfe':'hilft',21)+(s?group(287,118,arrow(0,0,154),'transform-origin="0 0"').replace('translate(287 118)','translate(287 118) scale(-1 1)'):arrow(133,118,154))+tag(210,172,s?'ich → der':'die → mir',21);
+ }else if(type==='bridge'){
+  art=town()+box(0,158,420,90,'#75b2e3',0)+line('M0 132h420v61h-24q-44-78-91 0h-34q-57-79-117 0h-38q-42-79-92 0H0Z',s?gold:cream)+line('M0 138h420')+
+  repeat(3,i=>group(80+i*40,116,box(-15,-11,30,26,s?cream:gold)+dot(0,-23,14,'#ffc696')+line('M-16-26q15-24 32 0z',gold)))+box(s?217:50,28,149,38,ink)+tag(s?292:124,53,s?'Die Brücke':'Das Team',19,cream)+line(s?'M291 67v58l-6-8m6 8 6-8':'M124 66v10');
+ }else if(type==='sleep'){
+  art=dot(81,75,29,blue)+dot(94,66,21,cream)+tag(83,116,'Schlaf')+timeline(83,333,'gestern','jetzt',s)+group(s?333:150,76,dot(0,0,29,gold)+dot(-10,-5,2,ink)+dot(10,-5,2,ink)+line('M-12 5q12 18 24 0')+tag(0,42,'fitter',15))+tag(210,212,s?'damals → jetzt':'damals',19);
+ }else if(type==='door'){
+  art=box(-3,197,426,54,'#ecba96',0)+box(131,27,158,174,ink,1)+box(141,37,138,160,'#a4dbef',1)+dot(236,80,24,gold)+cloud(159,104)+line('M141 151l80-38 58 26v58H141Z',mint)+
+  (s?line('M141 37l-46-17v200l46-23z',pink)+dot(108,126,5,gold):line('M141 37l90-17v201l-90-24z',pink)+dot(214,127,7,gold)+line('M290 140q-35 30-73 19l11-6m-11 6 6 11','none','stroke-width="4"'));
+ }else if(type==='speech'){
+  art=person(80,165,'Lea',pink)+person(340,165,'Ben',mint)+box(s?131:31,24,256,57,cream,21)+line(s?'M302 80l32 22-4-22':'M72 80l9 23 25-23',cream)+tag(s?259:160,59,s?'Lea sei müde.':'Ich bin müde.',23);
+ }else{
+  art=person(75,81,'Lena',gold)+person(209,81,'Max',mint)+person(345,81,'Jana',pink)+repeat(3,i=>box(i*135+14,168,122,44,i===0&&s?gold:cream)+tag(i*135+75,196,['Bericht','Brief','Buch'][i]))+line('M75 143v21m-5-6 5 6 5-6')+
+  (s?box(136,158,270,63,'#e3dbfa',0).replace('/>',' opacity=".75" stroke="none"/>'):box(130,20,277,125,'#e3dbfa',0).replace('/>',' opacity=".75" stroke="none"/>'))+line(s?'M193 172l32 35m-32 0 32-35m103 0 32 35m-32 0 32-35':'M193 45l32 35m-32 0 32-35m103 0 32 35m-32 0 32-35','none','stroke="#ac3340" stroke-width="4"');
+ }
+ return `<svg viewBox="0 0 420 244" dir="ltr" lang="de" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, sans-serif" font-weight="700">${art}</svg>`;
+}
+
+const visualLessons=[
+ ['A1.03.1','order','Ich','Heute',
+ ['Ich|fahre|heute|nach Berlin.','Start with the traveller. The verb comes next.','اول از مسافر می‌گوییم. فعل درست بعد از فاعل می‌آید.'],
+ ['Heute|fahre|ich|nach Berlin.','Lead with the time. The verb keeps its seat and the subject moves behind it.','زمان را اول بیاورید. فعل سر جایش می‌ماند و فاعل به بعد از فعل می‌رود.']],
+ ['A1.09.1','prefix','anrufen','Ich rufe … an',
+ ['Ich|will|dich|anrufen.','The modal carries the ending. The infinitive stays in one piece.','فعل وجهی صرف می‌شود و مصدر یکپارچه می‌ماند.'],
+ ['Ich|rufe|dich|an.','Without the modal, rufe takes the second slot and an travels to the end.','بدون فعل وجهی، rufe در جایگاه دوم و an در آخر جمله می‌آید.']],
+ ['A1.11.1','clock','halb acht','acht',
+ ['Wir treffen uns [um halb acht].','Halfway to eight means 7:30. Read the next hour on the clock.','نیم ساعت مانده به هشت، یعنی ۷:۳۰. در آلمانی ساعت بعد را می‌گوییم.'],
+ ['Wir treffen uns [um acht].','The minute hand reaches twelve. Now it’s eight o’clock.','عقربهٔ دقیقه‌شمار روی دوازده است. حالا ساعت هشت است.']],
+ ['A1.11.2','home','zu Hause','nach Hause',
+ ['Mina ist [zu Hause].','Where is Mina? She is already inside.','مینا کجاست؟ همین حالا در خانه است.'],
+ ['Mina geht [nach Hause].','Where is she going? Home is the destination.','مینا کجا می‌رود؟ مقصدش خانه است.']],
+ ['A2.02.4','bottle','stellen','stehen',
+ ['Ich stelle die Flasche [auf den Tisch].','The bottle changes position. The tabletop is the destination, so use the accusative.','بطری را جابه‌جا می‌کنم. مقصد روی میز است، پس آکوزاتیو می‌آید.'],
+ ['Die Flasche steht [auf dem Tisch].','The bottle is already upright there. Describe its location with the dative.','بطری روی میز قرار دارد. برای بیان مکانش داتیو به کار می‌رود.']],
+ ['A2.06.1','race','genauso … wie','schneller als',
+ ['Lea fährt [genauso schnell wie] Tom.','They cover the same distance in the same time. Use wie for equality.','در زمان یکسان مسافت برابری طی می‌کنند. برای برابری از wie استفاده کنید.'],
+ ['Lea fährt [schneller als] Tom.','In the same time Lea gets farther. Use als after the comparative.','در همان مدت، لئا جلوتر می‌رود. بعد از صفت تفضیلی از als استفاده کنید.']],
+ ['A2.08.1','clause','denn','weil',
+ ['denn|ich|bin|müde.','Denn links two main clauses. Count from ich to find the verb in second place.','بعد از denn یک جملهٔ اصلی داریم. از ich بشمارید تا فعل را در جایگاه دوم ببینید.'],
+ ['weil|ich|müde|bin.','Weil opens a subordinate clause. The finite verb now closes it.','weil جملهٔ وابسته را آغاز می‌کند. فعل صرف‌شده در پایان می‌آید.']],
+ ['A2.10.1','since','vor','seit',
+ ['[Vor zwei Jahren] bin ich nach Berlin gezogen.','One move, two years ago. A dot marks the event.','دو سال پیش به برلین آمدم. نقطه، زمان نقل مکان را نشان می‌دهد.'],
+ ['[Seit zwei Jahren] wohne ich in Berlin.','The line reaches today. German uses the present for a situation that continues.','خط تا امروز ادامه دارد. چون هنوز در برلین زندگی می‌کنم، فعل به زمان حال می‌آید.']],
+ ['B1.01.2','departure','fuhr ab','war abgefahren',
+ ['Als ich ankam, [fuhr der Zug ab].','The train left as I arrived. Both events share a point on the timeline.','همان موقع که رسیدم، قطار حرکت کرد. دو رویداد هم‌زمان‌اند.'],
+ ['Als ich ankam, [war der Zug schon abgefahren].','The train left first. The past perfect puts departure before my arrival.','قطار پیش از رسیدن من رفته بود. ماضی بعید رویداد زودتر را نشان می‌دهد.']],
+ ['B1.04.4','keys','denselben','den gleichen',
+ ['Wir benutzen [denselben] Schlüssel.','One physical key passes between us.','فقط یک کلید داریم و آن را به هم می‌دهیم.'],
+ ['Wir haben [den gleichen] Schlüssel.','Here we each have a matching copy. In everyday speech the distinction can blur.','اینجا هر کدام یک نسخه از همان کلید داریم. در گفتار روزمره این تفاوت همیشه رعایت نمی‌شود.']],
+ ['B1.06.1','help','die','der',
+ ['Das ist die Frau, [die] mir hilft.','She helps me. The relative pronoun is the subject, so it is nominative.','او به من کمک می‌کند. ضمیر موصولی فاعل است، پس نومیناتیو می‌آید.'],
+ ['Das ist die Frau, [der] ich helfe.','I help her. Helfen takes a dative object. The woman is still the same person.','من به او کمک می‌کنم. مرجع ضمیر همان زن است، اما فعل helfen مفعول داتیو می‌گیرد.']],
+ ['B1.10.1','bridge','Aktiv','Passiv',
+ ['[Das Team] repariert die Brücke.','Start with the people doing the work. The bridge is the object.','از گروه تعمیرکاران شروع کنید. پل مفعول است.'],
+ ['[Die Brücke] wird vom Team repariert.','The work is the same. The bridge becomes the subject and the team can be left out.','کار همان است. حالا پل فاعل دستوری است و می‌توان گروه تعمیرکاران را از جمله حذف کرد.']],
+ ['B2.02.2','sleep','gestern','jetzt',
+ ['Wenn ich mehr geschlafen hätte, [wäre ich gestern fitter gewesen].','Imagine a different past. Both the sleep and its result belong to yesterday or earlier.','گذشته را طور دیگری تصور کنید. هم خواب و هم نتیجه‌اش مربوط به گذشته‌اند.'],
+ ['Wenn ich mehr geschlafen hätte, [wäre ich jetzt fitter].','The lost sleep is still in the past, but you imagine its effect now.','کم‌خوابی مربوط به گذشته است، اما اثرش را در لحظهٔ حال تصور می‌کنید.']],
+ ['B2.05.1','door','wird geöffnet','ist geöffnet',
+ ['Die Tür [wird gerade geöffnet].','Someone is opening it. Werden directs attention to the action.','کسی در را باز می‌کند. werden خودِ عمل را نشان می‌دهد.'],
+ ['Die Tür [ist geöffnet].','You can walk through. Sein describes the resulting state.','حالا می‌توانید وارد شوید. sein حالت حاصل از باز شدن در را نشان می‌دهد.']],
+ ['B2.08.1','speech','Direkt','Indirekt',
+ ['Lea sagt: „Ich [bin] müde.“','Lea speaks in her own words. Ich refers to Lea.','جمله را از زبان خود لئا می‌شنویم. ich یعنی خود لئا.'],
+ ['Lea sagt, sie [sei] müde.','A reporter refers to Lea as sie. Sei marks the formal report.','راوی با sie به لئا اشاره می‌کند. sei نشان می‌دهد که راوی سخن او را به‌طور غیرمستقیم نقل می‌کند.']],
+ ['B2.11.1','focus','Nur Lena','nur den Bericht',
+ ['[Nur Lena] hat den Bericht gelesen.','Who read it? Lena alone, as far as this group is concerned.','چه کسی گزارش را خواند؟ از این جمع فقط لنا.'],
+ ['Lena hat [nur den Bericht] gelesen.','What did Lena read? The report alone. Others may have read it too.','لنا چه چیزی خواند؟ فقط گزارش را. شاید بقیه هم آن را خوانده باشند.']]
+];
+let galleryId='A1.03.1',galleryMode='picture';
+const pictureChoices=new Map(),coveredLinks=new Set();
+function visText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function galleryLink(){
+ return `<button type="button" data-visual="open"><svg class="trip-art" aria-hidden="true" viewBox="0 0 46 40" width="46" height="40" fill="#ffdb72" stroke="#794323" stroke-width="2.1" stroke-linejoin="round"><rect x="4" y="5" width="37" height="29" rx="5"/><circle cx="15" cy="14" r="4" fill="#fff5c3"/><path d="M5 29l11-8 6 4 9-11 10 14v2l-3 4H8Z" fill="#f3a05e"/></svg>${voice('Visual lessons','درس‌های تصویری')}<span class="arrow" aria-hidden="true">${voice('→','←')}</span></button>`;
+}
+function linkDiagram(id,scope='class'){
+ const model=editions[language].authoredLessons[id].model;
+ const [a,b,a1,a2,b1,b2]=wordLinks[id],x=model.indexOf(a),y=model.indexOf(b,x+a.length);
+ const key=scope+'-'+id,covered=coveredLinks.has(key),right=covered?'•••':visText(b);
+ const node=(n,txt,label)=>`<div class="link-node"><span aria-hidden="true">${n}</span><b lang="de" dir="ltr">${txt}</b><small>${label}</small></div>`;
+ return `<section class="word-path" data-key="${key}" data-id="${id}" data-scope="${scope}">
+ <div class="visual-bar"><strong>${voice('Sentence diagram','نمودار جمله')}</strong><button type="button" data-visual="cover">${covered?voice('Show phrase','نمایش عبارت'):voice('Hide phrase 2','پنهان کردن عبارت دوم')}</button></div>
+ <div aria-live="polite" aria-atomic="true"><div class="path-sentence" lang="de" dir="ltr">${visText(model.slice(0,x))}<mark>${visText(a)}</mark>${visText(model.slice(x+a.length,y))}<mark>${right}</mark>${visText(model.slice(y+b.length))}</div>
+ <div class="path-rail" dir="ltr">${node(1,visText(a),voice(a1,a2))}${node(2,right,voice(b1,b2))}</div></div>
+ </section>`;
+}
+function visualGallery(){
+ return `<section class="visual-room" id="visual-room" aria-labelledby="picture-heading">
+ <div class="visual-bar"><div><div class="mini-top">${voice('See the grammar','دستور زبان در تصویر')}</div><h2 id="picture-heading">${voice('Visual lessons','درس‌های تصویری')}</h2></div>
+ <div class="vis-switch">${[['picture','Scenes · 16','صحنه‌ها · ۱۶'],['links','Sentences · 138','جمله‌ها · ۱۳۸']].map(([m,en,fa])=>`<button type="button" data-vmode="${m}" aria-pressed="${m===galleryMode}">${voice(en,fa)}</button>`).join('')}</div></div>
+ <div class="visual-frame"><div class="vis-choose">
+ <button data-visual="prev" type="button" aria-label="${voice('Previous visual','تصویر قبلی')}">${voice('←','→')}</button>
+ <select id="visual-pick" aria-label="${voice('Grammar topic','مبحث دستوری')}">${galleryOptions()}</select>
+ <button data-visual="next" type="button" aria-label="${voice('Next visual','تصویر بعدی')}">${voice('→','←')}</button>
+ </div><div id="vis-content">${galleryPanel()}</div></div></section>`;
+}
+function galleryIds(){return galleryMode==='picture'?visualLessons.map(l=>l[0]):Object.keys(wordLinks)}
+function galleryOptions(){
+ return galleryIds().map(id=>`<option value="${id}" ${galleryId===id?'selected':''}>${id.slice(0,2)} · ${visText(editions[language].bySkill.get(id).title)}</option>`).join('');
+}
+function galleryPanel(){
+ const skill=editions[language].bySkill.get(galleryId);
+ const scene=visualLessons.find(v=>v[0]===galleryId);
+ const content=galleryMode==='picture'?picturePanel(scene):linkDiagram(galleryId,'gallery');
+ return `${content}<div class="visual-foot"><button class="btn secondary" type="button" data-action="target" data-value="${galleryId}">${voice('Practise this topic','تمرین این مبحث')} ${voice('→','←')}</button>
+ ${galleryMode==='links'?`<span>${coveredLinks.has('gallery-'+galleryId)?voice('Say the missing phrase, then check it.','عبارت جاافتاده را بگویید و بعد پاسخ را ببینید.'):visText(skill.hint)}</span>`:''}</div>`;
+}
+function picturePanel([id,type,first,second,...examples]){
+ const side=pictureChoices.get(id)||0,[sentence,en,fa]=examples[side],parts=sentence.split('|');
+ const isTrain=parts.length>1;
+ const plain=isTrain?(type==='clause'?'Ich gehe ins Bett, ':'')+parts.join(' '):sentence.replace(/[\[\]]/g,'');
+ const line=isTrain?plain:sentence.replace('[','<mark>').replace(']','</mark>');
+ return `<div class="vis-pair">
+ <div class="vis-canvas" aria-hidden="true">${pictureArt(type,side,parts)}</div>
+ <div class="vis-caption">
+ <div class="vis-switch" lang="de" dir="ltr">${[first,second].map((s,i)=>`<button type="button" aria-pressed="${i===side}" data-vside="${i}">${s}</button>`).join('')}</div>
+ <div aria-live="polite" aria-atomic="true"><div class="vis-german" lang="de" dir="ltr">${line}</div><div class="vis-note">${voice(en,fa)}</div></div>
+ ${listenButton(plain)}</div></div>`;
+}
+function refreshGallery(){
+ const picker=byId('visual-pick');
+ picker.innerHTML=galleryOptions();
+ for(const b of all('.visual-room [data-vmode]'))b.setAttribute('aria-pressed',String(b.dataset.vmode===galleryMode));
+ byId('vis-content').innerHTML=galleryPanel();
+}
+main.addEventListener('change',e=>{
+ if(e.target.id!=='visual-pick')return;
+ galleryId=e.target.value;refreshGallery();
+});
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-visual],.visual-room button[data-vside],.visual-room button[data-vmode]');
+ if(!b)return;
+ const {visual,vmode:mode,vside:side}=b.dataset;
+ if(visual==='cover'){
+  const box=b.closest('.word-path'),{key,id,scope}=box.dataset;
+  if(coveredLinks.has(key))coveredLinks.delete(key);else coveredLinks.add(key);
+  const old=box.querySelector('[aria-live]'),tmp=document.createElement('div');tmp.innerHTML=linkDiagram(id,scope);
+  old.innerHTML=tmp.querySelector('[aria-live]').innerHTML;b.textContent=tmp.querySelector('button').textContent;
+  if(scope==='gallery')query('.visual-foot span').textContent=coveredLinks.has(key)?voice('Say the missing phrase, then check it.','عبارت جاافتاده را بگویید و بعد پاسخ را ببینید.'):editions[language].bySkill.get(id).hint;
+  move(box.querySelector('.link-node:last-child b'),[{opacity:.25},{opacity:1}],160);return;
+ }
+ if(visual==='open'){
+  byId('visual-pick').focus({preventScroll:true});byId('visual-room').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return;
+ }
+ if(side!=null){
+  if(b.getAttribute('aria-pressed')==='true')return;
+  pictureChoices.set(galleryId,+side);
+  const old=all('.vis-canvas [data-word]').map(n=>[n.dataset.word,n.getBoundingClientRect()]);
+  const box=query('.vis-pair'),tmp=document.createElement('div');tmp.innerHTML=picturePanel(visualLessons.find(l=>l[0]===galleryId));
+  for(const sel of ['.vis-canvas','[aria-live]'])query(sel,box).innerHTML=query(sel,tmp).innerHTML;
+  if(query('.speaking',box))window.speechSynthesis?.cancel();
+  query('.speech-note',box)?.remove();
+  query('.listen-de',box)?.remove();const listen=query('.listen-de',tmp);if(listen)query('.vis-caption',box).append(listen);
+  for(const opt of all('[data-vside]',box))opt.setAttribute('aria-pressed',String(opt===b));
+  for(const n of all('.vis-canvas [data-word]')){
+   const before=old.find(([t])=>t===n.dataset.word)?.[1],after=n.getBoundingClientRect();
+   if(before)move(n,[{transform:'translateX('+((before.left-after.left)/n.getScreenCTM().a)+'px)'},{transform:'none'}],390);
+  }
+  const forward=+side===1;
+  const flight=[{transform:'translate(-148px,70px)'},{transform:'translate(-86px,-30px)',offset:.52},{transform:'none'}];
+  move(query('.vis-bottle',box),forward?flight:flight.reverse().map((v,i)=>({...v,offset:i===1?.46:i/2})),530);
+  move(query('.vis-bike',box),[{transform:'translateX('+(forward?-100:100)+'px)'},{transform:'none'}],480);
+  for(const [cls,amount] of [['.vis-minutes',180],['.vis-hours',15]]){
+   move(query(cls,box),[{transform:'rotate('+(forward?-amount:amount)+'deg)'},{transform:'rotate(0deg)'}],460);
+  }
+  move(query('.vis-german',box),[{opacity:.35,transform:'translateY(4px)'},{opacity:1,transform:'none'}],195);
+  return;
+ }
+ if(mode){galleryMode=mode;if(!galleryIds().includes(galleryId))galleryId=galleryIds()[0]}
+ else{const ids=galleryIds();galleryId=ids[(ids.indexOf(galleryId)+(visual==='prev'?-1:1)+ids.length)%ids.length]}
+ refreshGallery();
+});
 
 const htmlRoot=document.documentElement;
 const byId=id=>document.getElementById(id);

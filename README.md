@@ -16,6 +16,8 @@ Try switching between the two on the home page and watch the route change. There
 
 ### Finding your way around
 
+- **Visual lessons** opens 16 illustrated comparisons. Switch from *Ich fahre heute nach Berlin* to *Heute fahre ich nach Berlin* and watch which words move. The verb stays in the second carriage.
+- **Sentences** has a diagram for each of the 138 topics. Hide the second phrase, say the whole sentence aloud, then reveal it to check. Choose **Practise this topic** when you’re ready for a fresh question.
 - **Find my starting point** gives you a short placement test and suggests what to practise first.
 - **Cheat sheets** holds 138 grammar topics. Open a masterclass to compare examples and try a sentence of your own.
 - **Sentence Atlas** lets you move parts of a sentence and see what happens to the verb.
@@ -34,6 +36,10 @@ Progress stays in the browser you use. To move between the website and a downloa
 The writing checker uses local grammar rules and examples. It can miss mistakes or be unsure about a good sentence. The placement test is a starting point for study, not a certificate.
 
 ### فارسی
+
+در «درس‌های تصویری» می‌توانید ۱۶ جفت مثال را با هم مقایسه کنید. مثلاً در درس اول به‌جای «Ich» روی «Heute» بزنید و ببینید کدام واژه‌ها جابه‌جا می‌شوند. فعل در واگن دوم می‌ماند.
+
+در بخش «جمله‌ها» هر ۱۳۸ مبحث نمودار دارند. عبارت دوم را پنهان کنید، جمله را از حفظ بگویید و بعد پاسختان را بررسی کنید. برای حل یک سؤال تازه، «تمرین این مبحث» را بزنید.
 
 برای شروع می‌توانید آزمون تعیین سطح بدهید یا از روی نقشه درس دلخواهتان را انتخاب کنید. هر خط یک سطح است و هر ایستگاه یک درس. توضیح‌ها را می‌توانید به فارسی یا انگلیسی بخوانید. مثال‌ها و تمرین‌ها آلمانی‌اند.
 
