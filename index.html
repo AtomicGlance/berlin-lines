@@ -2339,6 +2339,91 @@ html[lang=fa] .link-node small{direction:rtl}
  .match-note{padding:12px 10px}
 }
 @media(prefers-reduced-motion:no-preference){.vis-flash{animation:lit-subject .35s ease-out}@keyframes lit-subject{from{opacity:.25}to{opacity:1}}}
+
+/* Keep the active task and its tools together. */
+main>[hidden]{display:none!important}
+main .journey .hero-copy p:empty,main .mini-top:empty{display:none}
+@media(min-width:781px){
+ main .hero.journey{min-height:clamp(295px,30.7vw,422px);align-items:center}
+ html main .hero.journey>.scenesky.panorama,html[lang=fa] main .hero.journey>.scenesky.panorama{width:61%}
+}
+main .journey .hero-copy{padding-block:clamp(30px,4vw,54px)}
+main .journey .hero-copy h1{font-size:clamp(2.4rem,4.35vw,4rem);line-height:1.06}
+main .journey .hero-copy .actions{margin-top:24px}
+main .hero.journey{border-radius:20px;box-shadow:none}
+main .btn,main .btn:not(.secondary,.clear,.light),main .journey .hero-copy .btn,main .pair-body,main .workbook .sheet{box-shadow:none;border-radius:11px}
+main .btn:active:not(:disabled){transform:scale(.99)}
+main .btn.secondary{border-color:color-mix(in srgb,var(--control-line) 63%,var(--surface));background:var(--surface)}
+main .btn.secondary[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+main .quick-trips{display:flex;align-items:stretch;justify-content:flex-start;gap:clamp(10px,2.3vw,40px);margin:14px 0 24px;border-bottom:1px solid var(--line);scroll-margin-block-start:10px}
+main .quick-trips button,main .quick-trips button:hover{border:none;border-bottom:3px solid transparent;background:none;box-shadow:none;color:var(--muted);padding:11px 3px;gap:7px;border-radius:0;font-size:.98rem;justify-content:center;text-align:center;min-width:0}
+main .quick-trips button[aria-pressed=true],main .quick-trips button:hover{color:var(--ink);border-color:var(--ink)}
+main .quick-trips button .trip-art{height:29px;width:31px}
+main .quick-trips button:hover .trip-art{translate:none;rotate:none}
+main>.visual-room,main>.line-map,main>.studio,main>.pair-lab{margin-block:0 32px}
+main .visual-bar h2,main .pair-head h2,main .line-heading h2{margin:0;font-size:clamp(1.55rem,2.5vw,2.15rem)}
+main .proof-strip .fritz,main .practice-body .question-block:has(.filled-gap) .meta,main .question-block:has(.filled-gap) .question-cue{display:none}
+main .practice-body .question-block{background:var(--paper);border:0;padding:20px}
+main .practice-body .question-block .meta{color:var(--muted);font-weight:500}
+main .practice-body .proof-strip{color:var(--muted)}
+main .practice-body .proof-line{color:var(--branch)}
+main #answer-form #feedback.feedback{border-radius:12px;padding:15px 18px}
+main #feedback.feedback .fritz{width:52px}
+main .practice-body .lesson summary{padding:8px 0}
+main .reference-demo,main .reference-spotlight,main .reference-scene,main .quick-check,main .topic-more{margin:0;padding:0;border:0;background:none}
+main .reference-intro h1{font-size:clamp(1.7rem,3vw,2.5rem)}
+main .reference-demo summary,main .reference-spotlight summary,main .reference-scene>summary,main .quick-check summary,main .topic-more>summary{cursor:pointer;font-weight:600;color:var(--violet-dark);padding:10px 0}
+main .reference-demo,main .reference-spotlight{border-bottom:1px solid var(--line)}
+main .reference-library>.reference-demo{margin-bottom:0}
+main .ref-tip summary{color:var(--violet-dark);cursor:pointer;padding-block:10px;font-weight:600}
+main .reference-library .reference-level h2{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.4;margin-block:18px 8px}
+@media(min-width:651px){main .reference-layout{grid-template-areas:"intro library" "filters library";grid-template-rows:auto 1fr}}
+@media(max-width:650px){main .reference-layout{grid-template-areas:"intro" "filters" "library"}}
+main .reference-skill .topic-masterclass{border:0;border-radius:0;margin:6px 0 0;background:none}
+main .reference-skill .topic-masterclass>summary{background:none;padding:10px 0}
+main .reference-skill .topic-body{padding:10px 0 16px}
+main .reference-skill .topic-body>p,main .reference-skill .topic-explanation{max-width:65ch}
+main .reference-skill .topic-body .topic-contrast{padding:0;border:0;background:none}
+main .reference-skill .topic-body .topic-examples{gap:12px}
+main .reference-skill .topic-more{margin-block:12px}
+main .topic-more[open]>summary{margin-bottom:10px}
+main .check-options{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+main .quick-check[open]{border-block:1px solid var(--line);padding-block:6px 14px}
+main .quick-check p[lang=de]{font:400 1.35rem/1.55 Georgia,serif}
+main .quick-check [role=status]{line-height:1.6}
+main .reference-skill .topic-worked{padding:15px;border-radius:10px;background:var(--paper)}
+main .reference-unit>summary{line-height:1.5}
+main .visual-room .vis-levels,main .visual-room .vis-choose{background:var(--surface)}
+main .visual-room .vis-levels button[data-pic-level]:not([aria-pressed=true]){border-color:transparent;color:var(--muted)}
+main .visual-room .vis-levels button[data-pic-level][aria-pressed=true]{text-decoration:none}
+main .visual-room .vis-choose{border-bottom:1px solid var(--line)}
+main .vis-caption .vis-note{line-height:1.6;font-size:1rem}
+main .match-head strong{color:var(--muted);font-weight:600}
+main .match-note:empty{padding:0}
+@media(min-width:840px){
+ main .visual-frame{display:grid;grid-template-columns:auto 1fr}
+ main .visual-frame .vis-levels{padding:12px;gap:18px;border-bottom:1px solid var(--line)}
+ main .visual-frame .vis-choose{justify-content:flex-end}
+ main .vis-choose select{min-width:0;width:min(36vw,435px)}
+ #vis-content{grid-column:1/-1;min-width:0}
+}
+@media(max-width:780px){
+ main .journey .hero-copy{padding:20px 20px 0}
+ main .journey .hero-copy h1{font-size:clamp(1.9rem,7.9vw,3.3rem)}
+ main .journey .hero-copy .actions{margin:14px 0 0;gap:8px}
+ main .journey .hero-copy .actions button{width:auto;min-width:0;flex:0 1 auto;font-size:.92rem;padding-inline:12px}
+ main .quick-trips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:9px 0 18px}
+ main .quick-trips button{flex-direction:column;justify-content:flex-start;font-size:clamp(.76rem,2.4vw,.92rem);padding:8px 1px;gap:5px;line-height:1.3}
+ main .quick-trips button .trip-art{width:29px}
+ main .practice-body .question-block{padding:14px}
+ main .practice-body .practice-title h1{font-size:1.58rem}
+}
+@media(max-width:420px){
+ main .journey .hero-copy .actions button{font-size:.85rem;padding-inline:9px}
+ main .quick-trips button{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){main .btn:active:not(:disabled){transform:none}}
+@media print{main .quick-check[open] .check-options{display:flex}main .quick-trips{display:none}}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -2626,7 +2711,7 @@ function placementRecommendation(test) {
 
 function placementActionLabel() {
   const test = state.placementTest;
-  return placementFinished(test) ? 'See my placement results' : test ? 'Resume placement test' : 'Find my starting point';
+  return placementFinished(test) ? 'See my placement results' : test ? 'Resume placement test' : 'Placement test';
 }
 
 function submitPlacement(answer) {
@@ -2920,7 +3005,7 @@ function home() {
 <div class="hero-copy"><div class="route-sign" dir="ltr"><i></i> BERLIN LINES <span> A1 — B2 </span></div>
 <h1>German,<span>one stop at a time.</span></h1>
 <p>${introSentence()}</p>
-<div class="actions">${homeActions}</div></div>${skyline()}</section><div class="quick-trips">${galleryLink()}<button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}Sentence Atlas ${iconArrow}</button></div>
+<div class="actions">${homeActions}</div></div>${skyline()}</section>${homeNav()}
 ${sceneLab()}${visualGallery()}${lineMap()}<section class="studio" aria-label="Sentence Atlas">
 <div class="station-head"><h2>Sentence Atlas</h2><select id="station" aria-label="Choose a situation">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">Next situation</button></div>
@@ -3015,22 +3100,22 @@ function skillReference(skill) {
   const { pattern, examples, note, context, table, diagram } = skill.reference;
   const chart = diagram && referenceFormat !== 'table' ? grammarChart(diagram, skill.id) : '';
   return `<article class="reference-skill" id="ref-${skill.id}" tabindex="-1" aria-labelledby="ref-title-${skill.id}">
-    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}
-    <div class="reference-scene">
+    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}
+    <details class="reference-scene"><summary>${tr("Example in context","مثال در موقعیت")}</summary>
       <h4>${esc(context.title)}</h4>
       <p>${esc(context.prompt)}</p>
       <details class="context-model">
         <summary>Reveal a model answer</summary>
         <p lang="de">${esc(examples[0])}</p>
       </details>
-    </div>
+    </details>
     ${diagram?.anchor ? chart : ''}
     <p>${esc(skill.rule)}</p>
     <p class="reference-pattern"><strong>Pattern</strong> ${esc(pattern)}</p>
     ${diagram?.anchor ? '' : chart}
     ${table && ['all', 'table'].includes(referenceFormat) ? referenceTable(table, skill.id) : ''}
     <p class="reference-example"><strong>Another example</strong> <span lang="de">${esc(examples[1])}</span></p>
-    <div class="recall" data-skill="${skill.id}"><button data-recall="begin">Rebuild this sentence from memory</button></div><p class="reference-note"><strong>Watch for</strong> ${esc(note)}</p>
+    <div class="recall" data-skill="${skill.id}"><button data-recall="begin">Rebuild sentence</button></div><details class="ref-tip"><summary>${tr("Usage note","نکته")}</summary><p class="reference-note"><strong>Watch for</strong> ${esc(note)}</p></details>
     ${button('Practise this skill','target',{value:skill.id,style:'secondary',arrow:true})}
   </article>`;
 }
@@ -3056,7 +3141,7 @@ function referenceResults() {
   const content = groups.map(({key, chapter, units: groupUnits}) => `<section class="reference-level" data-level="${key}" aria-labelledby="reference-${key}">
     <h2 id="reference-${key}"><span class="level-badge">${key}</span> ${chapter.title}</h2>
     ${groupUnits.map(unit => {
-      const open = terms.length > 0 || (referenceTarget ? unit.skills.some(skill => skill.id === referenceTarget) : first || referenceFormat !== 'all');
+      const open = terms.length > 0 || (referenceTarget ? unit.skills.some(skill => skill.id === referenceTarget) : referenceFormat !== 'all');
       first = false;
       return `<details class="reference-unit"${open ? ' open' : ''}><summary><span>${esc(unit.title)}</span> <span class="meta">${unit.id}</span></summary>
         ${unit.skills.map(skillReference).join('')}
@@ -3076,13 +3161,9 @@ function referencePage() {
     <div class="workbook reference-layout">
       <header class="reference-intro">
         <h1>Cheat sheets</h1>
-        <p class="sub">Build a sentence for the situation, then compare it with a model.</p>
+
         ${button('Sentence-building masterclass','masterclass',{style:'secondary',arrow:true})}
       </header>
-      <div class="reference-demo">
-        ${grammarChart(bySkill.get('A1.03.1').reference.diagram, 'cover', true)}
-        <button type="button" class="btn secondary reference-browse" data-action="browse-reference">Browse topics</button>
-      </div>
       <aside class="reference-controls" aria-label="Cheat sheet filters">
         <label class="field-label" for="reference-search">Search grammar</label>
         <input type="search" id="reference-search" autocomplete="off" placeholder="e.g. dative or obwohl" value="${esc(referenceQuery)}">
@@ -3099,13 +3180,14 @@ function referencePage() {
         </div>
         <button type="button" class="btn quiet" data-action="print-reference"${count ? '' : ' disabled'}>Print results</button>
       </aside>
-      <div class="reference-library">
-        <section class="reference-spotlight" id="reference-spotlight"${referenceLevel === 'all' && referenceFormat === 'all' && !referenceQuery.trim() ? '' : ' hidden'} aria-labelledby="reference-spotlight-title">
-          <h2 id="reference-spotlight-title">${esc(spotlight.reference.context.title)}</h2>
-          <p>Say where the folder is, then compare how to describe putting it there.</p>
+      <div class="reference-library"><details class="reference-demo"><summary>${tr("Word order","ترتیب واژه‌ها")}</summary>
+        ${grammarChart(bySkill.get('A1.03.1').reference.diagram, 'cover', true)}
+        <button type="button" class="btn secondary reference-browse" data-action="browse-reference">Browse topics</button>
+      </details>
+        <section class="reference-spotlight" id="reference-spotlight"${referenceLevel === 'all' && referenceFormat === 'all' && !referenceQuery.trim() ? '' : ' hidden'} aria-labelledby="reference-spotlight-title"><details><summary id="reference-spotlight-title">${tr("Position or movement?","مکان یا جابه‌جایی؟")}</summary>
           ${referenceTable(spotlight.reference.table, 'spotlight')}
           ${button('Open the position and placement cheat sheet','skill-reference',{value:spotlight.id,style:'secondary',arrow:true})}
-        </section>
+        </details></section>
         <div class="reference-results" id="reference-results">${content}</div>
         <details class="reference-scope">
           <summary>How the course is sequenced</summary>
@@ -3258,12 +3340,12 @@ function feedback(current, skill, item) {
   if (current.disputed) return '<div class="notice" id="feedback" tabindex="-1"><strong>Set aside for comparison</strong><p>This answer is saved in your history without affecting mastery. Try a replacement question.</p></div>';
   const answer = (result.correct || current.reveal) ? `<p class="answer" lang="de">${esc(result.correct&&item.kind==='sentence'?result.answer:fullAnswer(item))}</p>` : '';
   const explanation = result.correct || current.reveal ? `<p>${esc(skill.rule)}</p>` : `<p>${esc(result.diagnosed?.text || skill.hint)}</p>`;
-  const help = result.correct && !result.independent ? '<p class="meta">You got it. Next, try a new question without a hint.</p>' : '';
+  const help = result.correct && !result.independent ? '<p class="meta">Try the next one unaided.</p>' : '';
   const next = result.message ? `<p class="status">${esc(result.message)}</p>` : '';
   return `<div class="feedback${result.correct ? ' success' : ''}" id="feedback" tabindex="-1">
     ${fritz(result.correct?"win":"think")}<h3>${result.correct ? 'Correct' : current.reveal ? 'Worked answer' : 'Take another look'}</h3>
-    <p><strong>${esc(skill.title)}</strong></p>${result.answer ? `<p>Your answer: <span lang="de">${esc(result.answer)}</span></p>` : ''}
-    ${!result.correct&&item.kind!=='sense'&&result.answer?compareText(result.answer,item.answers,current.reveal):''}${answer}${explanation}${help}${next}${result.correct||current.reveal?`<details class="context-model"><summary>Why does this work?</summary><p lang="de" dir="ltr">${esc(skill.reference.examples[1])}</p><p>${esc(skill.reference.note)}</p></details>`:""}
+    ${result.answer ? `<p>Your answer: <span lang="de">${esc(result.answer)}</span></p>` : ''}
+    ${!result.correct&&item.kind!=='sense'&&result.answer?compareText(result.answer,item.answers,current.reveal):''}${result.correct&&item.kind==="gap"&&current.format!=="sentence"&&result.answer&&item.cue.split("___").length===2?"":answer}${result.correct?"":explanation}${help}${next}${result.correct||current.reveal?`<details class="context-model"><summary>Why does this work?</summary><p lang="de" dir="ltr">${esc(skill.reference.examples[1])}</p><p>${esc(skill.rule)}</p><p>${esc(skill.reference.note)}</p></details>`:""}
   </div>`;
 }
 
@@ -3278,7 +3360,7 @@ function exercise() {
   const test = ['checkpoint','diagnostic'].includes(session.mode);
   const review = session.mode === 'review' || (stateFor(skill.id).due !== null && stateFor(skill.id).due <= Date.now());
   const title = test ? (session.mode === 'diagnostic' ? 'Find your starting point' : session.level + ' checkpoint') : review ? 'Review from memory' : unit.title;
-  const instruction = current.format === 'meaning' ? 'Choose the interpretation that fits the German.' : current.format === 'choice' ? 'Choose the form that fits.' : current.format === 'sentence' ? 'Write the complete German sentence. Follow any opening words given.' : 'Fill the gap with the German form that fits.';
+  const instruction = current.format === 'meaning' ? 'Choose the interpretation that fits the German.' : current.format === 'choice' ? 'Choose the form that fits.' : current.format === 'sentence' ? 'Write the sentence. Keep the given opening.' : 'Fill the gap.';
   const awaiting = !current.result || current.repair;
   const correction = current.result && !current.result.correct && !current.disputed;
   const wasExplained = current.reveal || current.result?.correct;
@@ -3286,11 +3368,11 @@ function exercise() {
   const count = Math.max(1, session.count + (current.scored ? 0 : 1));
   const note = item.kind === 'gap' ? item.cue.match(/\s+(\([^()]+\))$/u) : null;
   const prompt = note ? item.cue.slice(0,note.index) : item.cue;
-  const tools = awaiting ? `<button type="submit" class="btn">Check answer ${iconArrow}</button>` : button(current.disputed ? 'Try a replacement' : pausedHint ? 'Pause this topic' : 'Next question','next',{arrow:true});
+  const tools = awaiting ? `<button type="submit" class="btn">Check ${iconArrow}</button>` : button(current.disputed ? 'Try a replacement' : pausedHint ? 'Pause this topic' : 'Next question','next',{arrow:true});
   return `<div class="workbook">${rail(session.level)}<section class="sheet">
     <div class="sheet-head" data-line="${session.level}"><span>${session.level} · ${test ? (session.mode === 'diagnostic' ? 'Placement' : 'Checkpoint') : review ? 'Spaced review' : 'Unit '+unit.id.split('.')[1]}</span><span>Question ${count}${test || session.mode === 'target' ? '' : ` of about ${session.limit}`}</span></div>
     <div class="sheet-body practice-body" data-line="${session.level}"><div class="practice-title"><h1>${esc(title)}</h1>${test?"":proofStrip(skill)}</div>
-    ${!test && !review ? `<p class="sub">${esc(unit.goal)}</p><details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>How do I build this?</summary>
+    ${!test && !review ? `<details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>Rule</summary>
       <p><strong>${esc(skill.title)}</strong> · ${esc(skill.rule)}</p>${lesson(skill,item)}</details>` : ''}
     ${session.routeHint ? `<p class="meta small-top">${esc(session.routeHint)}</p>` : ''}
     ${current.delayed?'<p class="meta small-top">Delayed recall · You have seen this prompt before.</p>':!current.fresh ? '<p class="meta small-top">Repeat practice · This question has already appeared.</p>' : ''}
@@ -3303,7 +3385,7 @@ function exercise() {
       <div class="actions">
         ${tools}
         ${!test && !current.result && !current.hint ? button('Hint','hint',{style:'secondary'}) : ''}
-        ${!test && awaiting && !current.reveal ? button('Show example','show',{style:'quiet'}) : ''}
+        ${!test && awaiting && !current.reveal ? button('Example','show',{style:'quiet'}) : ''}
         ${!test && correction && !wasExplained && !current.repair && !current.retried ? button('Try again','repair',{style:'secondary'}) : ''}
         ${correction && !current.repair && !current.reveal ? button('Show answer','show',{style:'quiet'}) : ''}
         ${correction && !current.repair ? button('My answer may also work','dispute',{style:'quiet'}) : ''}
@@ -3499,7 +3581,7 @@ function passagePage(tabs) {
 
 function render(focus = false) {
   const pages = { home, story:storyPage, study: exercise, course, reference: referencePage, masterclass: masterclassPage, progress: progressPage, review: reviewPage, writing: writingPage, placement: placementPage };
-  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry(); if(view==="study")paintGaps();
+  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry();if(view==='home')setHomePanel(homePanel); if(view==="study")paintGaps();
   document.querySelectorAll('[data-nav]').forEach(control => {
     if (control.dataset.nav === (view === 'masterclass' ? 'reference' : view) && view !== 'home') control.setAttribute('aria-current','page');
     else control.removeAttribute('aria-current');
@@ -4025,7 +4107,7 @@ function pickStory(){
 }
 function launchStory(){
  const n=pickStory(),r=recordFor(n);
- return `<button class="story-link" data-story="open">${tripIcon(1)}${r.done.length?'Continue':'Explore'} the Berlin story ${iconArrow}</button>`;
+ return `<button class="story-link" data-story="open">${r.done.length?'Continue':'Explore'} the Berlin story ${iconArrow}</button>`;
 }
 function turnInfo(pending){
  const ep=episodes[chapterNo],r=recordFor(chapterNo),k=pending??remaining(r)[0];
@@ -4154,7 +4236,7 @@ function lineMap(){
  activeStop=activeStop??suggestedStop();
  return `<section class="line-map" aria-labelledby="map-title">
  <div class="rail-board"><div class="line-heading"><h2 id="map-title">Your course map</h2><button class="return-stop" data-locate>Find my next unit</button></div>
- <p class="map-guide">48 units · Choose a stop to preview a lesson.</p>
+
  <div class="stop-grid" role="group" aria-label="Course by level and unit. Use arrow keys to move.">
  ${routes.map((level,n)=>`<div class="line" data-line="${level}">
  <button class="line-name" data-value="${level}" data-action="level" aria-label="See all ${level} units">${level}</button><div class="line-stops">
@@ -4263,25 +4345,21 @@ function topicMasterclass(skill){
   const task=item.cue;
   const model=fullAnswer(item).replace(/\s*\([^()]*\)$/,'');
   const why=item.feedback||skill.wrong;
-  return `<section class="topic-worked"><h4>${say('Worked decision','حل گام‌به‌گام')} ${i+1}</h4>
+  return `<section class="topic-worked"><h4>${say('Example','مثال')} ${i+1}</h4>
   <p lang="de" dir="ltr">${esc(task)}</p>
-  <details class="topic-solution"><summary>${say('Explain your choice, then compare','اول دلیل انتخابتان را بگویید، بعد مقایسه کنید')}</summary>
+  <details class="topic-solution"><summary>${say('Check','بررسی پاسخ')}</summary>
   <p class="topic-model" lang="de" dir="ltr">${esc(model)}</p>
-  <p><strong>${say('What to check in this example','در این مثال به چه چیزی دقت کنید')}</strong></p><p>${esc(skill.hint)}</p>
+ <p>${esc(skill.hint)}</p>
   ${why!==skill.hint?`<p>${esc(why)}</p>`:''}
   </details></section>`;
  }).join('');
  return `<details class="topic-masterclass" id="deep-${skill.id}">
- <summary>${say('Masterclass · understand and use this pattern','کلاس کامل · این ساختار را بفهمید و به کار ببرید')}</summary>
+ <summary>${say('Masterclass','درس کامل')}</summary>
  <div class="topic-body">
  ${linkDiagram(skill.id)}
  ${rehearsal(skill,say,esc)}
- <h4>${say('The rule','قاعده')}</h4>
- <p>${esc(skill.rule)}</p>
- <h4>${say('Why the pattern works','چرا جمله این‌طور ساخته می‌شود؟')}</h4>
- <p>${esc(r.note)}</p>
  <div class="topic-contrast">
- <h4>${say('What changes and why?','چه چیزی تغییر می‌کند و چرا؟')}</h4>
+
  ${target?`<p><strong>${say('Aim for','منظور ما')}</strong> · ${esc(target)}</p>`:''}
  <div class="topic-examples">
  <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><div class="sayline"><p lang="de" dir="ltr">${esc(authored.model)}</p>${listenButton(authored.model)}</div></div>
@@ -4289,15 +4367,8 @@ function topicMasterclass(skill){
  </div>
  <p class="topic-explanation">${esc(authored.explanation)}</p>
  </div>
- <div class="topic-examples">${examples}</div>
- <h4>${say('Build it, check it, change it','بسازید، بررسی کنید، تغییر دهید')}</h4>
- <p>${say('Try each task before opening its solution. Pay attention to the wording and the situation.','پیش از باز کردن پاسخ، هر تمرین را خودتان حل کنید. به صورت سؤال و موقعیت دقت کنید.')}</p>
- ${worked}
- <h4>${say('Use it from memory','از حافظه به کار ببرید')}</h4>
- <ol><li>${say('Close the examples and say the rule in your own words.','مثال‌ها را ببندید و قاعده را با زبان خودتان توضیح دهید.')}</li>
- <li>${say('Rebuild one example. Change a person, a noun or a time, then check whether the verb, ending or word order must change too.','یکی از مثال‌ها را از نو بسازید. شخص، اسم یا زمان را عوض کنید و بررسی کنید فعل، پایانه یا ترتیب واژه‌ها هم باید تغییر کند یا نه.')}</li>
- <li>${say('Write a sentence about your own life. Compare it with this pattern, then practise a fresh question below. Open writing is self-checked.','دربارهٔ زندگی خودتان جمله‌ای بنویسید. آن را با الگو مقایسه کنید و بعد تمرین تازه‌ای را از دکمهٔ زیر شروع کنید. جملهٔ آزاد را خودتان با الگو بررسی می‌کنید.')}</li></ol>
- <p>${say('If you need the model, revisit the topic later without looking. Reading a solution and producing a sentence are different learning steps.','اگر به نمونه نیاز داشتید، کمی بعد بدون نگاه کردن به آن دوباره تمرین کنید. خواندن پاسخ و ساختن جمله دو مرحلهٔ متفاوت یادگیری‌اند.')}</p>
+ <details class="topic-more"><summary>${say('More examples','مثال‌های بیشتر')}</summary><div class="topic-examples">${examples}</div></details>
+ <details class="topic-more"><summary>${say('Worked exercises','تمرین با پاسخ')}</summary>${worked}</details>
  ${button(say('Practise this topic','تمرین این مبحث'),'target',{value:skill.id,style:'secondary',arrow:true})}
  </div></details>`;
 }
@@ -4514,7 +4585,7 @@ function placementRecommendation(test) {
 
 function placementActionLabel() {
   const test = state.placementTest;
-  return placementFinished(test) ? 'دیدن نتیجهٔ تعیین سطح' : test ? 'ادامهٔ آزمون تعیین سطح' : 'تعیین سطح من';
+  return placementFinished(test) ? 'دیدن نتیجهٔ تعیین سطح' : test ? 'ادامهٔ آزمون تعیین سطح' : 'تعیین سطح';
 }
 
 function submitPlacement(answer) {
@@ -4809,7 +4880,7 @@ function home() {
 <h1>آلمانی یاد بگیرید،<span>ایستگاه به ایستگاه</span></h1>
 <p>${introSentence()}</p>
 <div class="actions">${homeActions}</div>
-</div>${skyline()}</section><div class="quick-trips">${galleryLink()}<button data-pair="open" class="pair-launch">${tripIcon(0)}${tr("Try a mini lesson","درس کوتاه")} ${iconArrow}</button>${launchStory()}<button class="story-link" data-jump>${tripIcon(2)}اطلس جمله‌ها ${iconArrow}</button></div>${sceneLab()}${visualGallery()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
+</div>${skyline()}</section>${homeNav()}${sceneLab()}${visualGallery()}${lineMap()}<section class="studio" aria-label="اطلس جمله‌ها">
 <div class="station-head"><h2>اطلس جمله‌ها</h2><select id="station" aria-label="انتخاب موقعیت">${stations.map((s,i)=>'<option value="'+i+'" '+(i===station?'selected':'')+'>'+s.name+' · '+s.id.slice(0,2)+'</option>').join('')}</select>
 <button class="btn secondary" data-trip="next">موقعیت بعدی</button></div>
 <div class="live-map" id="live-map">${liveMap()}</div><div id="platform">${platform()}</div>
@@ -4905,22 +4976,22 @@ function skillReference(skill) {
   const { pattern, examples, note, context, table, diagram } = skill.reference;
   const chart = diagram && referenceFormat !== 'table' ? grammarChart(diagram, skill.id) : '';
   return `<article class="reference-skill" id="ref-${skill.id}" tabindex="-1" aria-labelledby="ref-title-${skill.id}">
-    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}
-    <div class="reference-scene">
+    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}
+    <details class="reference-scene"><summary>${tr("Example in context","مثال در موقعیت")}</summary>
       <h4>${esc(context.title)}</h4>
       <p>${esc(context.prompt)}</p>
       <details class="context-model">
         <summary>نمایش پاسخ نمونه</summary>
         <p lang="de" dir="ltr">${esc(examples[0])}</p>
       </details>
-    </div>
+    </details>
     ${diagram?.anchor ? chart : ''}
     <p>${esc(skill.rule)}</p>
     <p class="reference-pattern"><strong>الگو</strong> ${/\p{Script=Arabic}/u.test(pattern) ? esc(pattern) : `<bdi lang="de" dir="ltr">${esc(pattern)}</bdi>`}</p>
     ${diagram?.anchor ? '' : chart}
     ${table && ['all', 'table'].includes(referenceFormat) ? referenceTable(table, skill.id) : ''}
     <p class="reference-example"><strong>نمونهٔ دیگر</strong> <span lang="de" dir="ltr">${esc(examples[1])}</span></p>
-    <div class="recall" data-skill="${skill.id}"><button data-recall="begin">این جمله را از حافظه بسازید</button></div><p class="reference-note"><strong>به این نکته دقت کنید</strong> ${esc(note)}</p>
+    <div class="recall" data-skill="${skill.id}"><button data-recall="begin">این جمله را از حافظه بسازید</button></div><details class="ref-tip"><summary>${tr("Usage note","نکته")}</summary><p class="reference-note"><strong>به این نکته دقت کنید</strong> ${esc(note)}</p></details>
     ${button('تمرین این مهارت','target',{value:skill.id,style:'secondary',arrow:true})}
   </article>`;
 }
@@ -4946,7 +5017,7 @@ function referenceResults() {
   const content = groups.map(({key, chapter, units: groupUnits}) => `<section class="reference-level" data-level="${key}" aria-labelledby="reference-${key}">
     <h2 id="reference-${key}"><span class="level-badge">${key}</span> ${chapter.title}</h2>
     ${groupUnits.map(unit => {
-      const open = terms.length > 0 || (referenceTarget ? unit.skills.some(skill => skill.id === referenceTarget) : first || referenceFormat !== 'all');
+      const open = terms.length > 0 || (referenceTarget ? unit.skills.some(skill => skill.id === referenceTarget) : referenceFormat !== 'all');
       first = false;
       return `<details class="reference-unit"${open ? ' open' : ''}><summary><span>${esc(unit.title)}</span> <span class="meta">${unit.id}</span></summary>
         ${unit.skills.map(skillReference).join('')}
@@ -4966,13 +5037,9 @@ function referencePage() {
     <div class="workbook reference-layout">
       <header class="reference-intro">
         <h1>راهنماهای دستور زبان</h1>
-        <p class="sub">برای این موقعیت جمله‌ای بسازید و بعد آن را با نمونه مقایسه کنید.</p>
+
         ${button('کارگاه جامع جمله‌سازی','masterclass',{style:'secondary',arrow:true})}
       </header>
-      <div class="reference-demo">
-        ${grammarChart(bySkill.get('A1.03.1').reference.diagram, 'cover', true)}
-        <button type="button" class="btn secondary reference-browse" data-action="browse-reference">دیدن موضوع‌ها</button>
-      </div>
       <aside class="reference-controls" aria-label="فیلترهای راهنمای دستور زبان">
         <label class="field-label" for="reference-search">جست‌وجوی دستور زبان</label>
         <input type="search" id="reference-search" dir="auto" autocomplete="off" placeholder="مثلاً داتیو یا obwohl" value="${esc(referenceQuery)}">
@@ -4989,13 +5056,14 @@ function referencePage() {
         </div>
         <button type="button" class="btn quiet" data-action="print-reference"${count ? '' : ' disabled'}>چاپ نتیجه‌ها</button>
       </aside>
-      <div class="reference-library">
-        <section class="reference-spotlight" id="reference-spotlight"${referenceLevel === 'all' && referenceFormat === 'all' && !referenceQuery.trim() ? '' : ' hidden'} aria-labelledby="reference-spotlight-title">
-          <h2 id="reference-spotlight-title">${esc(spotlight.reference.context.title)}</h2>
-          <p>بگویید پوشه کجاست و بعد ببینید چطور گذاشتن پوشه در همان جا را بیان می‌کنیم.</p>
+      <div class="reference-library"><details class="reference-demo"><summary>${tr("Word order","ترتیب واژه‌ها")}</summary>
+        ${grammarChart(bySkill.get('A1.03.1').reference.diagram, 'cover', true)}
+        <button type="button" class="btn secondary reference-browse" data-action="browse-reference">دیدن موضوع‌ها</button>
+      </details>
+        <section class="reference-spotlight" id="reference-spotlight"${referenceLevel === 'all' && referenceFormat === 'all' && !referenceQuery.trim() ? '' : ' hidden'} aria-labelledby="reference-spotlight-title"><details><summary id="reference-spotlight-title">${tr("Position or movement?","مکان یا جابه‌جایی؟")}</summary>
           ${referenceTable(spotlight.reference.table, 'spotlight')}
           ${button('راهنمای موقعیت و مقصد','skill-reference',{value:spotlight.id,style:'secondary',arrow:true})}
-        </section>
+        </details></section>
         <div class="reference-results" id="reference-results">${content}</div>
         <details class="reference-scope">
           <summary>ترتیب یادگیری در این دوره</summary>
@@ -5148,12 +5216,12 @@ function feedback(current, skill, item) {
   if (current.disputed) return '<div class="notice" id="feedback" tabindex="-1"><strong>کنار گذاشته شد تا بعداً مقایسه کنید</strong><p>این پاسخ در تاریخچه ثبت شد و در سنجش تسلط اثری ندارد. پرسش دیگری را امتحان کنید.</p></div>';
   const answer = (result.correct || current.reveal) ? `<p class="answer" lang="de" dir="ltr">${esc(result.correct&&item.kind==='sentence'?result.answer:fullAnswer(item))}</p>` : '';
   const explanation = result.correct || current.reveal ? `<p>${esc(skill.rule)}</p>` : `<p>${esc(result.diagnosed?.text || skill.hint)}</p>`;
-  const help = result.correct && !result.independent ? '<p class="meta">درست شد! حالا یک سؤال تازه را بدون راهنمایی امتحان کنید.</p>' : '';
+  const help = result.correct && !result.independent ? '<p class="meta">بعدی را بدون راهنمایی حل کنید.</p>' : '';
   const next = result.message ? `<p class="status">${esc(result.message)}</p>` : '';
   return `<div class="feedback${result.correct ? ' success' : ''}" id="feedback" tabindex="-1">
     ${fritz(result.correct?"win":"think")}<h3>${result.correct ? 'درست است' : current.reveal ? 'پاسخ همراه با توضیح' : 'دوباره بررسی کنید'}</h3>
-    <p><strong>${esc(skill.title)}</strong></p>${result.answer ? `<p>پاسخ شما: <span lang="de" dir="ltr">${esc(result.answer)}</span></p>` : ''}
-    ${!result.correct&&item.kind!=='sense'&&result.answer?compareText(result.answer,item.answers,current.reveal):''}${answer}${explanation}${help}${next}${result.correct||current.reveal?`<details class="context-model"><summary>چرا این پاسخ درست است؟</summary><p lang="de" dir="ltr">${esc(skill.reference.examples[1])}</p><p>${esc(skill.reference.note)}</p></details>`:""}
+    ${result.answer ? `<p>پاسخ شما: <span lang="de" dir="ltr">${esc(result.answer)}</span></p>` : ''}
+    ${!result.correct&&item.kind!=='sense'&&result.answer?compareText(result.answer,item.answers,current.reveal):''}${result.correct&&item.kind==="gap"&&current.format!=="sentence"&&result.answer&&item.cue.split("___").length===2?"":answer}${result.correct?"":explanation}${help}${next}${result.correct||current.reveal?`<details class="context-model"><summary>چرا این پاسخ درست است؟</summary><p lang="de" dir="ltr">${esc(skill.reference.examples[1])}</p><p>${esc(skill.rule)}</p><p>${esc(skill.reference.note)}</p></details>`:""}
   </div>`;
 }
 
@@ -5180,7 +5248,7 @@ function exercise() {
   return `<div class="workbook">${rail(session.level)}<section class="sheet">
     <div class="sheet-head" data-line="${session.level}"><span><bdi>${session.level}</bdi> · ${test ? (session.mode === 'diagnostic' ? 'تعیین سطح' : 'آزمون مرحله‌ای') : review ? 'مرور با فاصله' : 'بخش '+faNum(Number(unit.id.split('.')[1]))}</span><span>پرسش ${count}${test || session.mode === 'target' ? '' : ` از حدود ${session.limit}`}</span></div>
     <div class="sheet-body practice-body" data-line="${session.level}"><div class="practice-title"><h1>${esc(title)}</h1>${test?"":proofStrip(skill)}</div>
-    ${!test && !review ? `<p class="sub">${esc(unit.goal)}</p><details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>این جمله را چطور بسازم؟</summary>
+    ${!test && !review ? `<details class="lesson" id="lesson"${current.lessonOpen ? ' open' : ''}><summary>قاعده</summary>
       <p><strong>${esc(skill.title)}</strong> · ${esc(skill.rule)}</p>${lesson(skill,item)}</details>` : ''}
     ${session.routeHint ? `<p class="meta small-top">${esc(session.routeHint)}</p>` : ''}
     ${current.delayed?'<p class="meta small-top">مرور با فاصله · این پرسش را قبلاً دیده‌اید.</p>':!current.fresh ? '<p class="meta small-top">تمرین دوباره · این پرسش قبلاً آمده است.</p>' : ''}
@@ -5389,7 +5457,7 @@ function passagePage(tabs) {
 
 function render(focus = false) {
   const pages = { home, story:storyPage, study: exercise, course, reference: referencePage, masterclass: masterclassPage, progress: progressPage, review: reviewPage, writing: writingPage, placement: placementPage };
-  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry(); if(view==="study")paintGaps();
+  main.innerHTML = (view==='study'?writingTrack(state.session):'')+pages[view]();if(view==='study')prioritizeRetry();if(view==='home')setHomePanel(homePanel); if(view==="study")paintGaps();
   document.querySelectorAll('[data-nav]').forEach(control => {
     if (control.dataset.nav === (view === 'masterclass' ? 'reference' : view) && view !== 'home') control.setAttribute('aria-current','page');
     else control.removeAttribute('aria-current');
@@ -5916,7 +5984,7 @@ function pickStory(){
 }
 function launchStory(){
  const n=pickStory(),r=recordFor(n);
- return `<button class="story-link" data-story="open">${tripIcon(1)}${r.done.length?'ادامهٔ داستان برلین':'داستان برلین'} ${iconArrow}</button>`;
+ return `<button class="story-link" data-story="open">${r.done.length?'ادامهٔ داستان برلین':'داستان برلین'} ${iconArrow}</button>`;
 }
 function turnInfo(pending){
  const ep=episodes[chapterNo],r=recordFor(chapterNo),k=pending??remaining(r)[0];
@@ -6028,7 +6096,7 @@ function lineMap(){
  activeStop=activeStop??suggestedStop();
  return `<section class="line-map" aria-labelledby="map-title">
  <div class="rail-board"><div class="line-heading"><h2 id="map-title">نقشهٔ یادگیری</h2><button class="return-stop" data-locate>بخش پیشنهادی من</button></div>
- <p class="map-guide">برای آشنایی با هر یک از ۴۸ بخش، ایستگاهش را انتخاب کنید.</p>
+
  <div class="stop-grid" role="group" aria-label="نقشهٔ سطح‌ها و بخش‌ها. با کلیدهای جهت‌نما حرکت کنید.">
  ${routes.map((level,n)=>`<div class="line" data-line="${level}">
  <button class="line-name" data-value="${level}" data-action="level" aria-label="همهٔ بخش‌های سطح ${level}">${level}</button><div class="line-stops">
@@ -6137,25 +6205,21 @@ function topicMasterclass(skill){
   const task=item.cue;
   const model=fullAnswer(item).replace(/\s*\([^()]*\)$/,'');
   const why=item.feedback||skill.wrong;
-  return `<section class="topic-worked"><h4>${say('Worked decision','حل گام‌به‌گام')} ${i+1}</h4>
+  return `<section class="topic-worked"><h4>${say('Example','مثال')} ${i+1}</h4>
   <p lang="de" dir="ltr">${esc(task)}</p>
-  <details class="topic-solution"><summary>${say('Explain your choice, then compare','اول دلیل انتخابتان را بگویید، بعد مقایسه کنید')}</summary>
+  <details class="topic-solution"><summary>${say('Check','بررسی پاسخ')}</summary>
   <p class="topic-model" lang="de" dir="ltr">${esc(model)}</p>
-  <p><strong>${say('What to check in this example','در این مثال به چه چیزی دقت کنید')}</strong></p><p>${esc(skill.hint)}</p>
+ <p>${esc(skill.hint)}</p>
   ${why!==skill.hint?`<p>${esc(why)}</p>`:''}
   </details></section>`;
  }).join('');
  return `<details class="topic-masterclass" id="deep-${skill.id}">
- <summary>${say('Masterclass · understand and use this pattern','کلاس کامل · این ساختار را بفهمید و به کار ببرید')}</summary>
+ <summary>${say('Masterclass','درس کامل')}</summary>
  <div class="topic-body">
  ${linkDiagram(skill.id)}
  ${rehearsal(skill,say,esc)}
- <h4>${say('The rule','قاعده')}</h4>
- <p>${esc(skill.rule)}</p>
- <h4>${say('Why the pattern works','چرا جمله این‌طور ساخته می‌شود؟')}</h4>
- <p>${esc(r.note)}</p>
  <div class="topic-contrast">
- <h4>${say('What changes and why?','چه چیزی تغییر می‌کند و چرا؟')}</h4>
+
  ${target?`<p><strong>${say('Aim for','منظور ما')}</strong> · ${esc(target)}</p>`:''}
  <div class="topic-examples">
  <div class="topic-example"><span>${say('Model','نمونهٔ درست')}</span><div class="sayline"><p lang="de" dir="ltr">${esc(authored.model)}</p>${listenButton(authored.model)}</div></div>
@@ -6163,15 +6227,8 @@ function topicMasterclass(skill){
  </div>
  <p class="topic-explanation">${esc(authored.explanation)}</p>
  </div>
- <div class="topic-examples">${examples}</div>
- <h4>${say('Build it, check it, change it','بسازید، بررسی کنید، تغییر دهید')}</h4>
- <p>${say('Try each task before opening its solution. Pay attention to the wording and the situation.','پیش از باز کردن پاسخ، هر تمرین را خودتان حل کنید. به صورت سؤال و موقعیت دقت کنید.')}</p>
- ${worked}
- <h4>${say('Use it from memory','از حافظه به کار ببرید')}</h4>
- <ol><li>${say('Close the examples and say the rule in your own words.','مثال‌ها را ببندید و قاعده را با زبان خودتان توضیح دهید.')}</li>
- <li>${say('Rebuild one example. Change a person, a noun or a time, then check whether the verb, ending or word order must change too.','یکی از مثال‌ها را از نو بسازید. شخص، اسم یا زمان را عوض کنید و بررسی کنید فعل، پایانه یا ترتیب واژه‌ها هم باید تغییر کند یا نه.')}</li>
- <li>${say('Write a sentence about your own life. Compare it with this pattern, then practise a fresh question below. Open writing is self-checked.','دربارهٔ زندگی خودتان جمله‌ای بنویسید. آن را با الگو مقایسه کنید و بعد تمرین تازه‌ای را از دکمهٔ زیر شروع کنید. جملهٔ آزاد را خودتان با الگو بررسی می‌کنید.')}</li></ol>
- <p>${say('If you need the model, revisit the topic later without looking. Reading a solution and producing a sentence are different learning steps.','اگر به نمونه نیاز داشتید، کمی بعد بدون نگاه کردن به آن دوباره تمرین کنید. خواندن پاسخ و ساختن جمله دو مرحلهٔ متفاوت یادگیری‌اند.')}</p>
+ <details class="topic-more"><summary>${say('More examples','مثال‌های بیشتر')}</summary><div class="topic-examples">${examples}</div></details>
+ <details class="topic-more"><summary>${say('Worked exercises','تمرین با پاسخ')}</summary>${worked}</details>
  ${button(say('Practise this topic','تمرین این مبحث'),'target',{value:skill.id,style:'secondary',arrow:true})}
  </div></details>`;
 }
@@ -6179,6 +6236,8 @@ function topicMasterclass(skill){
  return {units,skills,bySkill,byItem,placementForms,placementRecommendation,placementFinished,sentenceLessons,chapters,DAY,SETTINGS,fresh,grade,normalized,stateFor,trained,dueSkills,getLevel,chooseItem,recordAnswer,start,go,handlers,render,save,load,showDate,diagnose,referenceKeywords,referenceKey,stations,travel,setForm,chooseStop,episodes,turnInfo,recordFor,remaining,helpTurn,reasonFor,iconArrow,displaySuccess,authoredLessons};
  })();
 const searchIndex=new Map([...editions.en.referenceKeywords].map(([id,t])=>[id,editions.fa.referenceKey(t+' '+editions.fa.referenceKeywords.get(id))]));
+const quickData=[["A1.01.1","ihr · Sie","Mia und Tim, kommt ___ mit?","ihr","Sie","Use ihr with two friends. The verb ends in -t.","برای دو دوست از ihr و فعل با پایانۀ ‎-t استفاده کنید."],["A1.02.1","arbeiten","Du ___ heute lange.","arbeitest","arbeitst","The extra e makes the ending easier to pronounce after t.","بعد از t برای تلفظ راحت‌تر یک e می‌آید."],["A1.02.2","fahren","Ihr ___ morgen nach Bonn.","fahrt","fährt","The vowel changes with du and er, but stays a with ihr.","واکه برای du و er عوض می‌شود، اما با ihr همان a می‌ماند."],["A1.03.2","Ja / Nein","___ du morgen Zeit?","Hast","Hat","Start a neutral yes/no question with the verb.","پرسش معمول بله یا خیر را با فعل شروع کنید."],["A1.04.1","Komposita","___ Haustür ist offen.","Die","Das","The last noun sets the gender. It’s die Tür.","جنسیت را اسم آخر تعیین می‌کند. می‌گوییم die Tür."],["A1.05.1","dieser","Welcher Zug fährt nach Wien? – ___ Zug hier.","Dieser","Diesen","The train is the subject. Use masculine nominative.","قطار فاعل است. اینجا نومیناتیو مذکر می‌آید."],["A1.06.1","diesen","Welchen Bus nehmen wir? – ___ hier.","Diesen","Dieser","The pointing word replaces den Bus in the accusative.","واژهٔ اشاره جانشین den Bus در آکوزاتیو است."],["A1.07.1","nicht mehr","Früher habe ich geraucht. Jetzt rauche ich ___.","nicht mehr","noch nicht","A past habit has stopped. Nicht mehr means no longer.","این عادت تمام شده است. nicht mehr یعنی «دیگر نه»."],["A1.07.1","noch nicht","Der Zug kommt erst morgen. Er ist ___ da.","noch nicht","nicht mehr","The arrival is still ahead. Noch nicht means not yet.","قطار بعداً می‌رسد. noch nicht یعنی «هنوز نه»."],["A1.10.1","Imperativ · ihr","Kinder, ___ bitte leise!","seid","sei","Several children are listening. Use the plural command.","چند کودک مخاطب‌اند. از امر جمع استفاده کنید."],["A1.11.1","Datum","Wir treffen uns am ___ Mai. (3.)","dritten","dritter","Am takes a dative ordinal ending in -en.","پس از am عدد ترتیبی در داتیو پایانۀ ‎-en می‌گیرد."],["A1.11.5","auf + das","Wir gehen ___ Konzert. (auf + das)","aufs","ans","Aufs combines auf and das for this destination.","برای این مقصد، auf و das به صورت aufs درمی‌آیند."],["A2.02.2","gegenüber","Das Café liegt ___ Bahnhof gegenüber.","dem","den","Gegenüber takes the dative even after the noun.","gegenüber حتی بعد از اسم هم داتیو می‌گیرد."],["A2.02.2","entlang","Wir gehen ___ Fluss entlang.","den","dem","In this route description, entlang follows an accusative noun.","در این توصیف مسیر، entlang بعد از اسم آکوزاتیو آمده است."],["A2.02.3","hierher","Ich bin am Eingang. Komm bitte ___ zu mir!","hierher","dorthin","The speaker is the destination. Hierher points here.","مقصد همان جایی است که گوینده ایستاده است. hierher یعنی «به اینجا»."],["A2.05.2","diesem","Mit ___ neuen Rad fahre ich zur Arbeit.","diesem","dieses","Mit takes the dative. Diesem carries the ending, so neuen ends in -en.","بعد از mit داتیو می‌آید. نشانۀ حالت روی diesem است و صفت پایانۀ ‎-en می‌گیرد."],["A2.06.2","Superlativ","Das ist der ___ Weg zum Bahnhof. (kurz)","kürzeste","kürzesten","With der in the nominative, the superlative adjective ends in -e.","بعد از der در نومیناتیو، صفت عالی به ‎-e ختم می‌شود."],["A2.07.2","jeder · alle","___ Gast bekommt eine Karte.","Jeder","Alle","Jeder refers to each person individually and takes a singular noun.","jeder به تک‌تک افراد اشاره می‌کند و با اسم مفرد می‌آید."],["A2.07.2","manche","Manche Leute ___ lieber nachts.","arbeiten","arbeitet","Manche Leute is plural. The verb follows the plural subject.","manche Leute جمع است و فعل هم جمع می‌آید."],["A2.07.2","jemandem","Ich habe ___ den Weg gezeigt.","jemandem","jemanden","The person receiving directions is in the dative.","کسی که راه را به او نشان دادم در حالت داتیو است."],["A2.08.1","dass","Ich hoffe, dass du morgen ___.","kommst","kommen","In the dass clause the final verb still agrees with du.","فعل آخر جملهٔ وابسته با dass همچنان با du صرف می‌شود."],["A2.11.1","deswegen","Der Bus fällt aus. Deswegen ___ zu Fuß.","gehe ich","ich gehe","Deswegen introduces the result and takes the first slot.","deswegen نتیجه را معرفی می‌کند و جایگاه اول را می‌گیرد."],["A2.11.1","außerdem","Ich lerne Deutsch. Außerdem ___ jeden Tag Radio.","höre ich","ich höre","Außerdem adds a point. The verb follows immediately.","außerdem نکته‌ای اضافه می‌کند. فعل بلافاصله بعد از آن می‌آید."],["A2.11.4","man · es","Heute regnet ___ in Berlin.","es","man","Weather verbs like regnen need es even when the time comes first.","با فعلی مثل regnen حتی وقتی زمان اول می‌آید، es لازم است."],["B1.01.1","trennbar","Gestern ___ der Zug pünktlich ab.","fuhr","abfuhr","The prefix stays at the end in this simple past statement.","در این جملهٔ خبری گذشتهٔ ساده، پیشوند در آخر می‌ماند."],["B1.02.2","während","Während ich ___, deckst du den Tisch.","koche","kochen","The actions overlap. Während starts a clause with the verb at the end.","دو کار هم‌زمان‌اند. در جمله‌ای که با während شروع می‌شود فعل آخر می‌آید."],["B1.03.2","Herr","Ich spreche mit ___ Klein.","Herrn","Herr","Mit takes the dative. Herr gains an n.","پس از mit داتیو می‌آید و Herr به Herrn تبدیل می‌شود."],["B1.03.4","das + Infinitiv","Das ___ im See ist erlaubt.","Schwimmen","schwimmen","The infinitive acts as a noun and starts with a capital letter.","مصدر نقش اسم دارد و با حرف بزرگ شروع می‌شود."],["B1.04.2","beide","Beide ___ Gäste sitzen am Fenster. (jung)","jungen","junge","After beide, the plural adjective normally ends in -en.","بعد از beide، صفت جمع معمولاً پایانۀ ‎-en می‌گیرد."],["B1.05.1","stolz auf","Sie ist stolz auf ___ Sohn.","ihren","ihrem","The adjective stolz pairs with auf and the accusative.","صفت stolz با auf و آکوزاتیو می‌آید."],["B1.05.2","darüber","Worüber lacht ihr? – Wir lachen ___, dass der Hund schnarcht.","darüber","darauf","Lachen über becomes darüber before a clause.","پیش از جملهٔ وابسته، über در ساخت lachen über به darüber تبدیل می‌شود."],["B1.06.1","das · dass","Das Buch, ___ du suchst, liegt hier.","das","dass","Das refers to Buch and acts as the object of suchst.","das به Buch برمی‌گردد و مفعول suchst است."],["B1.07.2","ohne … zu","Er ging, ohne sich ___ verabschieden.","zu","um","The same person leaves and skips saying goodbye. Use ohne … zu.","همان شخص می‌رود و خداحافظی نمی‌کند. اینجا ohne … zu می‌آید."],["B1.08.1","sonst","Beeil dich, sonst ___ den Zug.","verpasst du","du verpasst","Sonst means otherwise. The finite verb comes next.","sonst یعنی «وگرنه». فعل صرف‌شده بعد از آن می‌آید."],["B1.10.1","von","Der Brief wurde von ___ Nachbarin abgeholt.","der","die","Von names the person acting and requires the dative.","von انجام‌دهندۀ کار را معرفی می‌کند و داتیو می‌گیرد."],["B1.12.2","noch kein","Ich suche noch. Ich habe ___ Wohnung gefunden.","noch keine","keine mehr","The search continues. Noch keine means none so far.","جست‌وجو ادامه دارد. noch keine یعنی «هنوز هیچ»."],["B2.03.1","hat … müssen","Er fehlt, weil er länger ___ arbeiten müssen.","hat","haben","With this double infinitive, the finite auxiliary comes before both infinitives.","با این دو مصدر، فعل کمکی صرف‌شده پیش از هر دو می‌آید."],["B2.04.1","dürfte","Die Fahrt ___ etwa eine Stunde dauern.","dürfte","dürften","Dürfte gives an estimate. Its subject die Fahrt is singular.","dürfte اینجا برآورد را می‌رساند. فاعل یعنی die Fahrt مفرد است."],["B2.05.2","Passiv · Modalverb","Der Antrag musste gestern ___ werden.","eingereicht","einreichen","The past modal comes before a passive infinitive formed with a participle and werden.","بعد از فعل وجهی در گذشته، مصدر مجهول از اسم مفعول و werden ساخته می‌شود."],["B2.06.1","lesbar","Die Schrift lässt sich gut lesen. Sie ist gut ___.","lesbar","lesend","The suffix -bar describes what can be done.","پسوند ‎-bar امکان انجام کار را نشان می‌دهد."],["B2.07.1","derjenige","Ich danke demjenigen, ___ mir geholfen hat.","der","dem","Danken takes a dative object. Inside the relative clause the helper is the subject.","danken مفعول داتیو می‌گیرد، اما در جملهٔ موصولی کمک‌کننده فاعل است."],["B2.07.1","deren","Die Frau, ___ Auto fehlt, ruft die Polizei.","deren","dessen","The owner is feminine singular. Choose deren for her car.","صاحب خودرو مؤنث مفرد است، پس deren می‌آید."],["B2.07.2","Partizip I","Die vor dem Kino ___ Gäste frieren. (warten)","wartenden","gewarteten","The guests are doing the waiting. Add the adjective ending to wartend.","خود مهمان‌ها منتظرند. پایانۀ صفت را به wartend اضافه کنید."],["B2.08.1","indirekte Frage","Er fragte, ob sie Zeit ___. (Konjunktiv I)","habe","hätte","The task asks for Konjunktiv I. Hätte is Konjunktiv II.","صورت خواسته‌شده وجه التزامی یک است. hätte وجه التزامی دو است."],["B2.09.1","obgleich","Obgleich es spät ___, blieben wir.","war","sein","Obgleich introduces a concession and sends the finite verb to the end.","obgleich یعنی «با اینکه». فعل صرف‌شده در پایان جملهٔ وابسته می‌آید."],["B2.09.3","anstatt dass","Anstatt dass er selbst ___, schickt er seine Kollegin.","kommt","kommen","Anstatt dass introduces a full clause with its own subject and finite verb.","پس از anstatt dass جمله‌ای با فاعل و فعل صرف‌شده می‌آید."],["B2.11.3","Nachfeld","Es hat länger gedauert ___ erwartet.","als","wie","A comparison after the closing verb can sit in the Nachfeld. Länger takes als.","مقایسه می‌تواند پس از بخش پایانی فعل بیاید. با länger از als استفاده کنید."],["B2.12.2","dennoch","Es regnet. Dennoch ___ das Spiel statt.","findet","finden","Dennoch starts the main clause. Das Spiel is already its subject.","dennoch در آغاز جملهٔ اصلی است. فاعل همان das Spiel است."]];
+for(const [id,...parts] of quickData)searchIndex.set(id,searchIndex.get(id)+' '+editions.fa.referenceKey(parts.join(' ')));
 for(const name of Object.keys(editions.en))if(!(name in window))Object.defineProperty(window,name,{get:()=>editions[language][name]});
 const writingVariants={"A1.01.1":["Bist du bereit, Mia?","Bist du bereit?","Mia, bist du fertig?","Bist du fertig, Mia?","Bist du so weit?","Mia, bist du so weit?","Mia, bist du schon bereit?","Bist du fertig?"],"A1.01.2":["Ich bin zuhause.","Ich bin daheim.","Zu Hause bin ich.","Ich bin gerade zu Hause.","Ich bin gerade zuhause.","Ich bin jetzt zu Hause.","Ich bin jetzt daheim.","Ich bin schon zu Hause."],"A1.02.1":["Heute arbeitest du am Empfang.","Du arbeitest heute an der Rezeption.","Heute arbeitest du an der Rezeption."],"A1.02.2":["Heute nimmt sie den Zug.","Sie nimmt den Zug heute."],"A1.03.1":["Am Donnerstag beginnt die Prüfung.","Die Prüfung fängt am Donnerstag an.","Am Donnerstag fängt die Prüfung an.","Die Prüfung ist am Donnerstag.","Die Prüfung beginnt am Donnerstag. Am Donnerstag beginnt die Prüfung."],"A1.03.2":["Kommt bald der Bus?","Kommt der Bus gleich?","Kommt der Bus schon bald?"],"A1.04.1":["Die Haustür steht offen.","Die Haustür ist auf.","Die Eingangstür ist offen."],"A1.04.2":["Im Dorf gibt es zwei Kirchen.","In dem Dorf gibt es zwei Kirchen.","Das Dorf hat 2 Kirchen."],"A1.05.1":["Auf dem Dach sitzt ein Vogel.","Da sitzt ein Vogel auf dem Dach.","Auf dem Dach ist ein Vogel."],"A1.05.2":["Das hier ist sein Mantel.","Hier ist sein Mantel.","Das ist sein Mantel hier."],"A1.05.3":["Lea arbeitet als Ärztin.","Sie ist Ärztin.","Lea ist von Beruf Ärztin."],"A1.05.4":["Das ist Paul. Er ist ein guter Arzt.","Paul ist ein sehr guter Arzt.","Das ist Paul, ein guter Arzt."],"A1.06.1":["Für die Sendung brauchen wir einen Aufkleber.","Die Sendung benötigt einen Aufkleber.","Das Paket braucht einen Aufkleber."],"A1.06.2":["Wo ist mein Ausweis? Ich finde ihn nicht.","Wo ist mein Ausweis? Ich suche ihn.","Wo ist mein Ausweis? Hast du ihn gesehen?"],"A1.06.3":["Es gibt hier einen Park.","Hier in der Nähe gibt es einen Park.","In der Nähe gibt es einen Park."],"A1.07.1":["Das Zimmer hat keine Fenster.","In diesem Raum gibt es keine Fenster.","Der Raum hat kein Fenster."],"A1.07.2":["Doch, das ist ein Problem.","Doch! Das ist ein Problem.","Doch, es ist ein Problem.","Doch, das ist schon ein Problem."],"A1.08.1":["Ich nehme den Bus, denn mein Fahrrad ist kaputt.","Ich fahre mit dem Bus, denn mein Fahrrad ist kaputt.","Ich fahre mit dem Bus, denn mein Rad ist kaputt."],"A1.08.2":["Ich fahre nur selten mit dem Auto.","Selten fahre ich mit dem Auto.","Ich fahre selten Auto."],"A1.09.1":["Du schaltest jetzt das Licht aus.","Das Licht schaltest du aus."],"A1.09.2":["Heute müssen wir länger bleiben.","Wir müssen heute alle länger bleiben.","Wir alle müssen heute länger bleiben."],"A1.09.3":["Hier darfst du nicht parken.","Sie dürfen hier nicht parken.","Hier dürfen Sie nicht parken.","Hier darf man nicht parken."],"A1.10.1":["Nimm bitte deinen Rucksack mit!","Nimm deinen Rucksack bitte mit!","Bitte nimm deinen Rucksack mit!"],"A1.10.2":["Bitte gehen Sie bis zur Kreuzung.","Gehen Sie bitte bis an die Kreuzung.","Gehen Sie bitte geradeaus bis zur Kreuzung."],"A1.11.1":["Am zwölften Juni beginnt die Ausstellung.","Die Ausstellung beginnt am 12. Juni.","Die Ausstellung eröffnet am zwölften Juni."],"A1.11.2":["Am Eingang treffen wir uns.","Wir treffen uns direkt am Eingang."],"A1.11.3":["Emil fährt nach Hamburg und lebt dann in Hamburg.","Emil fährt nach Hamburg und wohnt danach in Hamburg."],"A1.11.4":["Ich benötige dreiundvierzig Karten.","Ich brauche dreiundvierzig Fahrkarten.","Ich brauche dreiundvierzig Tickets."],"A1.11.5":["Ich gehe zum Doktor.","Ich gehe zur Ärztin.","Ich gehe jetzt zum Arzt."],"A1.12.1":["Gestern war der Laden geschlossen.","Gestern war das Geschäft geschlossen.","Das Geschäft war gestern geschlossen.","Der Laden war gestern zu."],"A1.12.2":["Ich habe gestern eine E-Mail geschrieben.","Gestern habe ich eine Mail geschrieben.","Ich habe gestern eine Mail geschrieben."],"A2.01.1":["Der Trainer gibt einen Ball dem Kind.","Dem Kind gibt der Trainer einen Ball."],"A2.01.2":["Beim Umzug hilft mir der Nachbar.","Mein Nachbar hilft mir beim Umzug.","Mir hilft der Nachbar beim Umzug."],"A2.02.1":["Auf dem Hof laufen die Kinder im Kreis.","Die Kinder laufen im Hof im Kreis.","Die Kinder rennen auf dem Hof im Kreis."],"A2.02.2":["Mit dem Zug fahren wir durch den Tunnel.","Wir fahren durch den Tunnel mit dem Zug."],"A2.02.3":["Leg bitte den Schlüssel dorthin.","Bitte leg den Schlüssel dorthin.","Leg den Schlüssel dorthin.","Lege den Schlüssel bitte dorthin."],"A2.02.4":["Die Mappe liegt auf dem Regal. Lea legt die Mappe auf das Regal.","Auf dem Regal liegt die Mappe."],"A2.03.1":["Wir haben eine Stunde lang auf euch gewartet.","Eine Stunde haben wir auf euch gewartet.","Wir haben auf euch eine Stunde gewartet."],"A2.03.2":["Für das Wochenende haben wir eingekauft.","Wir haben schon für das Wochenende eingekauft.","Wir haben fürs Wochenende eingekauft."],"A2.03.3":["Ich konnte als Kind schon schwimmen.","Schon als Kind konnte ich schwimmen.","Als Kind konnte ich bereits schwimmen."],"A2.04.1":["Ich muss mich beeilen.","Mein Zug fährt gleich. Ich muss mich beeilen.","Ich muss mich beeilen, weil mein Zug gleich fährt."],"A2.04.2":["Ich ziehe mir gerade die Schuhe an.","Ich ziehe mir meine Schuhe an."],"A2.04.3":["Jeden Freitag schreiben wir uns.","Wir schreiben einander jeden Freitag.","Jeden Freitag schreiben wir einander."],"A2.05.1":["Die Gasse ist eng.","Sie ist schmal.","Die Gasse ist sehr schmal."],"A2.05.2":["Auf dem Stuhl liegt ein roter Schal.","Ein roter Schal liegt da auf dem Stuhl."],"A2.06.1":["Das Fahrrad ist schneller als der Bus.","Auf dieser Strecke ist das Fahrrad schneller als der Bus.","Das Rad fährt schneller als der Bus."],"A2.06.2":["Dieser Tisch hier ist am größten.","Dieser Tisch ist der größte.","Von allen Tischen ist dieser am größten."],"A2.06.3":["Am sechsten Mai findet das Fest statt.","Das Fest ist am sechsten Mai."],"A2.07.1":["Mit welchem Zug reist du?","Mit welchem Zug wirst du fahren?"],"A2.07.2":["Hier kann man Bücher ausleihen.","Hier kann man sich Bücher ausleihen.","Man kann sich hier Bücher ausleihen."],"A2.07.3":["Ich habe einen.","Ja, ich habe einen.","Ich hab einen.","Ja, ich habe einen dabei."],"A2.07.4":["Welches der Bücher möchten Sie?","Welches Buch hätten Sie gern?","Welches Buch wollen Sie?"],"A2.07.5":["Jemand klopft.","Es klopft jemand.","Da klopft irgendjemand.","Irgendjemand klopft an die Tür."],"A2.08.1":["Weil der Zug ausfällt, bleibe ich hier.","Hier bleibe ich, weil der Zug ausfällt.","Ich bleibe hier, weil der Zug gestrichen wurde."],"A2.08.2":["Wenn die Sonne scheint, werden wir draußen essen.","Wenn die Sonne scheint, essen wir im Freien."],"A2.08.3":["Solange es regnet, bleibe ich.","Ich bleibe hier, solange es regnet.","Solange es regnet, bleibe ich hier."],"A2.09.1":["Wissen Sie, wann der Bus kommt?","Wisst ihr, wann der Bus kommt?","Weißt du schon, wann der Bus kommt?"],"A2.09.2":["Ich frage mich, ob der Laden heute öffnet.","Ich frage, ob das Geschäft heute öffnet.","Ich frage, ob der Laden heute aufmacht."],"A2.09.3":["Wem hast du die Adresse gesendet?","An wen hast du die Adresse geschickt?"],"A2.10.1":["Ich lerne seit zwei Jahren Deutsch.","Deutsch lerne ich seit zwei Jahren.","Seit 2 Jahren lerne ich Deutsch.","Ich lerne seit 2 Jahren Deutsch."],"A2.10.2":["Für drei Nächte bleibe ich in Wien.","Ich bleibe in Wien für drei Nächte.","Ich bleibe für 3 Nächte in Wien."],"A2.11.1":["Der Bus kommt nicht, deshalb gehen wir zu Fuß.","Der Bus kommt nicht. Deshalb laufen wir.","Der Bus kommt nicht. Deshalb gehen wir zu Fuß weiter."],"A2.11.2":["Ich gebe den Brief der Lehrerin.","Der Lehrerin gebe ich den Brief.","Den Brief gebe ich der Lehrerin."],"A2.11.3":["Was machst du denn hier so?","Was machst denn du hier?","Was machst du denn hier gerade?"],"A2.11.4":["Man kann hier lernen.","Hier kann man studieren.","Man kann hier gut lernen."],"A2.12.1":["Könnten Sie bitte das Datum bestätigen?","Könnten Sie das Datum bitte bestätigen?","Könnten Sie mir bitte das Datum bestätigen?"],"A2.12.2":["Ich plane, morgen eher loszufahren.","Ich habe vor, morgen früher loszufahren.","Ich plane, morgen etwas früher loszufahren."],"B1.01.1":["Sie machte den Brief auf.","Sie öffnete den Brief vorsichtig.","Vorsichtig öffnete sie den Brief."],"B1.01.2":["Der Bildschirm war schon ausgefallen, als der Techniker kam.","Als der Techniker ankam, war der Bildschirm bereits ausgefallen.","Bevor der Techniker kam, war der Bildschirm schon ausgefallen."],"B1.02.1":["Als ich neun Jahre alt war, zogen wir um.","Als ich neun war, sind wir umgezogen.","Als ich neun Jahre alt war, sind wir umgezogen."],"B1.02.2":["Nachdem ich gezahlt hatte, ging ich hinaus.","Nachdem ich bezahlt hatte, ging ich raus.","Ich ging hinaus, nachdem ich bezahlt hatte."],"B1.03.1":["Das ist der Schlüssel des Büroraums.","Hier ist der Schlüssel des Büros."],"B1.03.2":["Draußen wartet der Student.","Der Student wartet draußen. Ich gebe einem Studenten das Formular."],"B1.03.3":["Während des Gesprächs war die Tür geschlossen.","Die Tür blieb während des Gesprächs geschlossen."],"B1.03.4":["Die Labortür steht offen.","Die Labortür ist auf."],"B1.03.5":["Das ist Max’ Fahrrad.","Hier ist Max’ Rad.","Hier ist Max’ Fahrrad."],"B1.04.1":["Frischer Wind kam plötzlich auf.","Frischer Wind setzte ein."],"B1.04.2":["Das hier ist ein neuer Plan.","Hier ist ein neuer Plan."],"B1.04.3":["Der Text ist leicht lesbar.","Der Text ist sehr gut lesbar."],"B1.04.4":["Das ist genau derselbe Schlüssel.","Es ist derselbe Schlüssel."],"B1.05.1":["Viele Familien nehmen am Projekt teil.","An dem Projekt nehmen viele Familien teil.","Am Projekt nehmen viele Familien teil."],"B1.05.2":["Interessierst du dich für Astronomie? Ja, ich interessiere mich dafür.","Ja, dafür interessiere ich mich.","Ja, ich interessiere mich dafür."],"B1.05.3":["Dem Musiker hören die Jugendlichen zu.","Die Jugendlichen hören dem Musiker aufmerksam zu."],"B1.05.4":["Der Rahmen ist aus Holz.","Aus Holz besteht der Rahmen."],"B1.05.5":["Ich bin meiner Nachbarin dankbar.","Meiner Nachbarin bin ich dankbar."],"B1.05.6":["Montags arbeite ich.","Ich arbeite jeden Montag.","Jeden Montag arbeite ich."],"B1.06.1":["Der Kollege, den ich gerade anrufe, wohnt in Bonn.","Der Kollege, den ich anrufe, lebt in Bonn."],"B1.06.2":["Die Frau, mit der ich zusammenarbeite, spricht Polnisch.","Die Frau, mit der ich arbeite, kann Polnisch."],"B1.07.1":["Elif versucht, das Gerät anzuschalten.","Elif versucht, das Gerät einzuschalten und zu starten."],"B1.07.2":["Um pünktlich anzukommen, fahre ich früh los.","Ich fahre früher los, um pünktlich anzukommen."],"B1.07.3":["Ich hoffe darauf, dass der Umbau bald zu Ende ist.","Ich hoffe, dass der Umbau bald endet."],"B1.08.1":["Obwohl sie zu spät war, blieb sie ruhig.","Obwohl sie spät dran war, blieb sie gelassen."],"B1.08.2":["Wir fahren nicht nach Genf, sondern wir fahren nach Basel.","Nicht nach Genf, sondern nach Basel fahren wir."],"B1.09.1":["Hätte ich mehr Zeit, würde ich Klavier spielen.","Ich würde Klavier spielen, wenn ich mehr Zeit hätte."],"B1.09.2":["Hätte ich doch schon Urlaub!","Wenn ich bloß schon Urlaub hätte!"],"B1.10.1":["Das Dach wird gerade repariert.","Gerade wird das Dach repariert."],"B1.10.2":["Heute müssen die Anträge geprüft werden.","Die Anträge müssen heute überprüft werden."],"B1.10.3":["Es ist kalt geworden im Zimmer.","Im Zimmer ist es kalt geworden.","Der Raum ist kalt geworden."],"B1.11.1":["Morgen fange ich um acht an.","Morgen beginne ich um acht Uhr.","Morgen beginne ich um 8 Uhr."],"B1.11.2":["Das Geschäft schließt früher. Das habe ich nicht gewusst.","Das wusste ich nicht.","Das habe ich nicht gewusst."],"B1.11.3":["Mara fährt morgen wegen der Baustelle mit dem Fahrrad zur Arbeit.","Mara fährt morgen wegen der Bauarbeiten mit dem Rad zur Arbeit."],"B1.12.1":["Ja, ich habe es ihr geschickt.","Ich habe es ihr gesendet."],"B1.12.2":["Nicht Paul, sondern Nina hat angerufen.","Es war Nina, die angerufen hat, nicht Paul."],"B2.01.1":["Als die Besprechung begann, hatte sie den Vertrag schon gelesen.","Als das Treffen begann, hatte sie den Vertrag bereits gelesen."],"B2.01.2":["Wir werden den Antrag bis Freitag abgeschickt haben.","Bis Freitag werden wir den Antrag versandt haben."],"B2.02.1":["Wir hätten gewartet, wenn die Tür offen gewesen wäre.","Wäre die Tür offen gewesen, hätten wir gewartet."],"B2.02.2":["Wenn ich früher angefangen hätte, wäre ich heute weiter.","Heute wäre ich weiter, wenn ich früher angefangen hätte."],"B2.02.3":["Fällt der Zug aus, nehmen wir den Bus.","Falls der Zug ausfällt, nehmen wir den Bus. Fällt der Zug aus, nehmen wir den Bus."],"B2.03.1":["Sie hat die Rechnung überprüfen müssen.","Die Rechnung hat sie prüfen müssen."],"B2.03.2":["Ich lasse mein Fahrrad reparieren.","Ich lasse das Rad reparieren."],"B2.03.3":["Ich sah meine Nachbarin über die Straße gehen.","Ich sah die Nachbarin die Straße überqueren."],"B2.03.4":["Der Lieferwagen fuhr einen Pfosten um.","Ein Lieferwagen fuhr einen Pfosten um."],"B2.03.5":["Ich glaube, dass ich ihn gesehen habe.","Ich glaube, ihn schon gesehen zu haben."],"B2.04.1":["Sie dürfte gegangen sein.","Sie dürfte schon gegangen sein.","Das Büro ist dunkel. Sie dürfte schon gegangen sein."],"B2.04.2":["Laut der Presse soll es neue Regeln geben.","Der Presse zufolge soll es neue Regeln geben."],"B2.05.1":["Die Halle wird jetzt gereinigt.","Gerade wird die Halle gereinigt.","Die Halle wird gerade gereinigt. Jetzt ist die Halle frisch gereinigt."],"B2.05.2":["Hier wird heute gearbeitet.","Es wird heute hier gearbeitet."],"B2.05.3":["Sie kriegt den Preis überreicht.","Sie bekommt den Preis verliehen."],"B2.06.1":["Diese Datei lässt sich wiederherstellen."],"B2.06.2":["Bis Freitag ist das Formular einzureichen.","Das Formular ist spätestens bis Freitag einzureichen."],"B2.07.1":["Die Firma, deren Antrag fehlt, wartet immer noch.","Das Unternehmen, dessen Antrag fehlt, wartet noch."],"B2.07.2":["Im Flur stehen die wartenden Gäste.","Die wartenden Gäste sind im Flur.","Die wartenden Gäste stehen auf dem Flur."],"B2.07.3":["Zur Wahl gratulieren wir Herrn Hahn, dem neuen Abteilungsleiter.","Wir gratulieren Herrn Hahn, dem neuen Abteilungsleiter, zu seiner Wahl."],"B2.08.1":["Die Leiterin sagt, dass der Termin bestätigt sei.","Die Leiterin erklärt, der Termin sei bestätigt."],"B2.08.2":["Sie erklärten, sie hätten alles gelesen.","Sie sagten, dass sie alles gelesen hätten."],"B2.08.3":["Die Sprecherin sagt, dass der Zug bereits angekommen sei.","Die Sprecherin sagt, der Zug sei schon angekommen."],"B2.09.1":["Sofern alle Geräte funktionieren, beginnen wir.","Wir fangen an, sofern alle Geräte funktionieren."],"B2.09.2":["Indem sie mit dem Rad fährt, spart sie Zeit.","Sie spart Zeit, indem sie mit dem Fahrrad fährt."],"B2.09.3":["Ohne dass wir die Rechnung sahen, ging der Techniker.","Der Techniker ging, ohne dass wir die Rechnung gesehen haben."],"B2.09.4":["Die Musik war so laut, dass ich nicht einschlafen konnte.","Ich konnte nicht schlafen, weil die Musik so laut war.","So laut war die Musik, dass ich nicht schlafen konnte."],"B2.10.1":["Ich mache beim Lesen Notizen.","Beim Lesen mache ich mir Notizen."],"B2.10.2":["Bald tritt die neue Verordnung in Kraft.","Die neue Verordnung tritt demnächst in Kraft."],"B2.10.3":["Der Zug fiel infolge des Sturms aus.","Wegen des Sturms fiel der Zug aus."],"B2.11.1":["Nur Sara hat die Zahlen überprüft.","Nur Sara hat die Zahlen kontrolliert."],"B2.11.2":["Schau doch mal aus dem Fenster.","Guck mal aus dem Fenster.","Schau mal zum Fenster raus."],"B2.11.3":["Sie hat besser abgeschnitten als letztes Jahr.","Sie hat besser abgeschnitten als im letzten Jahr."],"B2.12.1":["Zwar ist der Kurs teuer, aber er lohnt sich.","Der Kurs ist zwar teuer, lohnt sich aber."],"B2.12.2":["Die Frist wurde verlängert. Das Amt hat uns darüber informiert.","Das Amt hat uns darüber informiert, dass die Frist verlängert wurde."]};
 // Deliberately bounded checks. Unknown wording never counts as a failure.
@@ -6856,9 +6915,9 @@ function introSentence(){
  const api=editions[language],current=state.session?.current;
  if(current&&!state.session.ended&&state.session.mode!=='checkpoint'&&state.session.mode!=='diagnostic'){
   const skill=api.bySkill.get(current.skillId);
-  if(skill)return tr('Pick up where you left off with ','تمرین «')+'<strong>'+safeText(skill.title)+'</strong>'+tr('.','» را از همان‌جا که ماندید ادامه دهید.');
+  if(skill)return tr('Continue · ','تمرین «')+'<strong>'+safeText(skill.title)+'</strong>'+tr('.','»');
  }
- return tr('Build sentences you can use in Berlin. Start with a short placement test or try a lesson below.','جمله‌هایی بسازید که در برلین به کارتان می‌آیند. با آزمون تعیین سطح شروع کنید یا درس کوتاه پایین صفحه را امتحان کنید.');
+ return '';
 }
 const sub=(s)=>safeText(s).replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
 const plain=s=>s.replace(/[\[\]]/g,'');
@@ -6970,7 +7029,7 @@ function sceneLab(){
  selectScene();
  const row=pairData[sceneIndex];
  return `<section class="pair-lab" id="pairs" aria-labelledby="pair-title">
- <div class="pair-head"><div><div class="mini-top">${tr('One small change','یک تغییر کوچک')}</div><h2 id="pair-title" tabindex="-1">${tr(row[1],row[2])}</h2></div>
+ <div class="pair-head"><div><h2 id="pair-title" tabindex="-1">${tr(row[1],row[2])}</h2></div>
  <div class="pair-nav"><select aria-label="${tr('Choose a contrast','انتخاب موضوع')}" id="pairs-menu">${['A1','A2','B1','B2'].map(l=>'<optgroup label="'+l+'">'+pairData.map((r,i)=>r[0].startsWith(l)?'<option value="'+i+'" '+(sceneIndex===i?'selected':'')+'>'+l+' · '+tr(r[1],r[2])+'</option>':'').join('')+'</optgroup>').join('')}</select>
  <button class="btn secondary" data-pair="next" aria-label="${tr('Next pair','مثال بعدی')}">${tr('→','←')}</button></div></div>
  <div class="pair-body"><div class="sample-wrap">${sceneCard()}<p class="pair-why">${tr(row[9],row[10])}</p></div>
@@ -7090,10 +7149,10 @@ function matchPanel(scene){
   <b aria-hidden="true">${correct?'✓':miss?'×':i+1}</b></button>`;
  }).join('');
  return `<div class="picture-match"><div class="match-head">
- <strong>${voice('Which picture matches the sentence?','کدام تصویر با جمله جور است؟')}</strong>
+ <strong>${voice('Choose the picture','تصویر درست را انتخاب کنید')}</strong>
  <div class="sayline"><div tabindex="-1" class="vis-german" lang="de" dir="ltr">${visText(sentence)}</div>${listenButton(sentence)}</div></div>
  <div class="match-choices" dir="ltr">${choices}</div>
- <div class="match-note" role="status">${chosen?`<strong>${done?voice('That’s it!','درست است!'):voice('Your picture matches this sentence','تصویری که انتخاب کردید با این جمله جور است')}</strong> ${done?'':`<bdi lang="de" dir="ltr">${visText(sentenceFor(picked))}</bdi>`}${feedback}${done?'':' '+voice('Try again.','دوباره امتحان کنید.')}`:voice('Look for the detail that changes.','ببینید چه چیزی در دو تصویر فرق می‌کند.')}</div></div>
+ <div class="match-note" role="status">${chosen?`<strong>${done?voice('That’s it!','درست است!'):voice('You chose','انتخاب شما')}</strong> ${done?'':`<bdi lang="de" dir="ltr">${visText(sentenceFor(picked))}</bdi>`}${feedback}${done?'':' '+voice('Try again.','دوباره امتحان کنید.')}`:''}</div></div>
  <div class="visual-foot"><button type="button" class="btn secondary" data-match="back">${voice('Compare both','مقایسهٔ دو تصویر')}</button>
  ${done?`<button class="btn" type="button" data-match="more">${voice('Next picture','تصویر بعدی')} ${voice('→','←')}</button>`:''}</div>`;
 }
@@ -7355,8 +7414,8 @@ visualLessons.sort(([a],[b])=>a.localeCompare(b));
 let galleryId='A1.03.1',galleryMode='picture';
 const pictureChoices=new Map(),coveredLinks=new Set();
 function visText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-function galleryLink(){
- return `<button type="button" data-visual="open"><svg class="trip-art" aria-hidden="true" viewBox="0 0 46 40" width="46" height="40" fill="#ffdb72" stroke="#794323" stroke-width="2.1" stroke-linejoin="round"><rect x="4" y="5" width="37" height="29" rx="5"/><circle cx="15" cy="14" r="4" fill="#fff5c3"/><path d="M5 29l11-8 6 4 9-11 10 14v2l-3 4H8Z" fill="#f3a05e"/></svg>${voice('Visual lessons','درس‌های تصویری')}<span class="arrow" aria-hidden="true">${voice('→','←')}</span></button>`;
+function galleryIcon(){
+ return `<svg class="trip-art" aria-hidden="true" viewBox="0 0 46 40" width="46" height="40" fill="#ffdb72" stroke="#794323" stroke-width="2.1" stroke-linejoin="round"><rect x="4" y="5" width="37" height="29" rx="5"/><circle cx="15" cy="14" r="4" fill="#fff5c3"/><path d="M5 29l11-8 6 4 9-11 10 14v2l-3 4H8Z" fill="#f3a05e"/></svg>`;
 }
 function linkDiagram(id,scope='class'){
  const model=editions[language].authoredLessons[id].model;
@@ -7371,7 +7430,7 @@ function linkDiagram(id,scope='class'){
 }
 function visualGallery(){
  return `<section class="visual-room" id="visual-room" aria-labelledby="picture-heading">
- <div class="visual-bar"><div><div class="mini-top">${voice('See the grammar','دستور زبان در تصویر')}</div><h2 id="picture-heading">${voice('Visual lessons','درس‌های تصویری')}</h2></div>
+ <div class="visual-bar"><div><h2 id="picture-heading">${voice('Visual lessons','درس‌های تصویری')}</h2></div>
  <div class="vis-switch">${[['picture','Scenes · 48','صحنه‌ها · ۴۸'],['links','Sentences · 138','جمله‌ها · ۱۳۸']].map(([m,en,fa])=>`<button type="button" data-vmode="${m}" aria-pressed="${m===galleryMode}">${voice(en,fa)}</button>`).join('')}</div></div>
  <div class="visual-frame"><div class="vis-levels">${levelStrip()}</div><div class="vis-choose">
  <button data-visual="prev" type="button" aria-label="${voice('Previous visual','تصویر قبلی')}">${voice('←','→')}</button>
@@ -7388,8 +7447,8 @@ function galleryPanel(){
  const scene=visualLessons.find(v=>v[0]===galleryId);
  if(galleryMode==='picture'&&pictureMatch)return matchPanel(scene);
  const content=galleryMode==='picture'?picturePanel(scene):linkDiagram(galleryId,'gallery');
- return `${content}<div class="visual-foot"><button class="btn secondary" type="button" data-action="target" data-value="${galleryId}">${voice('Practise this topic','تمرین این مبحث')} ${voice('→','←')}</button>
- ${galleryMode==='links'?`<span>${coveredLinks.has('gallery-'+galleryId)?voice('Say the missing phrase, then check it.','عبارت جاافتاده را بگویید و بعد پاسخ را ببینید.'):visText(skill.hint)}</span>`:`<button type="button" class="btn" data-match="start">${voice('Match the picture','تصویر درست را پیدا کن')} ${voice('→','←')}</button>`}</div>`;
+ return `${content}<div class="visual-foot"><button class="btn secondary" type="button" data-action="target" data-value="${galleryId}">${voice('Practise','تمرین')} ${voice('→','←')}</button>
+ ${galleryMode==='links'?`<span>${coveredLinks.has('gallery-'+galleryId)?voice('Say the missing phrase, then check it.','عبارت جاافتاده را بگویید و بعد پاسخ را ببینید.'):visText(skill.hint)}</span>`:`<button type="button" class="btn" data-match="start">${voice('Picture quiz','آزمون تصویری')} ${voice('→','←')}</button>`}</div>`;
 }
 function picturePanel([id,type,first,second,...examples]){
  const side=pictureChoices.get(id)||0,[sentence,en,fa]=examples[side],parts=sentence.split('|');
@@ -7458,6 +7517,66 @@ main.addEventListener('click',e=>{
  if(mode){galleryMode=mode;if(!galleryIds().includes(galleryId))galleryId=galleryIds().find(id=>id.startsWith(galleryId.slice(0,2)))||galleryIds()[0]}
  else{const ids=galleryIds();galleryId=ids[(ids.indexOf(galleryId)+(visual==='prev'?-1:1)+ids.length)%ids.length]}
  refreshGallery();
+});
+
+let homePanel='map';
+const homeSections={map:'.line-map',visual:'#visual-room',mini:'#pairs',atlas:'.studio'};
+function setHomePanel(key){
+ homePanel=key;
+ for(const [name,sel] of Object.entries(homeSections)){
+  const panel=query(sel);
+  if(!panel)continue;
+  panel.hidden=key!==name;
+  if(!panel.id)panel.id='home-'+name;
+  const b=query('.quick-trips [data-panel="'+name+'"]');
+  b.setAttribute('aria-controls',panel.id);
+  b.setAttribute('aria-pressed',String(key===name));
+ }
+}
+function homeNav(){
+ const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
+ return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
+ <button data-panel="map">${mapIcon}${voice('Map','نقشه')}</button>
+ <button data-panel="visual" data-visual="open">${galleryIcon()}${voice('Pictures','تصویرها')}</button>
+ <button data-panel="mini" data-pair="open">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
+ <button data-panel="atlas" data-jump>${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
+ <button class="story-link" data-story="open">${tripIcon(1)}${voice('Story','داستان')}</button></div>`;
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('.quick-trips [data-panel]');
+ if(!b)return;
+ e.stopImmediatePropagation();
+ setHomePanel(b.dataset.panel);
+ const panel=query(homeSections[homePanel]);
+ move(panel,[{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],170);
+ if(panel.getBoundingClientRect().top>innerHeight*.54)b.parentElement.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+},true);
+const quickMemory=new Map();
+function quickChecks(id){
+ const rows=quickData.filter(r=>r[0]===id);
+ if(!rows.length)return '';
+ return rows.map((r,index)=>{
+  const [skill,title,cue,answer,wrong,en,fa]=r,key='q'+quickData.indexOf(r),pick=quickMemory.get(key);
+  const options=quickData.indexOf(r)%3===1||quickData.indexOf(r)%5===0?[wrong,answer]:[answer,wrong];
+  return `<details class="quick-check" data-check-key="${key}"><summary>${voice('Quick check','تمرین کوتاه')}${rows.length>1?' '+(index+1):''}</summary>
+  <p lang="de" dir="ltr">${visText(cue)}</p>
+  <div dir="ltr" class="check-options">${options.map((v,i)=>`<button type="button" class="btn secondary" lang="de" data-quick="${i}" aria-pressed="${pick===v}">${visText(v)}</button>`).join('')}</div>
+  <div role="status">${quickResult(r,pick)}</div></details>`;
+ }).join('');
+}
+function quickResult(r,pick){
+ if(!pick)return '';
+ return `<strong>${pick===r[3]?voice('Correct','درست است'):voice('Try again','دوباره امتحان کنید')}</strong> · ${visText(voice(r[5],r[6]))}`;
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-quick]');if(!b)return;
+ const d=b.closest('.quick-check'),key=d.dataset.checkKey,r=quickData[+key.slice(1)];
+ const pick=b.textContent;
+ if(quickMemory.get(key)===pick)return;
+ quickMemory.set(key,pick);
+ all('[data-quick]',d).forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+ query('[role=status]',d).innerHTML=quickResult(r,pick);
+ chime(pick===r[3]?'yes':'retry');
 });
 
 const htmlRoot=document.documentElement;

@@ -4,29 +4,18 @@
 
 A German grammar workbook for English and Persian speakers. Each line on the Berlin map is a level, from A1 to B2. Each stop is a short unit.
 
-![A yellow train crosses the Spree at sunset above a German mini lesson](preview.png)
+![A yellow train crosses the Spree at sunset above the course map](preview.png)
 
-### Try a sentence
+### Where to start
 
-You’re out for a run. Do you say *Ich laufe im Park* or *Ich laufe in den Park*?
+- **Placement test** suggests a starting point.
+- Pick a unit on the **Map** or compare two phrases in **Mini lessons**.
+- **Pictures** has 48 illustrated comparisons. Choose **Picture quiz** to match a sentence to a scene.
+- **Sentences** shows how word order changes meaning.
+- **Cheat sheets** includes [138 topics and 48 quick checks](coverage.md). Try searching for *dennoch*.
+- **Review** brings topics back after a break.
 
-Both work. The first tells someone where you’re running. The second tells them where you’re headed.
-
-Try switching between the two on the home page and watch the route change. There are 12 short lessons like this. Each gives you two choices to work through, then asks you to supply the missing words from memory. You can try as often as you like before moving on to the scored exercises.
-
-### Finding your way around
-
-- **Visual lessons** has 48 illustrated comparisons, 12 per level. Switch from *Ich fahre heute nach Berlin* to *Heute fahre ich nach Berlin* and watch which words move. The verb stays in the second carriage.
-- **Match the picture** shows you a German sentence and two scenes. Pick the one that fits. If you miss, you’ll see the sentence that goes with the picture you chose. You can try again without affecting your progress.
-- **Sentences** has a diagram for each of the 138 topics. Hide the second phrase, say the whole sentence aloud, then reveal it to check. Choose **Practise this topic** when you’re ready for a fresh question.
-- **Find my starting point** gives you a short placement test and suggests what to practise first.
-- **Cheat sheets** holds 138 grammar topics. Open a masterclass to compare examples and try a sentence of your own.
-- **Sentence Atlas** lets you move parts of a sentence and see what happens to the verb.
-- **Review** brings topics back after a break. You can ask for hints without counting a guided answer as an independent one.
-
-Switch between English and Persian with **Alt + L** or the language buttons. Tap the speaker to mute the chimes. Open the arrow beside it to try the brighter **Glass** or softer **Wood** sounds and set the volume. Your browser remembers your choice.
-
-The waveform beside a sentence reads it aloud if your browser has access to a German voice installed on your device. The animations follow your device’s reduced motion setting.
+Switch languages with **Alt + L**. Tap the speaker to mute or the arrow beside it to adjust the sound. Reading sentences aloud needs a German voice on your device.
 
 ### Using it offline
 
@@ -38,17 +27,9 @@ The writing checker uses local grammar rules and examples. It can miss mistakes 
 
 ### فارسی
 
-در «درس‌های تصویری» می‌توانید ۴۸ جفت مثال را با هم مقایسه کنید، ۱۲ جفت برای هر سطح. مثلاً در درس جایگاه فعل به‌جای «Ich» روی «Heute» بزنید و ببینید کدام واژه‌ها جابه‌جا می‌شوند. فعل در واگن دوم می‌ماند.
+با آزمون تعیین سطح شروع کنید یا از روی نقشه درس دلخواهتان را انتخاب کنید. در «تصویرها» می‌توانید دو جمله را مقایسه کنید و در «آزمون تصویری» تصویر درست را پیدا کنید.
 
-در «تصویر درست را پیدا کن» یک جملهٔ آلمانی و دو تصویر می‌بینید. اگر تصویر دیگری را انتخاب کنید، جملهٔ مربوط به همان تصویر را هم می‌بینید. می‌توانید دوباره امتحان کنید. این تمرین روی امتیاز تسلط شما اثری ندارد.
-
-در بخش «جمله‌ها» هر ۱۳۸ مبحث نمودار دارند. عبارت دوم را پنهان کنید، جمله را از حفظ بگویید و بعد پاسختان را بررسی کنید. برای حل یک سؤال تازه، «تمرین این مبحث» را بزنید.
-
-برای شروع می‌توانید آزمون تعیین سطح بدهید یا از روی نقشه درس دلخواهتان را انتخاب کنید. هر خط یک سطح است و هر ایستگاه یک درس. توضیح‌ها را می‌توانید به فارسی یا انگلیسی بخوانید. مثال‌ها و تمرین‌ها آلمانی‌اند.
-
-توی پارک می‌دوید یا از بیرون وارد پارک می‌شوید؟ در درس «داخل یا به داخل؟» بین دو عبارت آلمانی جابه‌جا شوید و ببینید مسیر روی نقشه چطور تغییر می‌کند. در هر کدام از ۱۲ درس کوتاه، اول به دو سؤال جواب می‌دهید و بعد خودتان جای خالی را از حفظ پر می‌کنید.
-
-برای عوض کردن زبان، دکمهٔ «فارسی» یا «EN» را بزنید. برای قطع صدا، روی بلندگو بزنید. با زدن پیکان کنار بلندگو می‌توانید صدای شیشه و چوب را امتحان کنید و بلندی صدا را به دلخواهتان تنظیم کنید. مرورگر انتخابتان را به خاطر می‌سپارد.
+در راهنمای دستور زبان، [۱۳۸ مبحث و ۴۸ تمرین کوتاه](coverage.md) دارید. برای نمونه، واژهٔ dennoch را جست‌وجو کنید.
 
 پیشرفتتان در همین مرورگر ذخیره می‌شود. اگر می‌خواهید تمرین را روی دستگاه دیگری ادامه بدهید یا از نسخهٔ آنلاین به نسخهٔ آفلاین بروید، اول در بخش «پیشرفت» یک نسخهٔ پشتیبان بگیرید و بعد آن را در مرورگر مقصد باز کنید.
 
