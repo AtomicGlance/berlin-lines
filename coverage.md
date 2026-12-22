@@ -13,6 +13,21 @@ A2 | 36 | 282 | 12
 B1 | 36 | 266 | 12
 B2 | 35 | 253 | 12
 
+## [Dates and time](https://atomicglance.github.io/berlin-lines/#time)
+
+The four practice sets below each have 12 questions. Their results stay in the current browser and are separate from the 1,053 course exercises. Missed questions return for another try.
+
+Study area | What to practise | Related course units
+---|---|---
+Clock | Ask for the time, give a departure time, switch between formal and conversational readings, use *vor*, *nach*, *halb*, *Viertel* and regional variants, distinguish *Uhr* from *Stunde* | A1.11
+Calendar | Weekdays, months, seasons, years, numerical dates, ordinal endings after *der*, *den* and *am*, date ranges, letters and appointments | A1.08, A1.11, A2.06
+Timelines | Days relative to today, parts of the day, habits, duration, endpoints, schedules, moving an appointment, *seit*, *vor*, *in*, *für*, *ab*, *bis*, *von … bis* | A1.08, A2.10, B1.05
+Clauses and deadlines | Sequence, overlap, verb position, *als*, *wenn*, *wann*, *bevor*, *nachdem*, *während*, *solange*, *sobald*, *bis*, *seitdem*, formal deadlines, nominal phrases, future completion and reported time | A2.08, B1.02, B2.01, B2.08
+
+The calendar uses Gregorian dates from 1900 to 2099. The clock gives one everyday reading per minute. Spoken forms vary by region. See Lingolia’s [time guide](https://deutsch.lingolia.com/de/wortschatz/zahlen-datum-uhrzeit/uhrzeit) and [date guide](https://deutsch.lingolia.com/de/wortschatz/zahlen-datum-uhrzeit/datum) for more examples.
+
+در بخش «ساعت و تاریخ» چهار مجموعهٔ دوازده‌سؤالی دارید. ساعت رسمی و گفتاری، تاریخ، مدت و مهلت و ترتیب رویدادها را تمرین کنید. سؤال‌هایی که اشتباه جواب بدهید دوباره می‌آیند. نتیجهٔ این بخش جدا از امتیاز دوره در همین مرورگر ذخیره می‌شود.
+
 ## Scope
 
 The comparison uses the topic families in Schubert’s [A-Grammatik](https://www.schubert-verlag.de/pdf/a-grammatik_ihv.pdf) and [B-Grammatik](https://www.schubert-verlag.de/pdf/b-grammatik_ihv.pdf). Level order follows Berlin Lines. For example, the main relative-clause and passive lessons appear at B1. The [Council of Europe](https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions) explains why CEFR levels alone cannot specify every German form.

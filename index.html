@@ -2772,6 +2772,123 @@ html[lang=fa] #home-story .exchange>:is(aside,section){direction:rtl}
  #home-story .chapters{gap:8px}
  #home-story .chapters button{padding:12px;overflow-wrap:anywhere}
 }
+
+/* One row on wide displays, two balanced rows on smaller screens. */
+@media(min-width:1061px){main .quick-trips{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:1061px) and (max-width:1180px){main .quick-trips button,main .quick-trips button:hover{font-size:.85rem;gap:5px;padding-inline:3px}}
+@media(max-width:1060px){
+ main .quick-trips{grid-template-columns:repeat(12,minmax(0,1fr))}
+ main .quick-trips button{grid-column:span 3}
+ main .quick-trips button:nth-child(n+5){grid-column:span 4}
+}
+@media(max-width:600px){
+ main .quick-trips button,main .quick-trips button:hover{flex-direction:column;gap:3px;padding:6px 1px;line-height:1.28;font-size:.81rem;min-height:60px}
+}
+@media(max-width:395px){main .quick-trips button,main .quick-trips button:hover{font-size:.74rem;min-height:68px}}
+@media(max-width:345px){main .quick-trips button,main .quick-trips button:hover{min-height:76px}}
+#time{max-width:1080px;margin:0 auto 32px;line-height:1.55;overflow-wrap:anywhere;--tm-line:color-mix(in srgb,var(--ink) 18%,var(--surface))}
+#time .tm-top,#time .tm-tabs,#time .tm-strip,#time .tm-answers,#time .tm-controls,#time .tm-time{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#time .tm-top{justify-content:space-between;margin-bottom:24px;gap:16px}
+#time h2{margin:0;min-height:clamp(40px,5vw,60px);display:flex;align-items:center;font:normal clamp(2rem,4vw,3rem)/1.25 Georgia,serif;letter-spacing:-.03em}
+html[lang=fa] #time h2{font-family:inherit;font-weight:700;letter-spacing:0;font-size:clamp(1.7rem,3vw,2.4rem)}
+#time .tm-tabs{background:var(--surface);padding:5px;border:1px solid var(--line);border-radius:14px;gap:3px}
+#time button,#time select{font:inherit;font-size:.96rem;line-height:1.35;font-weight:600;cursor:pointer;border:1px solid var(--tm-line);border-radius:10px;padding:9px 14px;min-height:44px;background:var(--surface);color:var(--ink);box-shadow:none}
+#time .tm-tabs button,#time .tm-cal button{border-color:transparent}
+#time button:not(:disabled):hover{background:var(--tint);color:var(--violet-dark)}
+#time button[aria-pressed=true],#time .tm-go,#time .tm-cal button[aria-pressed=true]{color:var(--on-sea);background:var(--sea);border-color:var(--sea)}
+#time button:focus-visible,#time summary:focus-visible{outline:2px solid var(--violet-dark);outline-offset:1px}
+#time .tm-grid{direction:ltr;display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4.6vw,56px)}
+#time .tm-combine{margin-top:20px;padding:4px 18px 16px;border-inline-start:3px solid var(--sea);background:var(--surface);border-radius:0 12px 12px 0}
+#time .tm-combine .tm-line{border:0;padding-bottom:0}
+#time .tm-combine .tm-line div{font-size:clamp(1.13rem,2vw,1.42rem)}
+#time .tm-face,#time .tm-cal{background:var(--tint);border-radius:20px;display:grid;justify-items:center;gap:12px;padding:24px;min-width:0}
+#time .tm-clock{display:block;width:min(226px,100%);height:auto}
+#time .tm-time time{font:650 2rem/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:120px;text-align:center}
+#time .tm-time button{min-width:52px;font:600 1rem/1.2 system-ui}
+#time .tm-controls{width:100%;gap:16px}
+#time .tm-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+#time select{height:auto;min-width:72px;padding:8px 10px}
+html[lang=fa] #time .tm-reading{direction:rtl}
+#time .tm-line{padding:14px 0;border-bottom:1px solid var(--line)}
+#time small{color:var(--muted);font-size:.94rem;display:block;margin-bottom:5px;font-weight:600}
+#time .tm-line div,#time .tm-quiz h3{margin:0;font:400 clamp(1.36rem,2.3vw,1.9rem)/1.4 Georgia,serif;color:var(--ink);letter-spacing:-.012em}
+#time b{color:var(--sea)}
+#time .tm-note{margin:16px 0 0;max-width:70ch;line-height:1.8}
+#time bdi{font-weight:600}
+#time .tm-strip{margin:22px 0;gap:8px}
+#time .tm-strip button{flex:1;min-width:max-content;font-variant-numeric:tabular-nums}
+#time .tm-list{border-top:1px solid var(--line);margin:18px 0 0}
+#time .tm-list+.tm-list{margin-top:0}
+#time summary{padding:16px 4px;cursor:pointer;color:var(--violet-dark);font-weight:650}
+#time table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:0;color:var(--ink);background:none}
+#time table :is(td,th){border:0;border-bottom:1px solid var(--line);white-space:normal;text-align:start;padding:14px 16px;font-size:1rem;background:none;color:inherit;line-height:1.7;vertical-align:middle}
+#time .tm-list th{width:34%;background:var(--surface);text-align:left}
+#time .tm-list caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#time .tm-cal{display:block;padding:18px}
+#time .tm-cal caption{font:600 1rem/1.5 system-ui;color:var(--ink);padding:14px 0;text-align:center}
+#time .tm-cal table :is(th,td){text-align:center;padding:2px;border:0;height:44px;font:500 .92rem/1.2 system-ui}
+#time .tm-cal table th{height:30px;color:var(--muted)}
+#time .tm-cal abbr{text-decoration:none}
+#time .tm-cal button{width:100%;padding:5px;font:600 .94rem/1.2 system-ui}
+#time .tm-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:25px 0}
+#time .tm-day{display:grid;text-align:center;grid-template-rows:32px 32px auto;justify-items:center;align-items:center;font-size:.97rem}
+#time .tm-day:before{content:"";grid-row:2;width:12px;height:12px;background:var(--surface);border:3px solid var(--tm-line);border-radius:50%;z-index:1}
+#time .tm-day span{grid-row:1;color:var(--muted)}
+#time .tm-day bdi{grid-row:3}
+#time .tm-day.tm-on{color:var(--sea)}
+#time .tm-day.tm-on:before{background:var(--sea);border-color:var(--sea)}
+#time .tm-axis{position:absolute;inset:72px 10% auto;height:3px;background:var(--tm-line)}
+#time .tm-axis i{position:absolute;background:var(--sea);height:5px;top:-1px}
+#time .tm-axis i.tm-open:after{content:"";position:absolute;left:100%;width:32%;border-top:4px dotted var(--sea)}
+#time .tm-live{margin:16px auto 22px;max-width:760px;min-height:175px}
+#time .tm-order{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--tint);padding:25px 16px;border-radius:16px}
+#time .tm-order div{display:grid;text-align:center;gap:8px;flex:1}
+#time .tm-order time{font:600 clamp(1.45rem,3vw,2rem)/1.3 system-ui;color:var(--violet-dark)}
+#time .tm-order span{font-size:1.6rem}
+#time .tm-quiz{text-align:center;background:var(--surface);padding:clamp(20px,4vw,40px);max-width:750px;margin:auto;border-radius:18px}
+#time .tm-answers{margin:20px 0;gap:14px}
+#time .tm-answers button{min-width:120px;font-size:1.16rem;padding:12px 20px}
+#time .tm-answers button[aria-pressed=true]:not(:disabled){background:var(--correction);color:var(--error-ink);text-decoration:line-through;border-color:currentColor}
+#time .tm-feedback{min-height:88px;margin-bottom:16px}
+#time .tm-feedback p{margin:5px auto}
+#time .tm-quiz h3:not([lang]){font-family:inherit}
+@media(max-width:820px){
+ #time .tm-grid{grid-template-columns:100%;max-width:540px;margin:auto;gap:8px}
+ #time .tm-top{justify-content:center;gap:12px;margin-bottom:14px}
+ #time .tm-face{grid-template-columns:1fr 1fr;padding:16px}
+ #time .tm-face svg{grid-row:1/3;max-width:176px}
+ #time .tm-face .tm-time{display:grid;grid-template-columns:auto auto;gap:4px 8px}
+ #time .tm-time time{grid-area:1/1/2/3;font-size:1.6rem}
+ #time .tm-face .tm-controls{gap:5px}
+ #time .tm-face .tm-controls label{width:100%;justify-content:space-between;font-size:.84rem}
+ #time .tm-strip button{padding-inline:10px}
+ #time .tm-cal table td,#time .tm-cal button{min-height:38px;height:38px}
+}
+@media(max-width:610px){
+ #time .tm-tabs{width:100%;display:grid;grid-template-columns:repeat(6,1fr)}
+ #time .tm-tabs button{grid-column:span 2;font-size:.88rem;padding:7px 3px}
+ #time .tm-tabs button:nth-child(n+4){grid-column:span 3}
+ #time .tm-cal{padding:12px 8px}
+ #time .tm-track{grid-template-columns:1fr;padding:14px 0}
+ #time .tm-day{grid-template-columns:46% 8% 46%;grid-template-rows:42px}
+ #time .tm-day:before,#time .tm-day span,#time .tm-day bdi{grid-row:1}
+ #time .tm-day:before{grid-column:2}
+ #time .tm-day span{grid-column:1}
+ #time .tm-day bdi{grid-column:3}
+ #time .tm-axis{inset:35px auto auto 50%;width:168px;transform:rotate(90deg);transform-origin:0 0}
+ #time .tm-list :is(td,th){padding:10px 8px;font-size:.91rem}
+ #time .tm-list th{width:37%}
+ #time .tm-order{gap:6px;padding:18px 7px}
+ #time .tm-order bdi{font-size:.88rem}
+}
+@media(max-width:410px){
+ #time .tm-face{padding:12px 9px;gap:7px;grid-template-columns:minmax(0,1fr) 128px}
+ #time .tm-controls label{gap:3px}
+ #time .tm-face select{min-width:62px;padding:6px}
+ #time .tm-tabs button{font-size:.8rem}
+}
+@media print{#time .tm-list>table{display:table}#time .tm-tabs{display:none}}
+
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -3448,7 +3565,7 @@ function skillReference(skill) {
   const { pattern, examples, note, context, table, diagram } = skill.reference;
   const chart = diagram && referenceFormat !== 'table' ? grammarChart(diagram, skill.id) : '';
   return `<article class="reference-skill" id="ref-${skill.id}" tabindex="-1" aria-labelledby="ref-title-${skill.id}">
-    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}${caseLink(skill.id)}
+    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}${caseLink(skill.id)}${timeLab.link(skill.id)}
     <details class="reference-scene"><summary>${tr("Example in context","مثال در موقعیت")}</summary>
       <h4>${esc(context.title)}</h4>
       <p>${esc(context.prompt)}</p>
@@ -5324,7 +5441,7 @@ function skillReference(skill) {
   const { pattern, examples, note, context, table, diagram } = skill.reference;
   const chart = diagram && referenceFormat !== 'table' ? grammarChart(diagram, skill.id) : '';
   return `<article class="reference-skill" id="ref-${skill.id}" tabindex="-1" aria-labelledby="ref-title-${skill.id}">
-    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}${caseLink(skill.id)}
+    <h3 id="ref-title-${skill.id}">${esc(skill.title)}</h3>${topicMasterclass(skill)}${quickChecks(skill.id)}${caseLink(skill.id)}${timeLab.link(skill.id)}
     <details class="reference-scene"><summary>${tr("Example in context","مثال در موقعیت")}</summary>
       <h4>${esc(context.title)}</h4>
       <p>${esc(context.prompt)}</p>
@@ -8156,8 +8273,270 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#cases'){homePanel
 
 
 
-let homePanel=location.hash==='#cases'?'cases':'map';
-const homeSections={map:'.line-map',cases:'#cases',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
+const timeChecks=[["07:30 in conversation","۷:۳۰ در گفت‌وگو","Es ist ___.","halb acht","halb sieben","Halfway to eight means 07:30.","نیم ساعت مانده به هشت، یعنی ۷:۳۰."],["The train leaves at 18:05","قطار ساعت ۱۸:۰۵ حرکت می‌کند","Der Zug fährt ___ ab.","um achtzehn Uhr fünf","am achtzehn Uhr fünf","Use ~um~ for a departure time.","برای ساعت حرکت از ~um~ استفاده کنید."],["One o’clock","ساعت یک","Es ist ___ Uhr.","ein","eins","Before ~Uhr~, use ~ein~. On its own, say ~eins~.","قبل از ~Uhr~ می‌گوییم ~ein~ و به‌تنهایی ~eins~."],["13:45 in conversation","۱۳:۴۵ در گفت‌وگو","Es ist Viertel ___ zwei.","vor","nach","Fifteen minutes to two. Count back from the next hour.","یک ربع به دو مانده است. از ساعت بعد به عقب بشمارید."],["08:15 in conversation","۸:۱۵ در گفت‌وگو","Es ist Viertel nach ___.","acht","neun","~Nach~ refers to the hour just passed.","~nach~ به ساعتی اشاره می‌کند که از آن گذشته‌ایم."],["19:25 in conversation","۱۹:۲۵ در گفت‌وگو","Es ist fünf ___ halb acht.","vor","nach","~Halb acht~ is 19:30 here. Subtract five minutes.","~halb acht~ اینجا یعنی ۱۹:۳۰. پنج دقیقه از آن کم کنید."],["07:35 in conversation","۷:۳۵ در گفت‌وگو","Es ist fünf nach halb ___.","acht","sieben","Start at 07:30 and add five minutes.","از هفت و نیم شروع کنید و پنج دقیقه جلو بروید."],["The meeting lasts two hours","جلسه دو ساعت طول می‌کشد","Die Sitzung dauert zwei ___.","Stunden","Uhr","~Stunden~ measures duration. ~Uhr~ labels a clock time.","~Stunden~ مدت را می‌سنجد و ~Uhr~ ساعت را نشان می‌دهد."],["About nine","حدود ساعت نه","Ich komme ___ neun Uhr.","gegen","Punkt","~Gegen~ allows a few minutes either way. ~Punkt~ means exactly.","~gegen~ یعنی حدود و ~Punkt~ یعنی رأس ساعت."],["A regional way to say 08:45","بیان محلی ساعت ۸:۴۵","Es ist dreiviertel ___.","neun","acht","Three quarters of the way to nine means a quarter to nine.","سه ربع از مسیر تا نه گذشته است، یعنی یک ربع به نه."],["Ask what time it is now","ساعت فعلی را بپرسید","___ spät ist es?","Wie","Um wie viel","~Wie spät ist es?~ asks for the current time.","برای پرسیدن ساعت فعلی می‌گوییم ~Wie spät ist es?~"],["Ask when the film starts","ساعت شروع فیلم را بپرسید","___ wie viel Uhr beginnt der Film?","Um","Am","~Um wie viel Uhr~ asks for a scheduled time.","برای پرسیدن ساعت یک برنامه از ~um wie viel Uhr~ استفاده کنید."],["Today is 1 May","امروز اول مه است","Heute ist der ___ Mai.","erste","ersten","After ~der~ in the nominative the ending is ~-e~.","در نومیناتیو بعد از ~der~ پایانهٔ ~-e~ می‌آید."],["We have 3 June today","امروز سوم ژوئن است","Wir haben heute den ___ Juni.","dritten","dritte","~Haben~ takes an accusative date. ~Den~ goes with ~-en~.","تاریخ بعد از ~haben~ مفعول است و با ~den~ پایانهٔ ~-en~ می‌گیرد."],["An appointment on 8 March","قرار در هشتم مارس","Der Termin ist am ___ März.","achten","achte","~Acht~ already ends in t. Add ~-en~ here.","~acht~ خودش به حرف t ختم می‌شود. فقط ~-en~ اضافه کنید."],["On 20 July","بیستم ژوئیه","Wir fliegen am ___ Juli.","zwanzigsten","zwanzigten","From twenty, build the ordinal with ~-st-~.","از بیست به بعد برای عدد ترتیبی ~-st-~ می‌آوریم."],["31 December","سی‌ویکم دسامبر","Silvester ist am ___ Dezember.","einunddreißigsten","einsunddreißigsten","In a compound use ~einunddreißig~. Add ~-sten~ after ~am~.","در عدد مرکب می‌گوییم ~einunddreißig~ و بعد از ~am~ پایانهٔ ~-sten~ می‌آید."],["03.05.2026 in German notation","۰۳.۰۵.۲۰۲۶ در قالب آلمانی","Das ist der ___.","dritte Mai","fünfte März","Day first, month second. The fifth month is May.","اول روز و بعد ماه می‌آید. ماه پنجم مه است."],["In February","در فوریه","Mein Kurs beginnt ___ Februar.","im","am","Use ~im~ with months.","برای ماه از ~im~ استفاده می‌کنیم."],["On Tuesday","روز سه‌شنبه","Der Kurs beginnt ___ Dienstag.","am","im","Use ~am~ with a day of the week.","قبل از روز هفته ~am~ می‌آید."],["In autumn","در پاییز","Die Blätter fallen ___ Herbst.","im","um","Seasons take ~im~ here.","برای فصل در این جمله ~im~ می‌آید."],["Read the year 1989","سال ۱۹۸۹ را بخوانید","Die Mauer fiel ___.","neunzehnhundertneunundachtzig","neunzehnhundertachtundneunzig","German says nine and eighty for 89. The second option ends in 98.","برای ۸۹ اول نُه و بعد هشتاد را می‌گوییم. گزینهٔ دیگر ۹۸ است."],["Read the year 2001","سال ۲۰۰۱ را بخوانید","Sie ist ___ geboren.","zweitausendeins","zweitausendelf","2001 is two thousand plus one. ~Elf~ gives 2011.","دو هزار به‌اضافهٔ یک. با ~elf~ سال ۲۰۱۱ می‌شود."],["On the seventh day","روز هفتم","Wir fahren am ___ Tag zurück.","siebten","siebte","~Am~ contains ~dem~. The ordinal takes ~-en~.","~am~ از ~an dem~ ساخته شده و عدد ترتیبی ~-en~ می‌گیرد."],["Three weeks and still here","سه هفته است که اینجا هستم","Ich bin ___ drei Wochen hier.","seit","vor","The situation continues now. Use ~seit~ with the present.","این وضعیت هنوز ادامه دارد. ~seit~ را با زمان حال بیاورید."],["Three weeks ago","سه هفته قبل","Ich bin ___ drei Wochen angekommen.","vor","seit","Arrival happened once in the past.","رسیدن یک بار در گذشته اتفاق افتاده است."],["Two days from now","دو روز دیگر","Ich fahre ___ zwei Tagen ab.","in","seit","~In~ points to a future event and takes dative here.","~in~ در اینجا به رویدادی در آینده اشاره دارد و داتیو می‌گیرد."],["A planned stay of one month","اقامت به مدت یک ماه","Ich bleibe für ___ Monat.","einen","einem","~Für~ takes accusative. ~Monat~ is masculine.","~für~ آکوزاتیو می‌گیرد و ~Monat~ مذکر است."],["Starting next Monday","از دوشنبهٔ آینده به بعد","___ nächstem Montag gilt der neue Plan.","Ab","Bis zu","~Ab~ introduces the start of the new schedule.","~ab~ شروع برنامهٔ تازه را نشان می‌دهد."],["The office closes at six","اداره ساعت شش می‌بندد","Das Büro ist von neun ___ achtzehn Uhr geöffnet.","bis","und","The endpoints of a span use ~von … bis~.","برای دو سر بازه از ~von … bis~ استفاده کنید."],["Sometime between three and five","زمانی بین سه تا پنج","Ich komme zwischen drei ___ fünf Uhr.","und","bis","~Zwischen~ pairs with ~und~.","~zwischen~ با ~und~ می‌آید."],["At night","شب‌ها","Ich arbeite oft ___ Nacht.","in der","am","The usual expression is ~in der Nacht~.","ترکیب معمول ~in der Nacht~ است."],["Every Monday","هر دوشنبه","Wir haben ___ Deutschunterricht.","montags","morgen","The ending ~-s~ indicates a recurring time here.","پایانهٔ ~-s~ در اینجا تکرار را نشان می‌دهد."],["Tomorrow, just once","فقط فردا","Ich habe ___ um neun einen Termin.","morgen","morgens","~Morgen~ as an adverb means tomorrow. ~Morgens~ means in the mornings.","قید ~morgen~ یعنی فردا و ~morgens~ یعنی صبح‌ها."],["A 90-minute journey","سفری نوددقیقه‌ای","Die Fahrt dauert ___ Stunden.","anderthalb","zweieinhalb","One and a half hours equals 90 minutes.","یک ساعت و نیم برابر ۹۰ دقیقه است."],["Once every two weeks","هر دو هفته یک بار","Wir treffen uns ___ zwei Wochen.","alle","jeden","For an interval of multiple weeks use ~alle zwei Wochen~.","برای فاصلهٔ دو هفته‌ای می‌گوییم ~alle zwei Wochen~."],["A single event yesterday","یک اتفاق دیروز","___ ich gestern ankam, regnete es.","Als","Wann","A single past occasion takes ~als~.","برای یک رویداد مشخص در گذشته از ~als~ استفاده می‌کنیم."],["Every time I visit","هر بار که به دیدنش می‌روم","Immer ___ ich sie besuche, kochen wir zusammen.","wenn","als","~Immer wenn~ marks repetition.","~immer wenn~ تکرار را نشان می‌دهد."],["An indirect question about time","پرسش غیرمستقیم دربارهٔ زمان","Weißt du, ___ der Zug abfährt?","wann","als","~Wann~ asks for the missing time. The verb goes last.","~wann~ زمان نامعلوم را می‌پرسد. فعل آخر می‌آید."],["I eat first, then leave","اول غذا می‌خورم، بعد راه می‌افتم","___ ich gegessen habe, gehe ich los.","Nachdem","Bevor","The action after ~nachdem~ happens first.","کاری که در جمله‌وارهٔ ~nachdem~ آمده زودتر انجام می‌شود."],["Call as soon as you arrive","به‌محض رسیدن زنگ بزن","Ruf mich an, ___ du da bist.","sobald","bevor","~Sobald~ connects the call to the moment of arrival.","~sobald~ تماس را به لحظهٔ رسیدن پیوند می‌دهد."],["Wait until the bus arrives","تا رسیدن اتوبوس صبر کن","Warte, ___ der Bus kommt.","bis","seitdem","~Bis~ marks the end of the wait.","~bis~ پایان انتظار را نشان می‌دهد."],["Two actions taking place together","دو کار هم‌زمان","___ ich koche, hörst du Musik.","Während","Nachdem","~Während~ signals overlap. ~Nachdem~ puts one action first.","~während~ هم‌زمانی و ~nachdem~ ترتیب دو رویداد را نشان می‌دهد."],["A formal deadline of one month","مهلت رسمی یک‌ماهه","Bitte antworten Sie innerhalb ___ Monats.","eines","einem","Formal ~innerhalb~ takes genitive here. Notice ~Monats~.","در این عبارت رسمی بعد از ~innerhalb~ گنتیو می‌آید. به ~Monats~ دقت کنید."],["Friday counts too","جمعه هم جزو مهلت است","Die Frist läuft bis ___ Freitag.","einschließlich","ausschließlich","~Einschließlich~ explicitly includes the final day.","~einschließlich~ روز آخر را هم شامل می‌شود."],["Reschedule to 15:00","ساعت جدید قرار ۱۵ است","Wir verschieben den Termin ___ 15 Uhr.","auf","um","~Auf~ states the new time. ~Um eine Stunde~ states how far it moves.","~auf~ ساعت جدید را می‌گوید و ~um eine Stunde~ مقدار جابه‌جایی را."],["No later than eight","حداکثر تا ساعت هشت","Seien Sie bitte ___ um acht hier.","spätestens","frühestens","~Spätestens~ sets the latest acceptable time.","~spätestens~ آخرین زمان قابل‌قبول را تعیین می‌کند."],["On Monday she said she would come tomorrow. Report it on Friday.","دوشنبه گفت فردا می‌آید. جمعه حرفش را نقل کنید.","Sie sagte am Montag, sie komme ___.","am nächsten Tag","morgen","The day after Monday was Tuesday. Saying ~morgen~ on Friday points to Saturday.","روز بعد از دوشنبه سه‌شنبه بود. ~morgen~ در روز جمعه به شنبه اشاره می‌کند."]];
+// The same instant and date drive the diagram, spoken form and written examples.
+const timeLab=(()=>{
+ const t=voice,de=s=>`<bdi lang="de" dir="ltr">${visText(s)}</bdi>`;
+ const words=s=>s.split('~').map((v,i)=>i%2?de(v):visText(v)).join('');
+ const pad=n=>String(n).padStart(2,'0');
+ const nums='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' ');
+ const tens='x x zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+ function num(n){return n<20?nums[n]:(n%10?(n%10===1?'ein':nums[n%10])+'und':'')+tens[Math.floor(n/10)]}
+ const ordinal=n=>({1:'erst',3:'dritt',7:'siebt',8:'acht'}[n]||num(n)+(n<20?'t':'st'));
+ const yearWord=y=>y<2000?'neunzehnhundert'+(y%100?num(y%100):''):'zweitausend'+(y%100?num(y%100):'');
+ const month='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+ const days='Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag'.split(' ');
+ const weekDay=(y,m,d)=>(new Date(Date.UTC(y,m,d)).getUTCDay()+6)%7;
+ const countDays=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ let total=19*60+30,day=3,mon=9,year=2026,tab=0,period=0;
+ const digital=v=>pad(Math.floor(v/60))+':'+pad(v%60);
+ function tell(v){
+  const h=Math.floor(v/60),m=v%60,now=nums[h%12||12],next=nums[(h+1)%12||12];
+  const official=(h===1?'ein':num(h))+' Uhr'+(m?' '+num(m):'');
+  const minute=n=>n===1?'eine Minute':n===15?'Viertel':num(n)+(n%5?' Minuten':'');
+  let casual;
+  if(!m)casual=now;
+  else if(m===30)casual='halb '+next;
+  else if(m===25||m===35)casual='fünf '+(m===25?'vor':'nach')+' halb '+next;
+  else casual=m<30?minute(m)+' nach '+now:minute(60-m)+' vor '+next;
+  return {official,casual,next,h,m};
+ }
+ const button=(action,n,label,on,other='')=>`<button type="button" data-tm="${action}" data-i="${n}" ${on==null?'':'aria-pressed="'+on+'"'} ${other}>${label}</button>`;
+ const row=(title,value)=>`<div class="tm-line"><small>${title}</small><div dir="ltr" lang="de">${value}</div></div>`;
+ const note=(en,fa)=>`<p class="tm-note">${words(t(en,fa))}</p>`;
+ const list=(name,rows)=>`<details class="tm-list"><summary>${t(...name)}</summary><table><caption>${t(...name)}</caption><tbody>${rows.map(([a,b,c])=>`<tr><th scope="row" dir="ltr" lang="de">${a}</th><td>${words(t(b,c))}</td></tr>`).join('')}</tbody></table></details>`;
+ const names=[['Clock','ساعت'],['Calendar','تقویم'],['Timelines','خط زمان'],['Clauses','جمله‌ها'],['Practice','تمرین']];
+ function face(v){
+  const pos=(i,r)=>[120+r*Math.sin(i*Math.PI/30),120-r*Math.cos(i*Math.PI/30)];
+  const hand=(i,r,w,col)=>{const [x,y]=pos(i,r);return `<line x1="120" y1="120" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${w}"/>`};
+  return `<svg class="tm-clock" viewBox="0 0 240 240" width="240" height="240" aria-hidden="true" stroke-linecap="round">
+  <circle cx="120" cy="120" r="115" fill="var(--surface)" stroke="var(--ink)" stroke-width="8"/>
+  ${Array.from({length:60},(_,i)=>{const [x,y]=pos(i,104),[a,b]=pos(i,i%5?101:95);return `<path d="M${x} ${y}L${a} ${b}" stroke="var(--ink)" stroke-width="${i%5?1:3}"/>`}).join('')}
+  ${Array.from({length:12},(_,i)=>{const [x,y]=pos(i*5,80);return `<text x="${x}" y="${y+6}" fill="var(--ink)" text-anchor="middle" font-family="system-ui" font-size="17" font-weight="650">${i||12}</text>`}).join('')}
+  ${hand((v%720)/12,48,9,'var(--ink)')}${hand(v%60,68,5,'var(--sea)')}
+  <circle cx="120" cy="120" r="7" fill="#ffb452" stroke="var(--ink)" stroke-width="3"/></svg>`;
+ }
+ function clock(){
+  const {official,casual,next,h,m}=tell(total),half=[25,30,35].includes(m);
+  const reason=half?['~halb '+next+'~ is halfway to '+pad((h+1)%24)+':00. Count five minutes either side of that midpoint.','~halb '+next+'~ یعنی نیم ساعت مانده به ساعت بعد. پنج دقیقه قبل یا بعد از این نقطه را هم می‌توانید با ~vor~ و ~nach~ بگویید.']:
+   !m?['At one o’clock use ~ein Uhr~. Without ~Uhr~, say ~eins~.','ساعت یک را با ~Uhr~ به صورت ~ein Uhr~ و به‌تنهایی ~eins~ می‌گوییم.']:
+   m<30?['~nach~ counts minutes after the hour you just passed.','با ~nach~ دقیقه‌هایی را می‌شماریم که از ساعت قبلی گذشته است.']:['~vor~ counts back from the next hour.','با ~vor~ می‌گوییم چند دقیقه به ساعت بعد مانده است.'];
+  return `<div class="tm-grid"><div class="tm-face" dir="ltr">${face(total)}
+    <div class="tm-time">${button('step',-5,'−5',null,'aria-label="'+t('Back five minutes','پنج دقیقه عقب')+'"')}
+    <time datetime="${digital(total)}">${digital(total)}</time>${button('step',5,'+5',null,'aria-label="'+t('Forward five minutes','پنج دقیقه جلو')+'"')}</div>
+    <div class="tm-controls">${[24,60].map((n,i)=>`<label><span dir="auto">${i?t('Minute','دقیقه'):t('Hour','ساعت')}</span><select data-tfield="${i?'minute':'hour'}">${Array.from({length:n},(_,k)=>`<option value="${k}" ${(i?m:h)===k?'selected':''}>${pad(k)}</option>`).join('')}</select></label>`).join('')}</div>
+    </div><div class="tm-reading" aria-live="polite">
+    ${row(t('Timetable · 24 hours','برنامهٔ حرکت · ۲۴ ساعته'),'Es ist <b>'+official+'</b>.')}
+    ${row(t('Conversation · 12 hours','گفت‌وگو · ۱۲ ساعته'),'Es ist <b>'+casual+'</b>.')}
+    ${row(t('When does the train leave?','قطار چه ساعتی حرکت می‌کند؟'),'Der Zug fährt <b>um '+casual+'</b> ab.')}
+    ${note(...reason)}</div></div>
+    <div class="tm-strip" dir="ltr">${[0,15,25,30,35,45,55].map(n=>button('preset',n,digital(h*60+n),n===m)).join('')}</div>
+    ${list(['Asking and arranging a time','پرسیدن ساعت و قرار گذاشتن'],[
+     ['Wie spät ist es?','What time is it now? Also ~Wie viel Uhr ist es?~','الان ساعت چند است؟ می‌توانید بگویید ~Wie viel Uhr ist es?~'],
+     ['Um wie viel Uhr?','At what time? ~Um acht Uhr.~ Use ~wann~ for a broader question.','چه ساعتی؟ ~Um acht Uhr.~ برای پرسش کلی‌تر از ~wann~ استفاده می‌کنیم.'],
+     ['um acht · gegen acht','An agreed time versus roughly eight. ~Punkt acht~ means eight sharp.','~um acht~ یعنی ساعت هشت و ~gegen acht~ یعنی حدود هشت. ~Punkt acht~ یعنی رأس هشت.'],
+     ['kurz vor · kurz nach','~Kurz vor acht~ is just before eight. ~Kurz nach acht~ is just after.','~kurz vor acht~ یعنی کمی مانده به هشت و ~kurz nach acht~ یعنی کمی از هشت گذشته.'],
+     ['00:00 · 12:00','~Mitternacht~ is midnight. ~Mittag~ is noon. ~24 Uhr~ can mark the end of a day.','~Mitternacht~ نیمه‌شب است و ~Mittag~ ظهر. ~24 Uhr~ می‌تواند پایان روز را نشان دهد.'],
+     ['07:05 · 19:05','~Fünf nach sieben morgens~ or ~abends~. The time of day resolves the ambiguity.','~fünf nach sieben~ می‌تواند صبح یا شب باشد. ~morgens~ یا ~abends~ را اضافه کنید.'],
+     ['viertel acht · dreiviertel acht','Regional forms for 07:15 and 07:45. More widely understood are ~Viertel nach sieben~ and ~Viertel vor acht~.','در بعضی مناطق یعنی ۷:۱۵ و ۷:۴۵. شکل‌های ~Viertel nach sieben~ و ~Viertel vor acht~ را در جاهای بیشتری می‌فهمند.'],
+     ['zehn vor halb acht · zehn nach halb acht','Also heard for 07:20 and 07:40. Count from 07:30.','این دو عبارت را برای ۷:۲۰ و ۷:۴۰ هم می‌شنوید. مبنا هفت و نیم است.'],
+     ['Uhr · Stunde','~Es ist zwei Uhr.~ The clock reads two. ~Es dauert zwei Stunden.~ It takes two hours.','~zwei Uhr~ ساعت دو است. ~zwei Stunden~ مدت دو ساعت است.']
+    ])}`;
+ }
+ function calendar(){
+  const daysIn=countDays(year,mon),weekday=days[weekDay(year,mon,day)],offset=weekDay(year,mon,1);
+  const root=ordinal(day),date=pad(day)+'.'+pad(mon+1)+'.'+year;
+  const opts=(arr,v)=>arr.map((label,i)=>`<option value="${i}" ${i===v?'selected':''}>${label}</option>`).join('');
+  return `<div class="tm-grid"><div class="tm-cal" dir="ltr">
+   <div class="tm-controls"><select aria-label="${t('Month','ماه')}" data-tfield="month" lang="de">${opts(month,mon)}</select><select aria-label="${t('Year','سال')}" data-tfield="year">${opts(Array.from({length:200},(_,i)=>1900+i),year-1900)}</select></div>
+   <table lang="de"><caption>${weekday}, ${day}. ${month[mon]} ${year}</caption><thead><tr>${days.map(d=>'<th scope="col"><abbr title="'+d+'">'+d.slice(0,2)+'</abbr></th>').join('')}</tr></thead>
+   <tbody>${Array.from({length:6},(_,w)=>'<tr>'+days.map((_,i)=>{const n=7*w+i+1-offset;return '<td>'+(n<1||n>daysIn?'':button('date',n,n,n===day,'aria-label="'+n+'. '+month[mon]+' '+year+'"'))+'</td>'}).join('')+'</tr>').join('')}</tbody></table>
+   </div><div class="tm-reading" aria-live="polite">
+   ${row(t('What date is it?','امروز چندم است؟'),'Heute ist der <b>'+root+'e</b> '+month[mon]+'.')}
+   ${row(t('Which date do we have?','امروز چه تاریخی داریم؟'),'Wir haben den <b>'+root+'en</b> '+month[mon]+'.')}
+   ${row(t('When is the appointment?','قرار چه روزی است؟'),'Der Termin ist am <b>'+root+'en</b> '+month[mon]+'.')}
+   ${note('~'+date+'~ follows day, month, year. Say the year as ~'+yearWord(year)+'~.','در ~'+date+'~ اول روز، بعد ماه و سپس سال می‌آید. سال را این‌طور بخوانید: ~'+yearWord(year)+'~.')}
+   </div></div>
+   <div class="tm-combine">${row(t('Your date + the time on the clock','تاریخ انتخابی با ساعتی که تنظیم کردید'),'Wir treffen uns <b>am '+weekday+', dem '+day+'. '+month[mon]+', um '+digital(total)+' Uhr</b> am Bahnhof.')}
+   ${note('Move the date to the front. The verb still comes second. ~Am '+day+'. '+month[mon]+' treffen wir uns um '+digital(total)+' Uhr am Bahnhof.~','تاریخ را اول بیاورید. فعل همچنان در جایگاه دوم است. ~Am '+day+'. '+month[mon]+' treffen wir uns um '+digital(total)+' Uhr am Bahnhof.~')}</div>
+   ${list(['Date endings and years','پایانه‌های تاریخ و خواندن سال'],[
+   [date,'Reading the numbers aloud: ~der '+root+'e '+ordinal(mon+1)[0].toUpperCase()+ordinal(mon+1).slice(1)+'e~. With the month as an ordinal, capitalize it.','خواندن تاریخ عددی: ~der '+root+'e '+ordinal(mon+1)[0].toUpperCase()+ordinal(mon+1).slice(1)+'e~. اگر نام ماه را با عدد ترتیبی بگوییم، آن را با حرف بزرگ می‌نویسیم.'],
+   ['3. Mai · der dritte Mai','Without an article in a heading, read ~dritter Mai~. With ~am~, read ~am dritten Mai~.','در عنوان بدون حرف تعریف می‌خوانیم ~dritter Mai~. با ~am~ می‌گوییم ~am dritten Mai~.'],
+   ['der · den · am','~Welcher Tag ist heute?~ uses nominative. ~Welchen Tag haben wir?~ takes accusative. ~Am~ means ~an dem~ with dative.','بعد از ~sein~ تاریخ در حالت فاعلی است. با ~haben~ مفعول مستقیم است. ~am~ هم کوتاه‌شدهٔ ~an dem~ و داتیو است.'],
+   ['1. · 3. · 7. · 8.','The dot signals an ordinal. Notice ~erste, dritte, siebte, achte~.','نقطه بعد از عدد نشانهٔ ترتیبی بودن آن است. به این شکل‌ها دقت کنید: ~erste, dritte, siebte, achte~.'],
+   ['19. → 20. → 31.','Usually add ~-t-~ up to 19 and ~-st-~ from 20, then the ending. ~am neunzehnten, am zwanzigsten, am einunddreißigsten~.','معمولاً تا ۱۹ از ~-t-~ و از ۲۰ به بعد از ~-st-~ و سپس پایانه استفاده می‌کنیم. ~am neunzehnten, am zwanzigsten, am einunddreißigsten~.'],
+   ['1998 · 2000 · 2001','~neunzehnhundertachtundneunzig~, ~zweitausend~, ~zweitausendeins~. Say ~1998~ or ~im Jahr 1998~.','~neunzehnhundertachtundneunzig~، ~zweitausend~، ~zweitausendeins~. برای گفتن «در سال ۱۹۹۸» از ~1998~ یا ~im Jahr 1998~ استفاده کنید.'],
+   ['Berlin, den 3. Mai 2026','A traditional letter heading. ~Berlin, 3. Mai 2026~ is also common. In a sentence, ~am Sonntag, dem 3. Mai, um 10 Uhr~.','در سربرگ نامه می‌توانید ~den~ را هم حذف کنید. در جمله می‌توان گفت ~am Sonntag, dem 3. Mai, um 10 Uhr~.'],
+   ['vom 3. bis zum 8. Mai','Read ~vom dritten bis zum achten Mai~. The month is shared.','بخوانید ~vom dritten bis zum achten Mai~. نام ماه را یک بار می‌آوریم.']
+   ])}
+   ${list(['Days, months and seasons','روزها، ماه‌ها و فصل‌ها'],[
+    ...days.map((d,i)=>[d,['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+' · ~am '+d+'~',['دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه','یکشنبه'][i]+' · ~am '+d+'~']),
+    ...month.map((d,i)=>[d,['January','February','March','April','May','June','July','August','September','October','November','December'][i]+' · ~im '+d+'~',['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'][i]+' · ~im '+d+'~']),
+    ['im Frühling · im Sommer','In spring, in summer.','در بهار، در تابستان.'],['im Herbst · im Winter','In autumn, in winter.','در پاییز، در زمستان.'],
+    ['Samstag · Sonnabend','Both mean Saturday. You may also hear ~Jänner~ for January in Austria.','هر دو یعنی شنبه. در اتریش به ژانویه ~Jänner~ هم می‌گویند.'],
+    ['Juni · Juli','June and July sound similar. On the phone you may hear ~Juno~ and ~Julei~ for clarity.','برای اینکه ژوئن و ژوئیه را پشت تلفن اشتباه نگیرید، گاهی می‌شنوید ~Juno~ و ~Julei~.']
+   ])}`;
+ }
+ const periods=[
+ ['vor','Vor zwei Tagen bin ich angekommen.',0,0,'A completed event two days ago. ~vor~ takes the dative.','دو روز پیش رسیدم. رویداد تمام شده است. ~vor~ داتیو می‌گیرد.'],
+ ['seit','Seit zwei Tagen bin ich hier.',0,2,'It began two days ago and is still true. Use ~seit~ with dative and the present tense here.','دو روز است اینجا هستم. وضعیت هنوز ادامه دارد، پس در این جمله از ~seit~ با داتیو و فعل زمان حال استفاده می‌کنیم.'],
+ ['in','In zwei Tagen fahre ich ab.',4,4,'I leave two days from now. ~In~ with dative measures from now to the event.','دو روز دیگر راه می‌افتم. ~in~ با داتیو فاصلهٔ زمانی تا آن اتفاق را نشان می‌دهد.'],
+ ['für','Ich bleibe für zwei Tage.',2,4,'The intended stay lasts two days. ~Für~ takes accusative. ~Ich bleibe zwei Tage~ also works.','قرار است دو روز بمانم. ~für~ آکوزاتیو می‌گیرد. ~Ich bleibe zwei Tage~ هم درست است.'],
+ ['ab','Ab morgen arbeite ich hier.',3,5,'Work starts tomorrow. No end date is given.','از فردا اینجا کار می‌کنم. زمان پایان مشخص نیست.'],
+ ['bis','Ich bleibe bis übermorgen.',2,4,'The day after tomorrow is the endpoint. No exact hour is specified.','تا پس‌فردا می‌مانم. زمان پایان معلوم است ولی ساعتش مشخص نیست.'],
+ ['von … bis','Ich war von vorgestern bis gestern hier.',0,1,'Both endpoints are named. With articles use ~vom ersten bis zum dritten Mai~.','شروع و پایان هر دو مشخص‌اند. با حرف تعریف می‌گوییم ~vom ersten bis zum dritten Mai~.']
+ ];
+ function timelines(){
+  const [key,ex,from,to,en,fa]=periods[period];
+  const points=['vorgestern','gestern','heute','morgen','übermorgen'];
+  const labels=t(['Two days ago','Yesterday','Today','Tomorrow','In two days'],['پریروز','دیروز','امروز','فردا','پس‌فردا']);
+  return `<div class="tm-strip" dir="ltr">${periods.map(([k],i)=>button('span',i,de(k),period===i)).join('')}</div>
+  <div class="tm-track" dir="ltr" role="group" aria-label="${t('Five days around today','پنج روز از پریروز تا پس‌فردا')}">
+   <div class="tm-axis" aria-hidden="true"><i style="left:${from*25}%;width:${(Math.min(4,to)-from)*25}%" class="${to===5?'tm-open':''}"></i></div>
+   ${points.map((p,i)=>`<div class="tm-day ${i>=from&&i<=to?'tm-on':''}"><span dir="auto">${labels[i]}</span>${de(p)}</div>`).join('')}
+  </div><div class="tm-live" role="status">${row(de(key),ex)}${note(en,fa)}</div>
+  ${list(['Parts of the day and routines','بخش‌های روز و کارهای همیشگی'],[
+   ['am Morgen · am Vormittag','In the morning · before noon. ~Morgen~ as a noun is capitalized.','صبح · پیش از ظهر. اسم ~Morgen~ با حرف بزرگ شروع می‌شود.'],
+   ['am Mittag · am Nachmittag','At noon · in the afternoon.','ظهر · بعدازظهر.'],
+   ['am Abend · in der Nacht','In the evening · at night. Notice the change of preposition.','عصر · شب. برای شب از ~in der~ استفاده می‌کنیم.'],
+   ['morgen · morgens','~Morgen arbeite ich.~ Tomorrow. ~Morgens arbeite ich.~ In the mornings.','~Morgen arbeite ich.~ فردا کار می‌کنم. ~Morgens arbeite ich.~ صبح‌ها کار می‌کنم.'],
+   ['heute Abend · morgen früh','This evening · tomorrow morning. Also ~gestern Nachmittag~ and ~heute Nacht~.','امشب · فردا صبح. همچنین ~gestern Nachmittag~ و ~heute Nacht~.'],
+   ['am Montag · montags','Monday in context · Mondays as a habit. ~Jeden Montag~ uses accusative.','~am Montag~ یعنی روز دوشنبه. ~montags~ یا ~jeden Montag~ یعنی دوشنبه‌ها.'],
+   ['letzte Woche · nächsten Monat','No preposition for these accusative time expressions. Also ~dieses Jahr~.','این عبارت‌های زمانی در آکوزاتیو حرف اضافه نمی‌خواهند. ~dieses Jahr~ هم یعنی امسال.'],
+   ['Wie oft?','~zweimal pro Woche~ twice a week · ~alle zwei Wochen~ every two weeks · ~jeden zweiten Tag~ every other day.','~zweimal pro Woche~ هفته‌ای دو بار · ~alle zwei Wochen~ هر دو هفته یک بار · ~jeden zweiten Tag~ یک روز در میان.'],
+   ['immer · oft · manchmal · selten · nie','Always · often · sometimes · rarely · never. ~Am Wochenende schlafe ich oft länger.~','همیشه · اغلب · گاهی · به‌ندرت · هرگز. آخر هفته‌ها اغلب بیشتر می‌خوابم.']
+  ])}
+  ${list(['Duration and appointments','مدت و زمان قرار'],[
+   ['Seit wann? · Wie lange?','~Seit Montag.~ Starting point. ~Seit drei Tagen.~ Elapsed time. ~Drei Tage lang.~ Duration.','~Seit Montag.~ از دوشنبه. ~Seit drei Tagen.~ سه روز است. ~Drei Tage lang.~ به مدت سه روز.'],
+   ['eine Viertelstunde · anderthalb Stunden','15 minutes · 90 minutes. ~eine halbe Stunde~ is 30 minutes. ~Drei Viertel einer Stunde~ is 45.','۱۵ دقیقه · ۹۰ دقیقه. ~eine halbe Stunde~ نیم ساعت و ~drei Viertel einer Stunde~ سه ربع ساعت است.'],
+   ['von neun bis elf · zwischen neun und elf','The first gives the full span. The second can mean a moment anywhere in that window.','اولی کل بازه را می‌گوید. دومی می‌تواند به لحظه‌ای بین این دو ساعت اشاره کند.'],
+   ['um · auf','~Wir verschieben den Termin um eine Stunde.~ A shift of one hour. ~… auf 15 Uhr.~ The new appointment time.','~um eine Stunde~ یعنی یک ساعت جابه‌جایی. ~auf 15 Uhr~ یعنی ساعت جدید قرار ۱۵ است.'],
+   ['spätestens · frühestens','~Spätestens um acht~ means by eight at the latest. ~Frühestens um acht~ rules out any earlier time.','~spätestens um acht~ یعنی حداکثر تا هشت. ~frühestens um acht~ یعنی زودتر از هشت نمی‌شود.'],
+   ['erst · schon · noch · nicht mehr','~Er kommt erst um acht.~ No earlier than eight. ~Er ist schon da.~ Already here. ~Noch da~ means still here. ~Nicht mehr da~ means gone.','~erst um acht~ تازه ساعت هشت · ~schon da~ از قبل اینجاست · ~noch da~ هنوز اینجاست · ~nicht mehr da~ دیگر اینجا نیست.']
+  ])}`;
+ }
+ function clauses(){
+  return `<div class="tm-order" dir="ltr"><div><time>08:10</time>${de('Der Zug kam an.')}</div><span aria-hidden="true">→</span><div><time>08:15</time>${de('Wir stiegen ein.')}</div></div>
+   ${row(t('Earlier event first','اول اتفاق قبلی'),'Nachdem der Zug <b>angekommen war</b>, <b>stiegen</b> wir ein.')}
+   ${row(t('Same events, different order','همان اتفاق‌ها با ترتیبی دیگر'),'Wir <b>stiegen</b> ein, nachdem der Zug <b>angekommen war</b>.')}
+   ${note('The train arrived first. ~Nachdem~ puts the finite verb last. When the whole time clause comes first, the main verb follows the comma.','قطار اول رسید. در جمله‌وارهٔ ~nachdem~ فعل صرف‌شده آخر می‌آید. اگر این جمله‌واره را اول بیاورید، فعل اصلی درست بعد از ویرگول قرار می‌گیرد.')}
+   ${list(['B1 · Connecting events','B1 · پیوند رویدادها'],[
+    ['als · wenn · wann','~Als ich ankam, regnete es.~ One past occasion. ~Immer wenn ich ankomme, regnet es.~ Repeated. ~Sag mir, wann du ankommst.~ An indirect question.','~als~ برای یک بار در گذشته، ~wenn~ برای تکرار یا آینده و ~wann~ برای پرسش از زمان است. ~Sag mir, wann du ankommst.~ به من بگو کی می‌رسی.'],
+    ['bevor · nachdem','~Bevor ich gehe, rufe ich an.~ I call first. ~Nachdem ich gegessen habe, gehe ich los.~ I eat first.','~Bevor ich gehe, rufe ich an.~ اول زنگ می‌زنم. ~Nachdem ich gegessen habe, gehe ich los.~ اول غذا می‌خورم.'],
+    ['während · solange','~Während du kochst, decke ich den Tisch.~ Overlap. ~Solange du hier bist, bleibe ich.~ For as long as you are here.','~während~ هم‌زمانی را می‌رساند. ~Solange du hier bist, bleibe ich.~ تا وقتی اینجایی می‌مانم.'],
+    ['sobald · bis · seitdem','~Ich rufe an, sobald ich da bin.~ As soon as. ~Ich warte, bis du kommst.~ Until. ~Seitdem ich hier wohne, fahre ich Rad.~ Ever since.','~sobald~ به‌محض اینکه · ~bis~ تا وقتی که · ~seitdem~ از وقتی که. ~Ich warte, bis du kommst.~ صبر می‌کنم تا بیایی.'],
+    ['zuerst · dann · danach · schließlich','~Danach gehe ich nach Hause.~ These adverbs take one position. The finite verb comes second.','اول · بعد · پس از آن · سرانجام. در ~Danach gehe ich nach Hause.~ قید جایگاه اول را گرفته و فعل جایگاه دوم است.']
+   ])}
+   ${list(['B2 · Deadlines and reported time','B2 · مهلت و زمان در نقل‌قول'],[
+    ['innerhalb · außerhalb','~innerhalb eines Monats~ within a month · ~außerhalb der Öffnungszeiten~ outside opening hours. Both take genitive here.','~innerhalb eines Monats~ ظرف یک ماه · ~außerhalb der Öffnungszeiten~ بیرون از ساعات کاری. در این مثال‌ها هر دو گنتیو می‌گیرند.'],
+    ['bis einschließlich · ab dem','~Bis einschließlich Freitag~ includes Friday. ~Ab dem 1. Mai~ includes 1 May as the start.','~bis einschließlich Freitag~ خودِ جمعه را هم شامل می‌شود. ~ab dem 1. Mai~ از خود روز اول مه شروع می‌شود.'],
+    ['während der Sitzung','~Während die Sitzung läuft, …~ becomes ~während der Sitzung~. The formal noun phrase uses genitive.','به‌جای جمله‌وارهٔ ~während die Sitzung läuft~ می‌توانید از گروه اسمی ~während der Sitzung~ با گنتیو استفاده کنید.'],
+    ['nach der Ankunft · vor der Abfahrt','~Nachdem wir angekommen waren, …~ becomes ~nach unserer Ankunft~. Both ~nach~ and ~vor~ take dative here.','~nach unserer Ankunft~ یعنی پس از رسیدنمان. هر دو حرف اضافهٔ ~nach~ و ~vor~ در اینجا داتیو می‌گیرند.'],
+    ['bis dahin · bis nächste Woche','~Bis dahin werde ich den Bericht geschrieben haben.~ Futur II looks back at completion from a future point.','~Bis dahin werde ich den Bericht geschrieben haben.~ تا آن موقع گزارش را نوشته‌ام. از نقطه‌ای در آینده به کار تمام‌شده نگاه می‌کنیم.'],
+    ['morgen → am nächsten Tag','On Monday she said ~„Ich komme morgen.“~ Reporting later, ~Sie sagte, sie komme am nächsten Tag.~ Adjust time words when the viewpoint changes.','دوشنبه گفت ~„Ich komme morgen.“~ اگر بعداً نقل کنیم، می‌شود ~Sie sagte, sie komme am nächsten Tag.~ با تغییر زمان روایت، مرجع «فردا» را روشن می‌کنیم.']
+   ])}`;
+ }
+ const storage='berlin-time-v1';
+ let state={group:0,queue:[],correct:0,pick:-1,flip:false,seen:[],retry:[]};
+ const pool=g=>Array.from({length:12},(_,i)=>g*12+i);
+ const randomize=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ function fresh(g){
+  state={group:g,queue:randomize(pool(g)),correct:0,pick:-1,flip:Math.random()<.5,seen:[],retry:[]};
+ }
+ fresh(0);
+ try{
+  const v=JSON.parse(localStorage.getItem(storage));
+  if(v&&[0,1,2,3].includes(v.group)&&[v.queue,v.seen,v.retry].every(a=>Array.isArray(a)&&a.every(i=>pool(v.group).includes(i)))&&[-1,0,1].includes(v.pick)&&Number.isInteger(v.correct))state=v;
+ }catch{}
+ function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{}}
+ function quiz(){
+  const {group,queue,correct,pick,flip,seen,retry}=state;
+  const g=queue[0],q=timeChecks[g];
+  const options=`<div class="tm-strip">${names.slice(0,4).map((v,i)=>button('group',i,t(...v),group===i)).join('')}</div>`;
+  if(!q)return options+`<div class="tm-quiz"><h3 tabindex="-1">${t('Round complete','پایان تمرین')}</h3>
+   <p>${de(correct+' / 12')} · ${t('right on the first try','پاسخ درست در تلاش اول')}</p>
+   ${button('again',group,t('Try again','تکرار'))} ${button('again',(group+1)%4,t('Next topic','موضوع بعدی'))}</div>`;
+  const done=pick===0,show=pick!==-1;
+  const choice=i=>button('answer',i,de(q[3+i]),pick===i,done?'disabled':'');
+  return options+`<div class="tm-quiz">
+  <small>${seen.includes(g)&&retry.includes(g)?t('Review','مرور'):t('Question','پرسش')} · ${de(Math.min(12,seen.length+(seen.includes(g)?0:1))+' / 12')}</small>
+  <p>${t(q[0],q[1])}</p>
+  <h3 lang="de" dir="ltr" tabindex="-1">${q[2].replace('___',done?'<b>'+q[3]+'</b>':'___')}</h3>
+  <div class="tm-answers" dir="ltr">${flip?choice(1)+choice(0):choice(0)+choice(1)}</div>
+  <div class="tm-feedback" role="status">${show?'<strong>'+ (done?t('Correct','درست است'):t('Try again','دوباره امتحان کنید'))+'</strong>'+note(q[5],q[6]):''}</div>
+  ${done?button('next',0,queue.length===1?t('Results','نتیجه'):t('Next','بعدی'),null,'class="tm-go"'):button('tab',group,t('Review the rule','مرور قاعده'))}</div>`;
+ }
+ function body(){
+  return `<div class="tm-top"><h2 id="tm-title">${t('Dates & time','ساعت و تاریخ')}</h2><div class="tm-tabs" role="group" aria-label="${t('Sections','بخش‌ها')}">${names.map((v,i)=>button('tab',i,t(...v),i===tab)).join('')}</div></div>
+   ${[clock,calendar,timelines,clauses,quiz][tab]()}
+   ${tab<4?button('train',tab,t('Practise this topic','تمرین همین موضوع'),null,'class="tm-go"'):''}`;
+ }
+ function draw(focus){
+  const root=query('#time');root.innerHTML=body();
+  const el=query(focus,root);el?.focus({preventScroll:true});
+  if(el&&!inFrame(el)&&focus==='h3')el.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ main.addEventListener('change',e=>{
+  const field=e.target.dataset.tfield;if(!field)return;
+  const n=+e.target.value;
+  if(field==='hour')total=60*n+total%60;
+  if(field==='minute')total=60*Math.floor(total/60)+n;
+  if(field==='month')mon=n;
+  if(field==='year')year=1900+n;
+  day=Math.min(day,countDays(year,mon));draw('[data-tfield='+field+']');
+ });
+ main.addEventListener('click',e=>{
+  const link=e.target.closest('[data-timelink]');
+  if(link){tab=+link.dataset.timelink;homePanel='time';go('home');showCaseLink();return}
+  const b=e.target.closest('[data-tm]');if(!b)return;
+  const action=b.dataset.tm,n=+b.dataset.i;
+  let focus='[data-tm="'+action+'"][data-i="'+n+'"]';
+  switch(action){
+   case 'tab':tab=n;break;
+   case 'step':total=(total+n+1440)%1440;break;
+   case 'preset':total=60*Math.floor(total/60)+n;break;
+   case 'date':day=n;break;
+   case 'span':period=n;break;
+   case 'train':
+   case 'group':
+    if(action==='train'){tab=4;focus='h3'}
+    if(state.group===n)break;
+    try{localStorage.setItem(storage+'-'+state.group,JSON.stringify(state))}catch{}
+    fresh(n);
+    try{
+     const s=JSON.parse(localStorage.getItem(storage+'-'+n));
+     if(s&&s.group===n&&[s.queue,s.seen,s.retry].every(a=>Array.isArray(a)&&a.every(i=>pool(n).includes(i)))&&[-1,0,1].includes(s.pick)&&Number.isInteger(s.correct))state=s;
+    }catch{}
+    save();break;
+   case 'again':fresh(n);save();focus='h3';break;
+   case 'answer':{
+    if(state.pick===0||state.pick===n)return;
+    const id=state.queue[0];
+    if(!state.seen.includes(id)){state.seen.push(id);if(n===0)state.correct++}
+    state.pick=n;
+    if(n===1){
+     if(!state.retry.includes(id))state.retry.push(id);
+     state.queue.splice(4,0,id);
+    }else focus='[data-tm=next]';
+    save();chime(n?'retry':'yes');break;
+   }
+   case 'next':if(state.pick!==0)return;state.queue.shift();state.pick=-1;state.flip=Math.random()<.5;focus='h3';save();break;
+  }
+  draw(focus);
+ });
+ window.addEventListener('hashchange',()=>{if(location.hash==='#time'){homePanel='time';go('home');showCaseLink()}});
+ const links={'A1.11.1':0,'A1.08.2':2,'A1.11.4':1,'A2.06.3':1,'A2.08.3':3,'A2.10.1':2,'A2.10.2':2,'B1.02.1':3,'B1.02.2':3,'B1.05.6':2,'B2.01.1':3,'B2.08.3':3};
+ for(const [id,index] of Object.entries(links)){
+  const terms=timeChecks.slice(index*12,index*12+12).flat().join(' ');
+  searchIndex.set(id,searchIndex.get(id)+' '+editions.fa.referenceKey(terms+' '+names[index].join(' ')));
+ }
+ searchIndex.set('A1.11.1',searchIndex.get('A1.11.1')+' '+editions.fa.referenceKey([...month,...days,'Kalender Datum Uhrzeit dates calendar clock ساعت تاریخ تقویم'].join(' ')));
+ function link(id){return id in links?`<button class="btn secondary" data-timelink="${links[id]}">${t('Dates & time','ساعت و تاریخ')} · ${t(...names[links[id]])}</button>`:''}
+ return {body,link,tell,yearWord,ordinal,weekDay,countDays};
+})();
+
+let homePanel=location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
+const homeSections={map:'.line-map',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
 let openedStory=false;
 function drawHomeStory(focus=''){
  const host=query('#home-story');
@@ -8188,7 +8567,12 @@ function setHomePanel(key){
  if(key==='story'){
   if(!story.firstChild)drawHomeStory();
  }else story.replaceChildren();
- if(key==='cases'||location.hash==='#cases')try{history.replaceState(null,'',key==='cases'?'#cases':location.href.split('#')[0])}catch{}
+ const clock=query('#time');
+ if(key==='time'){
+  if(!clock.firstChild)clock.innerHTML=timeLab.body();
+ }else clock.replaceChildren();
+ const link=['cases','time'].includes(key);
+ if(link||['#cases','#time'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
  for(const [name,sel] of Object.entries(homeSections)){
   const panel=query(sel);
   if(!panel)continue;
@@ -8200,18 +8584,19 @@ function setHomePanel(key){
  }
 }
 function showCaseLink(){
- if(homePanel==='cases'&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
+ if(['cases','time'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
 }
-if(location.hash==='#cases')window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
+if(['#cases','#time'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
 function homeNav(){
  const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
  return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
  <button data-panel="map">${mapIcon}${voice('Map','نقشه')}</button>
  <button data-panel="visual">${galleryIcon()}${voice('Pictures','تصویرها')}</button>
  <button data-panel="cases"><svg class="trip-art" width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><g stroke="#2b2845" stroke-width="2"><rect x="2" y="4" width="23" height="26" rx="5" fill="#ff976b"/><rect x="17" y="12" width="23" height="25" rx="5" fill="#83c5ff"/></g><path d="M6 23l5-13 5 13m-8-4h6m10 0v12h3a6 6 0 0 0 0-12z" stroke="#262236" stroke-width="2.6" fill="none"/></svg>${voice('Cases','حالت‌ها')}</button>
+ <button data-panel="time"><svg class="trip-art" width="42" height="40" viewBox="0 0 42 40" fill="none" stroke="#262542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="32" height="29" rx="5" fill="#99dfc6"/><path d="M5 15h30M12 3v6m14-6v6"/><circle cx="27" cy="25" r="12" fill="#ffda87"/><path d="M27 18v7l5 3"/></svg>${voice('Dates & time','ساعت و تاریخ')}</button>
  <button data-panel="mini">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
  <button data-panel="atlas">${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
- <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button></div><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
+ <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button></div><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="time" aria-labelledby="tm-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
 }
 main.addEventListener('click',e=>{
  if(e.target.closest('#home-story [data-nav="home"]')){
