@@ -2753,6 +2753,25 @@ main :is(.rail,.reference-filters){top:calc(var(--bar-size) + 14px)}
 
 
 
+
+/* Activity switches only change content below the poster. */
+main .quick-trips button:active,main .quick-trips button:hover .trip-art{transform:none;translate:none;rotate:none}
+main :is(.vis-canvas>svg,.stop-info .sample,.stop-info .fritz *,.topic-masterclass[open]>.topic-body,.topic-solution[open]>.topic-model){animation:none}
+main .line-stops [aria-pressed=true]::after{content:none}
+#home-story .story-intro{margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px}
+#home-story .story-intro h2{margin:0;font-size:clamp(1.55rem,2.5vw,2.15rem);line-height:1.35}
+#home-story .story-intro p{margin:0;color:var(--muted);max-width:62ch;line-height:1.55}
+#home-story .chapters{margin:0 0 20px;gap:12px}
+#home-story .chapters button{border-radius:13px;padding:16px;line-height:1.45;gap:6px;text-align:start}
+#home-story .chapters button[aria-pressed=true]{border-color:var(--sea);background:var(--sea-wash)}
+#home-story .chapters button[aria-pressed=true] strong{color:var(--sea)}
+#home-story .exchange section{min-width:0}
+html[lang=fa] #home-story .exchange>:is(aside,section){direction:rtl}
+#home-story .exchange [lang=de]{direction:ltr;text-align:left;unicode-bidi:isolate}
+@media(max-width:780px){
+ #home-story .chapters{gap:8px}
+ #home-story .chapters button{padding:12px;overflow-wrap:anywhere}
+}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -3965,7 +3984,7 @@ const handlers = {
     for (const tile of tiles) {
       tile.getAnimations().forEach(animation => animation.cancel());
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        tile.animate([
+        if(inFrame(tile,9))tile.animate([
           { transform: 'translateY(6px) rotate(-3deg)', filter: 'brightness(.9)' },
           { transform: 'translateY(0) rotate(0)', filter: 'brightness(1)' },
         ], { duration: 330, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -4318,7 +4337,7 @@ function setForm(n,animate){
  if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  for(const el of map.querySelectorAll('[data-role]')){
  const from=old.get(el.dataset.role),to=el.getBoundingClientRect();
- if(!el.animate)continue;
+ if(!el.animate||!inFrame(map,8))continue;
  el.animate([from?{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'}:{opacity:.25,transform:'translateY(7px)'},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.19,1,.22,1)'});
  }}
 }
@@ -4328,7 +4347,7 @@ function travel(i){
  setForm(0,false);
  document.getElementById('platform').innerHTML=platform();
  const map=document.getElementById('live-map');
- if(map.getBoundingClientRect().top<0)map.scrollIntoView({block:'center'});
+
 }
 listen(main,'change',e=>{if(e.target.id==='station')travel(Number(e.target.value))});
 listen(main,'click',e=>{
@@ -4449,7 +4468,7 @@ function storyPage(){
  state.lastStory=chapterNo;
  const progress=episodes.map((e,i)=>`<button data-chapter="${i}" aria-pressed="${chapterNo===i}"><strong>${e.level}</strong><span>${e.title}</span><small>${remaining(recordFor(i)).length?recordFor(i).done.filter(x=>x<4).length+' / 4 replies':'Complete'}</small></button>`).join('');
  const done=k===undefined;
- return `<div class="story"><div class="story-banner"><div><h1>Berlin in four chapters</h1><p>Write a reply in German. If you use a hint or miss a pattern, you’ll meet it again in a new sentence.</p></div>${panorama()}</div>
+ return `<div class="story"><header class="story-intro"><h2 id="story-title">Berlin in four chapters</h2><p>Write a reply in German. If you use a hint or miss a pattern, you’ll meet it again in a new sentence.</p></header>
  <div class="chapters" role="group" aria-label="Story chapters">${progress}</div>
  <div class="exchange"><aside><h2>${ep.title}</h2><p>${ep.scene}</p>
  ${r.done.length?`<details><summary>Read your conversation</summary>${r.done.filter(i=>i<4).map(i=>`<p><b>${ep.turns[i][1]}</b><br><span lang="de">${ep.turns[i][2]}</span></p><p><b>You</b><br><span lang="de">${ep.turns[i][5]}</span></p>`).join('')}</details>`:''}
@@ -4519,11 +4538,11 @@ listen(main,'click',e=>{
  if(!b)return;
  const {story,chapter,letter}=b.dataset;
  if(letter){const el=document.querySelector('#reply');el.setRangeText(letter,el.selectionStart,el.selectionEnd,'end');el.focus();el.dispatchEvent(new Event('input',{bubbles:true}));return}
- if(chapter!==undefined){chapterNo=Number(chapter);go('story');return}
+ if(chapter!==undefined){chapterNo=Number(chapter);drawHomeStory('chapter');return}
  if(!story)return;
- if(story==='open'){chapterNo=pickStory();go('story')}
- else if(story==='reset'){delete ledger()[chapterNo];go('story')}
- else if(story==='more'){render();(document.querySelector('#speaker')||document.querySelector('.exchange section')).scrollIntoView({block:'center'})}
+ if(story==='open'){setHomePanel('story')}
+ else if(story==='reset'){delete ledger()[chapterNo];drawHomeStory('reply')}
+ else if(story==='more'){drawHomeStory('reply')}
  else helpTurn(story);
 });
 
@@ -4702,7 +4721,7 @@ function topicMasterclass(skill){
  </div></details>`;
 }
 
- return {units,skills,bySkill,byItem,placementForms,placementRecommendation,placementFinished,sentenceLessons,chapters,DAY,SETTINGS,fresh,grade,normalized,stateFor,trained,dueSkills,getLevel,chooseItem,recordAnswer,start,go,handlers,render,save,load,showDate,diagnose,referenceKeywords,referenceKey,stations,travel,setForm,chooseStop,episodes,turnInfo,recordFor,remaining,helpTurn,reasonFor,iconArrow,displaySuccess,authoredLessons};
+ return {units,skills,bySkill,byItem,placementForms,placementRecommendation,placementFinished,sentenceLessons,chapters,DAY,SETTINGS,fresh,grade,normalized,stateFor,trained,dueSkills,getLevel,chooseItem,recordAnswer,start,go,handlers,render,save,load,showDate,diagnose,referenceKeywords,referenceKey,stations,travel,setForm,chooseStop,episodes,turnInfo,recordFor,remaining,helpTurn,reasonFor,iconArrow,displaySuccess,authoredLessons,storyPage,pickStory};
  })();
 editions.fa=(()=>{
  const listen=(target,type,fn)=>target.addEventListener(type,event=>{if(language==='fa')return fn(event)});
@@ -5841,7 +5860,7 @@ const handlers = {
     for (const tile of tiles) {
       tile.getAnimations().forEach(animation => animation.cancel());
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        tile.animate([
+        if(inFrame(tile,9))tile.animate([
           { transform: 'translateY(6px) rotate(-3deg)', filter: 'brightness(.9)' },
           { transform: 'translateY(0) rotate(0)', filter: 'brightness(1)' },
         ], { duration: 330, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -6194,7 +6213,7 @@ function setForm(n,animate){
  if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  for(const el of map.querySelectorAll('[data-role]')){
  const from=old.get(el.dataset.role),to=el.getBoundingClientRect();
- if(!el.animate)continue;
+ if(!el.animate||!inFrame(map,8))continue;
  el.animate([from?{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'}:{opacity:.25,transform:'translateY(7px)'},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.19,1,.22,1)'});
  }}
 }
@@ -6204,7 +6223,7 @@ function travel(i){
  setForm(0,false);
  document.getElementById('platform').innerHTML=platform();
  const map=document.getElementById('live-map');
- if(map.getBoundingClientRect().top<0)map.scrollIntoView({block:'center'});
+
 }
 listen(main,'change',e=>{if(e.target.id==='station')travel(Number(e.target.value))});
 listen(main,'click',e=>{
@@ -6326,7 +6345,7 @@ function storyPage(){
  state.lastStory=chapterNo;
  const progress=episodes.map((e,i)=>`<button data-chapter="${i}" aria-pressed="${chapterNo===i}"><strong>${e.level}</strong><span>${e.title}</span><small>${remaining(recordFor(i)).length?faNum(recordFor(i).done.filter(x=>x<4).length)+' پاسخ از ۴':'تمام شد'}</small></button>`).join('');
  const done=k===undefined;
- return `<div class="story"><div class="story-banner"><div><h1>برلین در چهار فصل</h1><p>به آلمانی جواب بدهید. اگر اشتباه کنید یا راهنمایی بگیرید، همان نکته را کمی بعد در جمله‌ای تازه تمرین می‌کنید.</p></div>${panorama()}</div>
+ return `<div class="story"><header class="story-intro"><h2 id="story-title">برلین در چهار فصل</h2><p>به آلمانی جواب بدهید. اگر اشتباه کنید یا راهنمایی بگیرید، همان نکته را کمی بعد در جمله‌ای تازه تمرین می‌کنید.</p></header>
  <div class="chapters" role="group" aria-label="فصل‌های داستان">${progress}</div>
  <div class="exchange"><aside><h2>${ep.title}</h2><p>${ep.scene}</p>
  ${r.done.length?`<details><summary>مرور گفت‌وگو</summary>${r.done.filter(i=>i<4).map(i=>`<p><b>${ep.turns[i][1]}</b><br><span lang="de" dir="ltr">${ep.turns[i][2]}</span></p><p><b>شما</b><br><span lang="de" dir="ltr">${ep.turns[i][5]}</span></p>`).join('')}</details>`:''}
@@ -6379,11 +6398,11 @@ listen(main,'click',e=>{
  if(!b)return;
  const {story,chapter,letter}=b.dataset;
  if(letter){const el=document.querySelector('#reply');el.setRangeText(letter,el.selectionStart,el.selectionEnd,'end');el.focus();el.dispatchEvent(new Event('input',{bubbles:true}));return}
- if(chapter!==undefined){chapterNo=Number(chapter);go('story');return}
+ if(chapter!==undefined){chapterNo=Number(chapter);drawHomeStory('chapter');return}
  if(!story)return;
- if(story==='open'){chapterNo=pickStory();go('story')}
- else if(story==='reset'){delete ledger()[chapterNo];go('story')}
- else if(story==='more'){render();(document.querySelector('#speaker')||document.querySelector('.exchange section')).scrollIntoView({block:'center'})}
+ if(story==='open'){setHomePanel('story')}
+ else if(story==='reset'){delete ledger()[chapterNo];drawHomeStory('reply')}
+ else if(story==='more'){drawHomeStory('reply')}
  else helpTurn(story);
 });
 
@@ -6562,7 +6581,7 @@ function topicMasterclass(skill){
  </div></details>`;
 }
 
- return {units,skills,bySkill,byItem,placementForms,placementRecommendation,placementFinished,sentenceLessons,chapters,DAY,SETTINGS,fresh,grade,normalized,stateFor,trained,dueSkills,getLevel,chooseItem,recordAnswer,start,go,handlers,render,save,load,showDate,diagnose,referenceKeywords,referenceKey,stations,travel,setForm,chooseStop,episodes,turnInfo,recordFor,remaining,helpTurn,reasonFor,iconArrow,displaySuccess,authoredLessons};
+ return {units,skills,bySkill,byItem,placementForms,placementRecommendation,placementFinished,sentenceLessons,chapters,DAY,SETTINGS,fresh,grade,normalized,stateFor,trained,dueSkills,getLevel,chooseItem,recordAnswer,start,go,handlers,render,save,load,showDate,diagnose,referenceKeywords,referenceKey,stations,travel,setForm,chooseStop,episodes,turnInfo,recordFor,remaining,helpTurn,reasonFor,iconArrow,displaySuccess,authoredLessons,storyPage,pickStory};
  })();
 const searchIndex=new Map([...editions.en.referenceKeywords].map(([id,t])=>[id,editions.fa.referenceKey(t+' '+editions.fa.referenceKeywords.get(id))]));
 const quickData=[["A1.01.1","ihr · Sie","Mia und Tim, kommt ___ mit?","ihr","Sie","Use ihr with two friends. The verb ends in -t.","برای دو دوست از ihr و فعل با پایانۀ ‎-t استفاده کنید."],["A1.02.1","arbeiten","Du ___ heute lange.","arbeitest","arbeitst","The extra e makes the ending easier to pronounce after t.","بعد از t برای تلفظ راحت‌تر یک e می‌آید."],["A1.02.2","fahren","Ihr ___ morgen nach Bonn.","fahrt","fährt","The vowel changes with du and er, but stays a with ihr.","واکه برای du و er عوض می‌شود، اما با ihr همان a می‌ماند."],["A1.03.2","Ja / Nein","___ du morgen Zeit?","Hast","Hat","Start a neutral yes/no question with the verb.","پرسش معمول بله یا خیر را با فعل شروع کنید."],["A1.04.1","Komposita","___ Haustür ist offen.","Die","Das","The last noun sets the gender. It’s die Tür.","جنسیت را اسم آخر تعیین می‌کند. می‌گوییم die Tür."],["A1.05.1","dieser","Welcher Zug fährt nach Wien? – ___ Zug hier.","Dieser","Diesen","The train is the subject. Use masculine nominative.","قطار فاعل است. اینجا نومیناتیو مذکر می‌آید."],["A1.06.1","diesen","Welchen Bus nehmen wir? – ___ hier.","Diesen","Dieser","The pointing word replaces den Bus in the accusative.","واژهٔ اشاره جانشین den Bus در آکوزاتیو است."],["A1.07.1","nicht mehr","Früher habe ich geraucht. Jetzt rauche ich ___.","nicht mehr","noch nicht","A past habit has stopped. Nicht mehr means no longer.","این عادت تمام شده است. nicht mehr یعنی «دیگر نه»."],["A1.07.1","noch nicht","Der Zug kommt erst morgen. Er ist ___ da.","noch nicht","nicht mehr","The arrival is still ahead. Noch nicht means not yet.","قطار بعداً می‌رسد. noch nicht یعنی «هنوز نه»."],["A1.10.1","Imperativ · ihr","Kinder, ___ bitte leise!","seid","sei","Several children are listening. Use the plural command.","چند کودک مخاطب‌اند. از امر جمع استفاده کنید."],["A1.11.1","Datum","Wir treffen uns am ___ Mai. (3.)","dritten","dritter","Am takes a dative ordinal ending in -en.","پس از am عدد ترتیبی در داتیو پایانۀ ‎-en می‌گیرد."],["A1.11.5","auf + das","Wir gehen ___ Konzert. (auf + das)","aufs","ans","Aufs combines auf and das for this destination.","برای این مقصد، auf و das به صورت aufs درمی‌آیند."],["A2.02.2","gegenüber","Das Café liegt ___ Bahnhof gegenüber.","dem","den","Gegenüber takes the dative even after the noun.","gegenüber حتی بعد از اسم هم داتیو می‌گیرد."],["A2.02.2","entlang","Wir gehen ___ Fluss entlang.","den","dem","In this route description, entlang follows an accusative noun.","در این توصیف مسیر، entlang بعد از اسم آکوزاتیو آمده است."],["A2.02.3","hierher","Ich bin am Eingang. Komm bitte ___ zu mir!","hierher","dorthin","The speaker is the destination. Hierher points here.","مقصد همان جایی است که گوینده ایستاده است. hierher یعنی «به اینجا»."],["A2.05.2","diesem","Mit ___ neuen Rad fahre ich zur Arbeit.","diesem","dieses","Mit takes the dative. Diesem carries the ending, so neuen ends in -en.","بعد از mit داتیو می‌آید. نشانۀ حالت روی diesem است و صفت پایانۀ ‎-en می‌گیرد."],["A2.06.2","Superlativ","Das ist der ___ Weg zum Bahnhof. (kurz)","kürzeste","kürzesten","With der in the nominative, the superlative adjective ends in -e.","بعد از der در نومیناتیو، صفت عالی به ‎-e ختم می‌شود."],["A2.07.2","jeder · alle","___ Gast bekommt eine Karte.","Jeder","Alle","Jeder refers to each person individually and takes a singular noun.","jeder به تک‌تک افراد اشاره می‌کند و با اسم مفرد می‌آید."],["A2.07.2","manche","Manche Leute ___ lieber nachts.","arbeiten","arbeitet","Manche Leute is plural. The verb follows the plural subject.","manche Leute جمع است و فعل هم جمع می‌آید."],["A2.07.2","jemandem","Ich habe ___ den Weg gezeigt.","jemandem","jemanden","The person receiving directions is in the dative.","کسی که راه را به او نشان دادم در حالت داتیو است."],["A2.08.1","dass","Ich hoffe, dass du morgen ___.","kommst","kommen","In the dass clause the final verb still agrees with du.","فعل آخر جملهٔ وابسته با dass همچنان با du صرف می‌شود."],["A2.11.1","deswegen","Der Bus fällt aus. Deswegen ___ zu Fuß.","gehe ich","ich gehe","Deswegen introduces the result and takes the first slot.","deswegen نتیجه را معرفی می‌کند و جایگاه اول را می‌گیرد."],["A2.11.1","außerdem","Ich lerne Deutsch. Außerdem ___ jeden Tag Radio.","höre ich","ich höre","Außerdem adds a point. The verb follows immediately.","außerdem نکته‌ای اضافه می‌کند. فعل بلافاصله بعد از آن می‌آید."],["A2.11.4","man · es","Heute regnet ___ in Berlin.","es","man","Weather verbs like regnen need es even when the time comes first.","با فعلی مثل regnen حتی وقتی زمان اول می‌آید، es لازم است."],["B1.01.1","trennbar","Gestern ___ der Zug pünktlich ab.","fuhr","abfuhr","The prefix stays at the end in this simple past statement.","در این جملهٔ خبری گذشتهٔ ساده، پیشوند در آخر می‌ماند."],["B1.02.2","während","Während ich ___, deckst du den Tisch.","koche","kochen","The actions overlap. Während starts a clause with the verb at the end.","دو کار هم‌زمان‌اند. در جمله‌ای که با während شروع می‌شود فعل آخر می‌آید."],["B1.03.2","Herr","Ich spreche mit ___ Klein.","Herrn","Herr","Mit takes the dative. Herr gains an n.","پس از mit داتیو می‌آید و Herr به Herrn تبدیل می‌شود."],["B1.03.4","das + Infinitiv","Das ___ im See ist erlaubt.","Schwimmen","schwimmen","The infinitive acts as a noun and starts with a capital letter.","مصدر نقش اسم دارد و با حرف بزرگ شروع می‌شود."],["B1.04.2","beide","Beide ___ Gäste sitzen am Fenster. (jung)","jungen","junge","After beide, the plural adjective normally ends in -en.","بعد از beide، صفت جمع معمولاً پایانۀ ‎-en می‌گیرد."],["B1.05.1","stolz auf","Sie ist stolz auf ___ Sohn.","ihren","ihrem","The adjective stolz pairs with auf and the accusative.","صفت stolz با auf و آکوزاتیو می‌آید."],["B1.05.2","darüber","Worüber lacht ihr? – Wir lachen ___, dass der Hund schnarcht.","darüber","darauf","Lachen über becomes darüber before a clause.","پیش از جملهٔ وابسته، über در ساخت lachen über به darüber تبدیل می‌شود."],["B1.06.1","das · dass","Das Buch, ___ du suchst, liegt hier.","das","dass","Das refers to Buch and acts as the object of suchst.","das به Buch برمی‌گردد و مفعول suchst است."],["B1.07.2","ohne … zu","Er ging, ohne sich ___ verabschieden.","zu","um","The same person leaves and skips saying goodbye. Use ohne … zu.","همان شخص می‌رود و خداحافظی نمی‌کند. اینجا ohne … zu می‌آید."],["B1.08.1","sonst","Beeil dich, sonst ___ den Zug.","verpasst du","du verpasst","Sonst means otherwise. The finite verb comes next.","sonst یعنی «وگرنه». فعل صرف‌شده بعد از آن می‌آید."],["B1.10.1","von","Der Brief wurde von ___ Nachbarin abgeholt.","der","die","Von names the person acting and requires the dative.","von انجام‌دهندۀ کار را معرفی می‌کند و داتیو می‌گیرد."],["B1.12.2","noch kein","Ich suche noch. Ich habe ___ Wohnung gefunden.","noch keine","keine mehr","The search continues. Noch keine means none so far.","جست‌وجو ادامه دارد. noch keine یعنی «هنوز هیچ»."],["B2.03.1","hat … müssen","Er fehlt, weil er länger ___ arbeiten müssen.","hat","haben","With this double infinitive, the finite auxiliary comes before both infinitives.","با این دو مصدر، فعل کمکی صرف‌شده پیش از هر دو می‌آید."],["B2.04.1","dürfte","Die Fahrt ___ etwa eine Stunde dauern.","dürfte","dürften","Dürfte gives an estimate. Its subject die Fahrt is singular.","dürfte اینجا برآورد را می‌رساند. فاعل یعنی die Fahrt مفرد است."],["B2.05.2","Passiv · Modalverb","Der Antrag musste gestern ___ werden.","eingereicht","einreichen","The past modal comes before a passive infinitive formed with a participle and werden.","بعد از فعل وجهی در گذشته، مصدر مجهول از اسم مفعول و werden ساخته می‌شود."],["B2.06.1","lesbar","Die Schrift lässt sich gut lesen. Sie ist gut ___.","lesbar","lesend","The suffix -bar describes what can be done.","پسوند ‎-bar امکان انجام کار را نشان می‌دهد."],["B2.07.1","derjenige","Ich danke demjenigen, ___ mir geholfen hat.","der","dem","Danken takes a dative object. Inside the relative clause the helper is the subject.","danken مفعول داتیو می‌گیرد، اما در جملهٔ موصولی کمک‌کننده فاعل است."],["B2.07.1","deren","Die Frau, ___ Auto fehlt, ruft die Polizei.","deren","dessen","The owner is feminine singular. Choose deren for her car.","صاحب خودرو مؤنث مفرد است، پس deren می‌آید."],["B2.07.2","Partizip I","Die vor dem Kino ___ Gäste frieren. (warten)","wartenden","gewarteten","The guests are doing the waiting. Add the adjective ending to wartend.","خود مهمان‌ها منتظرند. پایانۀ صفت را به wartend اضافه کنید."],["B2.08.1","indirekte Frage","Er fragte, ob sie Zeit ___. (Konjunktiv I)","habe","hätte","The task asks for Konjunktiv I. Hätte is Konjunktiv II.","صورت خواسته‌شده وجه التزامی یک است. hätte وجه التزامی دو است."],["B2.09.1","obgleich","Obgleich es spät ___, blieben wir.","war","sein","Obgleich introduces a concession and sends the finite verb to the end.","obgleich یعنی «با اینکه». فعل صرف‌شده در پایان جملهٔ وابسته می‌آید."],["B2.09.3","anstatt dass","Anstatt dass er selbst ___, schickt er seine Kollegin.","kommt","kommen","Anstatt dass introduces a full clause with its own subject and finite verb.","پس از anstatt dass جمله‌ای با فاعل و فعل صرف‌شده می‌آید."],["B2.11.3","Nachfeld","Es hat länger gedauert ___ erwartet.","als","wie","A comparison after the closing verb can sit in the Nachfeld. Länger takes als.","مقایسه می‌تواند پس از بخش پایانی فعل بیاید. با länger از als استفاده کنید."],["B2.12.2","dennoch","Es regnet. Dennoch ___ das Spiel statt.","findet","finden","Dennoch starts the main clause. Das Spiel is already its subject.","dennoch در آغاز جملهٔ اصلی است. فاعل همان das Spiel است."]];
@@ -6962,7 +6981,7 @@ function drawSample(buffer,animate){
   }
   wave.firstElementChild.setAttribute('d',path);
   wave.lastElementChild.getAnimations?.().forEach(a=>a.cancel());
-  if(animate&&!reduced.matches&&wave.lastElementChild.animate)wave.lastElementChild.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(260px)',opacity:1}],{duration:buffer.duration*1000,easing:'linear'});
+  if(animate&&!reduced.matches&&inFrame(wave)&&wave.lastElementChild.animate)wave.lastElementChild.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(260px)',opacity:1}],{duration:buffer.duration*1000,easing:'linear'});
 }
 function showSample(){
  const name=byId('sound-example').value,key=timbre+name;
@@ -7049,6 +7068,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')showMixer(false,true
 document.addEventListener('focusin',e=>{if(!e.target.closest('.sound-box'))showMixer(false)});
 window.addEventListener('resize',()=>showMixer(false));
 
+
 // A little house sparrow in a BVG-yellow waistcoat.
 function fritz(mood='ready'){
  return `<svg class="fritz ${mood}" viewBox="0 0 112 102" aria-hidden="true" focusable="false">
@@ -7100,8 +7120,12 @@ function proofStrip(skill){
  <div class="proof-line" aria-hidden="true">${[1,2,3].map(i=>'<i class="'+(i<=n?'lit':'')+'">'+(i<=n?'✓':i)+'</i>').join('')}</div></div><bdi dir="ltr">${n} / 3</bdi></div>`;
 }
 function celebrate(el){
- if(reduced.matches||!el?.animate)return;
+ if(reduced.matches||!el?.animate||!inFrame(el))return;
  const box=el.getBoundingClientRect();
+ const x0=box.left+box.width/2,y0=box.top+box.height/2;
+ const vp=window.visualViewport,left=vp?.offsetLeft||0,top=vp?.offsetTop||0;
+ if(x0-108<left||x0+108>left+(vp?.width||innerWidth)||
+    y0-115<Math.max(top,byId('top').getBoundingClientRect().bottom)||y0+115>top+(vp?.height||innerHeight))return;
  const burst=document.createElement('div');burst.className='ticket-burst';burst.ariaHidden='true';
  burst.style.left=box.left+box.width/2+'px';burst.style.top=box.top+box.height/2+'px';
  document.body.append(burst);
@@ -8104,7 +8128,8 @@ const caseLab=(()=>{
 
   const focus=query(target,root);
   focus?.focus({preventScroll:true});
-  if(focus&&(focus.getBoundingClientRect().bottom>innerHeight||focus.getBoundingClientRect().top<0))focus.scrollIntoView({block:'center',behavior:'instant'});
+  if(focus&&['train','new','review','branch','next','pick'].includes(key)&&!inFrame(focus))
+   focus.scrollIntoView({block:'nearest',behavior:'instant'});
   if(key==='side'){
    const bike=query('.case-bike');
    if(bike)move(bike,[{transform:'translateX(-38px)'},{transform:'translateX(0)'}],440);
@@ -8132,14 +8157,37 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#cases'){homePanel
 
 
 let homePanel=location.hash==='#cases'?'cases':'map';
-const homeSections={map:'.line-map',cases:'#cases',visual:'#visual-room',mini:'#pairs',atlas:'.studio'};
+const homeSections={map:'.line-map',cases:'#cases',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
+let openedStory=false;
+function drawHomeStory(focus=''){
+ const host=query('#home-story');
+ const api=editions[language];
+ if(!openedStory){chapterNo=api.pickStory();openedStory=true}
+ host.innerHTML=api.storyPage();
+ if(focus==='chapter')query('[data-chapter][aria-pressed=true]',host)?.focus({preventScroll:true});
+ if(focus==='reply'){
+  const next=query('#speaker',host)||query('.exchange section',host);
+  next.tabIndex=-1;
+  next.focus({preventScroll:true});
+  if(!inFrame(next))next.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ if(!restoring)api.save();
+}
 function setHomePanel(key){
- const viewportEnd=scrollY+innerHeight;
+ // Reserve the viewport before removing anything. A layout read after hiding
+ // the old panel can already have clamped the scroll position to the new end.
+ const menu=query('.quick-trips').getBoundingClientRect();
+ const required=innerHeight-main.getBoundingClientRect().top+Math.min(0,menu.top);
+ main.style.setProperty('--panel-min',Math.ceil(Math.max(0,required))+'px');
  homePanel=key;
  const lab=query('#cases');
  if(key==='cases'){
   if(!lab.firstChild)lab.innerHTML=caseLab.body();
  }else lab.replaceChildren();
+ const story=query('#home-story');
+ if(key==='story'){
+  if(!story.firstChild)drawHomeStory();
+ }else story.replaceChildren();
  if(key==='cases'||location.hash==='#cases')try{history.replaceState(null,'',key==='cases'?'#cases':location.href.split('#')[0])}catch{}
  for(const [name,sel] of Object.entries(homeSections)){
   const panel=query(sel);
@@ -8150,9 +8198,6 @@ function setHomePanel(key){
   b.setAttribute('aria-controls',panel.id);
   b.setAttribute('aria-pressed',String(key===name));
  }
- // Keep the visible menu in place when a short activity replaces a taller one.
- const y=query('.quick-trips').offsetTop;
- main.style.setProperty('--panel-min',Math.max(0,Math.min(viewportEnd,y+innerHeight)-main.offsetTop)+'px');
 }
 function showCaseLink(){
  if(homePanel==='cases'&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
@@ -8162,19 +8207,25 @@ function homeNav(){
  const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
  return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
  <button data-panel="map">${mapIcon}${voice('Map','نقشه')}</button>
- <button data-panel="visual" data-visual="open">${galleryIcon()}${voice('Pictures','تصویرها')}</button>
+ <button data-panel="visual">${galleryIcon()}${voice('Pictures','تصویرها')}</button>
  <button data-panel="cases"><svg class="trip-art" width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><g stroke="#2b2845" stroke-width="2"><rect x="2" y="4" width="23" height="26" rx="5" fill="#ff976b"/><rect x="17" y="12" width="23" height="25" rx="5" fill="#83c5ff"/></g><path d="M6 23l5-13 5 13m-8-4h6m10 0v12h3a6 6 0 0 0 0-12z" stroke="#262236" stroke-width="2.6" fill="none"/></svg>${voice('Cases','حالت‌ها')}</button>
- <button data-panel="mini" data-pair="open">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
- <button data-panel="atlas" data-jump>${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
- <button class="story-link" data-story="open">${tripIcon(1)}${voice('Story','داستان')}</button></div><section hidden id="cases" aria-labelledby="cx-title"></section>`;
+ <button data-panel="mini">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
+ <button data-panel="atlas">${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
+ <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button></div><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
 }
 main.addEventListener('click',e=>{
+ if(e.target.closest('#home-story [data-nav="home"]')){
+  e.stopImmediatePropagation();
+  setHomePanel('map');
+  query('[data-panel="map"]').focus({preventScroll:true});
+  if(!inFrame(query('.quick-trips')))query('.quick-trips').scrollIntoView({block:'start',behavior:'instant'});
+  return;
+ }
  const b=e.target.closest('.quick-trips [data-panel]');
  if(!b)return;
  e.stopImmediatePropagation();
+ if(homePanel===b.dataset.panel)return;
  setHomePanel(b.dataset.panel);
- const panel=query(homeSections[homePanel]);
- move(panel,[{opacity:.72},{opacity:1}],130);
 },true);
 const quickMemory=new Map();
 function quickChecks(id){
@@ -8332,8 +8383,42 @@ function revive(m){
 }
 let lastEdit=null;
 main.addEventListener('focusin',e=>{lastEdit=e.target.matches('input[type=text],input[type=search],input:not([type]),textarea')?e.target:null});
+// The complete illustration must fit in the visible area below the sticky toolbar.
+function inFrame(node,space=0){
+ if(!node?.isConnected||document.hidden)return false;
+ const box=node.getBoundingClientRect(),vp=window.visualViewport;
+ const left=vp?.offsetLeft||0,top=vp?.offsetTop||0;
+ const edge=byId('top');
+ const start=edge.contains(node)?top:Math.max(top,edge.getBoundingClientRect().bottom);
+ return box.width>0&&box.height>0&&box.top>=start+space-1&&box.left>=left+space-1&&
+  box.bottom<=top+(vp?.height||innerHeight)-space+1&&box.right<=left+(vp?.width||innerWidth)-space+1;
+}
+function motionArea(node){
+ return node?.closest?.('.panorama,.cx-image,.vis-canvas,.fritz,.stop-grid,.live-map,#sound-wave,.tongue')||node;
+}
+function checkMotion(){
+ for(const a of document.getAnimations?.()||[]){
+  if(a.transitionProperty||a.playState!=='running')continue;
+  const el=a.effect?.target;
+  if(!el||!inFrame(motionArea(el))){
+   a.cancel();
+   el?.closest?.('.shuttle,.ticket-burst')?.remove();
+  }
+ }
+}
+let motionCheck=0;
+function queueMotionCheck(){
+ if(!motionCheck)motionCheck=requestAnimationFrame(()=>{motionCheck=0;checkMotion()});
+}
+document.addEventListener('animationstart',e=>{
+ if(!inFrame(motionArea(e.target)))e.target.getAnimations().filter(a=>a.animationName===e.animationName).forEach(a=>a.cancel());
+});
+document.addEventListener('scroll',queueMotionCheck,{capture:true,passive:true});
+window.addEventListener('resize',queueMotionCheck);
+window.visualViewport?.addEventListener('resize',queueMotionCheck);
+window.visualViewport?.addEventListener('scroll',queueMotionCheck);
 function move(node,frames,ms=260){
- if(!node?.animate||reduced.matches||restoring)return;
+ if(!node?.animate||reduced.matches||restoring||!inFrame(motionArea(node),node.closest('#top')?0:8))return;
  return node.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 function changeLanguage(lang,keyboard=false){
@@ -8386,7 +8471,7 @@ main.addEventListener('click',e=>{
 },true);
 function runShuttle(){
  const grid=query('.stop-grid'),start=query('[data-stop="'+previousStop+'"] span'),end=query('[data-stop][aria-pressed=true] span');
- if(!grid||!start||!end||start===end||!grid.animate)return;
+ if(!grid||!start||!end||start===end||!grid.animate||!inFrame(grid,10))return;
  grid.querySelector('.shuttle')?.remove();
  const box=grid.getBoundingClientRect();
  const point=node=>{const r=node.getBoundingClientRect();return [r.left-box.left+r.width/2-19,r.top-box.top+r.height/2-17]};
