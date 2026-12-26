@@ -2952,6 +2952,36 @@ html[lang=fa] #exams article{direction:rtl}
  #exams .ex-head{margin-bottom:16px}
  #exams .ex-picks{gap:6px}
 }
+#exams .ex-lessons{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:4px 14px}
+#exams .ex-lessons button{display:grid;grid-template-columns:auto 1fr auto;width:100%;text-align:start;gap:14px;align-items:center;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:19px 6px;font-size:1.04rem}
+#exams .ex-lessons button:last-child{border-bottom:0}
+#exams .ex-lessons bdi{background:var(--wash);color:var(--accent);padding:4px 9px;border-radius:8px;font-size:.86rem}
+#exams .ex-lesson{max-width:760px;margin:auto;gap:16px;line-height:1.75}
+#exams .ex-lesson h3{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.3}
+#exams .ex-model,#exams .ex-pair{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+#exams .ex-model{border-inline-start:4px solid var(--sea);padding:16px;background:var(--wash);border-radius:0 12px 12px 0;font-weight:600;white-space:pre-line}
+#exams .ex-pair{border-top:1px solid var(--rule)}
+#exams .ex-pair strong{display:block;text-align:left}
+#exams .ex-pair p{padding:0}
+#exams .ex-source p{unicode-bidi:plaintext}
+#exams .ex-lesson .listen-de{flex:none}
+#exams .ex-options{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#exams .ex-options button{flex:1 1 160px}
+#exams #ex-ask{white-space:pre-line}
+#exams #ex-quiz{border-top:1px solid var(--rule);padding-top:16px;scroll-margin-block:125px}
+#exams #ex-explain:empty{display:none}
+#exams .ex-chart div{display:grid;align-items:center;grid-template-columns:68px 1fr 54px}
+#exams .ex-chart span{display:block;height:14px;border-radius:4px;background:var(--sea)}
+#exams .ex-chart div:first-child span{background:var(--accent)}
+@media(max-width:600px){
+ #exams .ex-tabs.ex-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #exams .ex-lessons button{gap:9px;font-size:.95rem}
+ #exams .ex-head .ex-tabs button{font-size:.82rem;padding-inline:5px}
+ #exams .ex-model{flex-wrap:wrap;font-size:1rem}
+ #exams .ex-lesson{padding:14px}
+}
+
+#exams button[data-ex=try][data-i="1"][aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,#ec8847 20%,var(--surface));border-color:#c06935}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -8646,6 +8676,143 @@ const everyday=(()=>{
  return {body};
 })();
 
+const studyTopics=[
+['A1','At eight or around eight?','ساعت هشت یا حدود هشت؟',
+'Der Film beginnt um acht. Ich bin gegen halb acht da.',
+'Use um for the scheduled start and gegen for an estimate. Halb acht is halfway to eight, so your friend expects you around 7:30.',
+'برای ساعت مشخص فیلم از um و برای زمان تقریبی رسیدن از gegen استفاده کن. در آلمانی halb acht یعنی نیم ساعت مانده به هشت، پس قرار است حدود هفت‌ونیم برسی.',
+'Der Kurs beginnt pünktlich ___ neun Uhr.','um','gegen','Der Bus kommt gegen halb sieben. Wann ungefähr?','6:30','7:30',
+'Pünktlich signals an exact time. For halb, go back thirty minutes from the hour you hear.',
+'سرِ وقت یعنی ساعت مشخص. برای halb از ساعتی که می‌شنوی نیم ساعت کم کن.'],
+['A1','Birthday wishes','تبریک تولد',
+'Alles Gute zum Geburtstag, Aylin! Ich wünsche dir einen schönen Tag.',
+'Zum combines zu and dem. The person receiving the wish is in the dative, here dir. Einen schönen Tag is what you wish for them.',
+'در zum، حرف اضافهٔ zu و حرف تعریف dem به هم چسبیده‌اند. کسی که آرزو را برایش می‌کنی با داتیو می‌آید، اینجا dir. چیزی که آرزو می‌کنی einen schönen Tag است.',
+'Herzlichen Glückwunsch ___ Geburtstag!','zum','zur','Liebe Lea, ich wünsche ___ viel Glück!','dir','dich',
+'Geburtstag is masculine. Zu dem becomes zum. Ask wem? to find the person receiving the wish.',
+'Geburtstag مذکر است، پس zu dem می‌شود zum. برای پیدا کردن گیرندهٔ آرزو بپرس «برای چه کسی؟».'],
+['A2','Decline an invitation','رد کردن دعوت',
+'Danke für die Einladung! Leider muss ich am Samstag arbeiten. Passt dir Sonntag?',
+'Thank the person, give a short reason and offer another day. Leider takes the first position, so muss comes before ich.',
+'اول تشکر کن، بعد دلیل کوتاهی بیاور و روز دیگری پیشنهاد بده. وقتی Leider جای اول را می‌گیرد، فعل صرف‌شدهٔ muss قبل از ich می‌آید.',
+'Leider ___ heute nicht kommen.','kann ich','ich kann','Du willst einen anderen Tag vorschlagen.','Wie wäre es mit Freitag?','Vielen Dank für gestern!',
+'After Leider, put the finite verb second. Wie wäre es mit …? opens a suggestion.',
+'بعد از Leider فعل صرف‌شده را بیاور. برای پیشنهاد دادن می‌توانی بگویی «جمعه چطور است؟».'],
+['B1','A change of subject','عوض کردن موضوع صحبت',
+'Wann ziehst du eigentlich um? – Eigentlich wollte ich im Mai umziehen, aber die Wohnung ist noch nicht frei.',
+'In the question, eigentlich brings up a related thought. At the start of the reply it sets up a contrast between the plan and reality.',
+'در پرسش، eigentlich چیزی شبیه «راستی» است. در جواب، گوینده با همین کلمه از برنامه‌ای حرف می‌زند که طبق انتظار پیش نرفته است.',
+'Wo wohnst du ___ jetzt?','eigentlich','eigentliche','Eigentlich ___ wir früher losfahren, aber der Zug fiel aus.','wollten','wir wollten',
+'The particle has no adjective ending. When Eigentlich opens a statement, the verb still comes second.',
+'اینجا eigentlich صفت نیست و پسوند نمی‌گیرد. وقتی جملهٔ خبری را با آن شروع می‌کنی، فعل همچنان جای دوم است.'],
+
+['A2','Location or destination?','مکان یا مقصد؟',
+'Die Kinder laufen im Park. Jetzt laufen sie in den Garten.',
+'In the first sentence the running happens inside the park. In the second the children enter the garden. With an, auf, hinter, in, neben, über, unter, vor and zwischen, use dative for location and accusative for a new spatial destination.',
+'در جملهٔ اول بچه‌ها داخل پارک می‌دوند. در دومی وارد باغ می‌شوند. با این نُه حرف اضافه، برای محل انجام کار داتیو و برای مقصد تازه آکوزاتیو می‌آید‌ — an، auf، hinter، in، neben، über، unter، vor و zwischen.',
+'Die Tasche steht neben ___ Stuhl.','dem','den','Ich stelle die Tasche neben ___ Stuhl.','den','dem',
+'Steht tells you where the bag is. Stelle tells you where you put it. Movement alone cannot decide the case.',
+'در اولی کیف کنار صندلی است و در دومی آن را آنجا می‌گذاری. صرف حرکت کردن برای انتخاب حالت کافی نیست.'],
+['A2','At the desk or on it?','پشت میز یا روی میز؟',
+'Ich sitze am Schreibtisch. Mein Handy liegt auf dem Schreibtisch.',
+'Am means an dem. It locates you at the desk. Auf dem places the phone on the surface. Both phrases answer wo? and take the dative.',
+'وقتی پشت میز نشسته‌ای از am، یعنی an dem، استفاده کن. برای گوشی که روی سطح میز است auf dem می‌آید. هر دو جواب «کجا؟» هستند و داتیو می‌گیرند.',
+'Ich sitze auf einem Stuhl ___ Schreibtisch.','am','auf dem','Der Kaffee steht oben ___ Tischplatte.','auf der','an der',
+'Choose the relationship first. A place at a desk uses an. An object resting on its top uses auf.',
+'اول رابطهٔ مکانی را مشخص کن. برای نشستن پشت میز an و برای قرار گرفتن چیزی روی سطح آن auf مناسب است.'],
+['A2','Mich or mir?','چه وقت mich و چه وقت mir؟',
+'Ich wasche mich. Danach putze ich mir die Zähne.',
+'In the first sentence you wash yourself. In the second, die Zähne already fills the direct object slot. Mir identifies whose teeth they are.',
+'در جملهٔ اول خودت را می‌شویی و mich مفعول مستقیم است. در دومی die Zähne مفعول مستقیم است و mir نشان می‌دهد دندان‌های چه کسی را مسواک می‌زنی.',
+'Ich wasche ___ die Hände.','mir','mich','Nach dem Sport dusche ich ___.','mich','mir',
+'With die Hände as the object, the person takes dative. In ich dusche mich the person is the direct object.',
+'وقتی دست‌ها مفعول مستقیم‌اند، شخص با داتیو می‌آید. در ich dusche mich خود شخص مفعول مستقیم است.'],
+['B1','Imagine a different situation','تصور یک موقعیت فرضی',
+'Wenn ich mehr Zeit hätte, würde ich öfter kochen.',
+'Hätte makes the condition hypothetical. Wenn sends it to the end of its clause. The whole condition fills the first slot, so the main clause starts with würde.',
+'با hätte می‌گویی که فعلاً وقت کافی نداری. بعد از wenn فعل به آخر بند می‌رود. کل بند شرطی جای اول را گرفته، پس جملهٔ اصلی با würde شروع می‌شود.',
+'Wenn ich näher am Büro ___, würde ich zu Fuß gehen.','wohnen würde','würde wohnen','Wenn ich frei hätte, ___ ich mitkommen.','würde','wäre',
+'Put the infinitive before würde inside the wenn clause. In the main clause würde and the infinitive form a frame.',
+'در بندِ wenn مصدر قبل از würde می‌آید. در جملهٔ اصلی würde جلو و مصدر در انتها قرار می‌گیرد.'],
+
+['A2','Take a message','یادداشت کردن پیام',
+'Ich schreibe die Nummer auf. Kannst du mir den Weg beschreiben?',
+'Aufschreiben means to note something down. In a simple statement the prefix auf moves to the end. Beschreiben means to describe and keeps be- attached.',
+'برای یادداشت کردن از aufschreiben استفاده کن. در جملهٔ خبری ساده، auf جدا می‌شود و به آخر جمله می‌رود. در beschreiben به معنی توصیف کردن، be جدا نمی‌شود.',
+'Schreib bitte die Adresse ___.','auf','be','Sie ___ den Weg zum Eingang.','beschreibt','schreibt be',
+'Remember the complete verb with its meaning. Auf splits off in schreib … auf. Be stays attached in beschreibt.',
+'فعل را با معنی کاملش یاد بگیر. در schreib … auf پیشوند جدا شده، ولی در beschreibt سر جای خودش مانده است.'],
+['A2','A formal request','درخواست رسمی در ایمیل',
+'Sehr geehrte Frau Berger,\nkönnten Sie mir bitte den Kursplan schicken?\n\nMit freundlichen Grüßen\nNina Roth',
+'The greeting ends with a comma. Continue with a lowercase verb on the next line. Formal Sie stays capitalized. Leave the closing without a comma.',
+'بعد از خطاب ویرگول بگذار و در خط بعد فعل را با حرف کوچک شروع کن. ضمیر رسمی Sie همیشه با حرف بزرگ نوشته می‌شود. بعد از عبارت پایانی ویرگول نگذار.',
+'Sehr geehrter Herr Wolf,\n___ Sie mir bitte antworten?','könnten','Könnten','Welche Schlussformel passt zur formellen Anfrage?','Mit freundlichen Grüßen','Bis später, du!',
+'The greeting and opening sentence belong together. Match the formality of the opening all the way to the signature.',
+'خطاب و جملهٔ بعدی به هم پیوسته‌اند. لحن رسمی را تا امضا حفظ کن.'],
+['B1','Apply for a position','درخواست کار',
+'Ich bewerbe mich bei einer Klinik um eine Stelle als Pfleger.',
+'Bei names the employer and takes the dative. Um introduces the position and takes the accusative. Als introduces the role.',
+'برای نام کارفرما از bei با داتیو، برای موقعیت شغلی از um با آکوزاتیو و برای عنوان شغل از als استفاده کن.',
+'Ich bewerbe mich ___ einem Verlag.','bei','um','Sie bewirbt sich um ___ Ausbildungsplatz.','einen','einem',
+'Ask bei wem? for the employer and um was? for the position. Ausbildungsplatz is masculine.',
+'برای کارفرما بپرس bei wem و برای موقعیت شغلی um was. کلمهٔ Ausbildungsplatz مذکر است.'],
+['B1','Ask about the job','پرسش در مصاحبهٔ کاری',
+'Wie lange dauert die Probezeit? → Können Sie mir sagen, wie lange die Probezeit dauert?',
+'In a direct question the verb follows wie lange. Inside a polite indirect question it moves to the end. Keep the question word.',
+'در پرسش مستقیم فعل بعد از wie lange می‌آید. وقتی همان سؤال را در یک درخواست مؤدبانه می‌گنجانی، عبارت پرسشی را نگه دار و فعل را به آخر ببر.',
+'Wissen Sie, wann ___?','die Schicht beginnt','beginnt die Schicht','Können Sie mir sagen, ___ es Gleitzeit gibt?','ob','wenn',
+'Keep wann for a time question. For an embedded yes-or-no question, start with ob. Both put the verb last.',
+'برای پرسش از زمان wann را نگه دار. سؤال بله یا خیر را با ob شروع کن. در هر دو حالت فعل آخر می‌آید.'],
+
+['A2','Describe a scene','توصیف تصویر',
+'Im Vordergrund steht ein Fahrrad. Im Hintergrund warten zwei Leute. Vielleicht gehören sie zu einer Reisegruppe.',
+'Start with something visible, then give its position. Mark a guess with vielleicht. You can describe a scene without knowing who the people are.',
+'از چیزی که می‌بینی شروع کن و جایش را بگو. اگر دربارهٔ آدم‌ها حدس می‌زنی، با vielleicht روشن کن که مطمئن نیستی.',
+'Im Hintergrund ___ zwei Kinder.','spielen','spielt','Welche Aussage ist ausdrücklich eine Vermutung?','Vielleicht warten sie auf den Bus.','Sie stehen an der Haltestelle.',
+'The verb agrees with zwei Kinder even when the subject comes later. Vielleicht signals uncertainty.',
+'حتی اگر فاعل بعد از فعل بیاید، فعل با zwei Kinder جمع بسته می‌شود. شاید یا همان vielleicht نشانهٔ حدس است.'],
+['B1','Support an opinion','دلیل آوردن برای یک نظر',
+'Ich finde Abendkurse sinnvoll, weil viele tagsüber arbeiten. Mein Bruder kann zum Beispiel erst nach sechs zum Unterricht kommen.',
+'State your view, explain why and give a concrete case. The reason is a general claim. The example shows how it affects one person.',
+'نظرت را بگو، دلیل بیاور و یک مثال مشخص بزن. دلیل دربارهٔ یک گروه است و مثال نشان می‌دهد این موضوع برای یک نفر چه معنایی دارد.',
+'Ich bevorzuge kleine Gruppen, weil jeder mehr ___.','sprechen kann','kann sprechen','Welcher Satz liefert ein konkretes Beispiel?','Gestern habe ich fünf Minuten frei gesprochen.','Kleine Gruppen sind einfach besser.',
+'In a weil clause the finite modal comes last. An example adds a specific event instead of repeating your preference.',
+'در بندِ weil فعل وجهی صرف‌شده آخر می‌آید. برای مثال، اتفاق مشخصی را تعریف کن تا حرفت را تکرار نکرده باشی.'],
+['B2','Explain a trend','توضیح روند نمودار',
+'Der Anteil der Radfahrer stieg von 20 auf 30 Prozent. Das entspricht einem Anstieg um zehn Prozentpunkte.',
+'Von gives the start, auf the new value and um the difference. The share rose by ten percentage points. Relative to the starting value, that is a 50% increase.',
+'بعد از von مقدار اولیه، بعد از auf مقدار نهایی و بعد از um میزان تغییر می‌آید. فاصلهٔ ۲۰ تا ۳۰ ده واحد درصد است. نسبت به مقدار اولیه، رشد ۵۰ درصدی داشته‌ایم.',
+'Der Anteil sank von 60 Prozent ___ 45 Prozent.','auf','um','Von 60 auf 45 Prozent. Wie groß ist der Rückgang in Prozentpunkten?','15 Prozentpunkte','25 Prozentpunkte',
+'Subtract the two percentages to get percentage points. Dividing the drop by the original 60 gives the relative decrease of 25%.',
+'برای واحد درصد دو عدد را از هم کم کن. اگر افت ۱۵ واحدی را بر ۶۰ تقسیم کنی، کاهش نسبی ۲۵ درصد می‌شود.'],
+['B2','Report a claim','نقل غیرمستقیم یک گفته',
+'Die Sprecherin sagt: „Wir haben genug Platz.“ → Die Sprecherin sagt, das Team habe genug Platz.',
+'In formal reports, Konjunktiv I marks someone else’s statement. Here das Team replaces wir, so haben becomes singular habe. The form does not tell us whether the claim is true.',
+'در گزارش رسمی، وجه التزامی اول نشان می‌دهد که گفته را از کسی نقل می‌کنی. اینجا به جای wir از das Team استفاده شده، پس فعل مفرد habe می‌آید. این ساختار دربارهٔ درستی حرف قضاوت نمی‌کند.',
+'Konjunktiv I: Der Leiter erklärt, die Tür ___ offen.','sei','wäre','Konjunktiv I: Er sagt, die Firma ___ einen Plan.','habe','hätte',
+'For third-person singular, sein becomes sei and haben becomes habe. Wäre and hätte belong to Konjunktiv II.',
+'در سوم‌شخص مفرد، شکل اول التزامیِ sein و haben به‌ترتیب sei و habe است. شکل‌های wäre و hätte به وجه التزامی دوم تعلق دارند.']
+];
+
+const studyPhrases=[
+['Ich komme gegen fünf Uhr zurück.','I’ll be back around five.','حدود ساعت پنج برمی‌گردم.','Sie arbeiten rund um die Uhr.','They work around the clock.','شبانه‌روز کار می‌کنند.'],
+['Alles Liebe zum Geburtstag!','Sending you lots of love on your birthday.','تولدت مبارک، با کلی عشق!','Herzlichen Glückwunsch zum Geburtstag!','Wishing you a very happy birthday!','تولدت را از صمیم قلب تبریک می‌گویم!'],
+['Ich habe schon einen Termin.','I already have an appointment.','از قبل قرار دارم.','Vielleicht das nächste Mal.','Maybe next time.','شاید دفعهٔ بعد.'],
+['Ist das eigentlich nötig?','Is that really necessary?','واقعاً لازم است؟','Er ist eigentlich ganz nett.','He’s actually quite nice.','اتفاقاً آدم خیلی خوبی است.'],
+['Ich bin in der Schule.','I’m at school.','مدرسه‌ام.','Ich gehe in die Schule.','I’m going to school.','دارم به مدرسه می‌روم.'],
+['Ich hänge das Bild an die Wand.','I’m hanging the picture on the wall.','دارم تابلو را به دیوار می‌زنم.','Er hängt den Kalender an die Tür.','He’s hanging the calendar on the door.','تقویم را به در آویزان می‌کند.'],
+['sich die Haare kämmen','to comb one’s hair','موهای خود را شانه زدن','sich etwas merken','to keep something in mind','چیزی را به خاطر سپردن'],
+['ich hätte','I would have','می‌داشتم','ich würde gehen','I would go','می‌رفتم'],
+['Kannst du bitte meine Telefonnummer aufschreiben?','Could you write down my phone number?','می‌شود شماره‌ام را یادداشت کنی؟','Sie hat den Vorfall detailliert beschrieben.','She described the incident in detail.','اتفاق را با جزئیات شرح داد.'],
+['Sehr geehrte Frau …,','Dear Ms …,','خانم … گرامی،','Sehr geehrte Damen und Herren,','Dear Sir or Madam,','خانم‌ها و آقایان گرامی،'],
+['die Bewerbung','the application','درخواست کار','das Jobangebot','the job offer','پیشنهاد کار'],
+['Wie lange dauert die Probezeit?','How long is the probationary period?','دورهٔ آزمایشی چقدر طول می‌کشد؟','Wie ist die Arbeitszeit geregelt?','How are working hours organized?','ساعت کاری به چه صورت است؟'],
+['Was sehen Sie?','What do you see?','چه می‌بینید؟','Was machen diese Personen?','What are these people doing?','این افراد چه کار می‌کنند؟'],
+['Meines Erachtens …','In my view …','به نظر من …','Dies zeigt sich insbesondere am Beispiel von …','This is particularly clear in the example of …','این موضوع به‌ویژه در مثالِ … روشن می‌شود.'],
+['Das Schaubild zeigt …','The chart shows …','نمودار نشان می‌دهد …','Aus der Tabelle geht hervor, dass …','The table shows that …','از جدول می‌توان دریافت که …'],
+['Er sagt, er habe keine Zeit.','He says he has no time.','می‌گوید وقت ندارد.','Sie meint, sie wolle morgen kommen.','She says she wants to come tomorrow.','می‌گوید می‌خواهد فردا بیاید.']
+];
+
 const examNotes=[];
 const exams=(()=>{
  const sets=[
@@ -8689,16 +8856,68 @@ const exams=(()=>{
  const saved=sets.map((_,i)=>{const s=previous?.[i];return Array.isArray(s?.a)&&Array.isArray(s?.draft)?s:{a:[],draft:['',''],checked:false}});
  const store=()=>put(key,saved);
  let level=Number(get(key+'-last',0));if(!sets[level])level=0;
- let mode=false,tab='text',tag='',term='',page=0;
+ let mode=location.hash==='#study'?'study':false,tab='text',tag='',term='',page=0;
  const marks=get(key+'-stars',{}),limit=12;
  const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f\u064b-\u065f\u200c]/g,'').replace(/ك/g,'ک').replace(/[ىي]/g,'ی').replace(/ß/g,'ss');
- const rows=examNotes.map(([file,tags,text,batch,title,mid],i)=>{
+ const rows=examNotes.map(([file,tags,text,batch,title,mid,pick],i)=>{
   let hash=0;for(const c of text)hash=(Math.imul(31,hash)+c.charCodeAt(0))>>>0;
-  return {file,tags,text,batch,title:title==='-'?'':title,ref:!!title,id:batch+'-'+(mid||hash),i,search:normalize([title,text,...tags].join(' '))}
+  return {file,tags,text,batch,pick,title:title==='-'?'':title,ref:!!title,id:batch+'-'+(mid||hash),i,search:normalize([title,text,...tags].join(' '))}
  });
  const topics=[...new Set(rows.flatMap(r=>r.tags))].sort();
  const btn=(k,i,label,on,extra='')=>`<button type="button" data-ex="${k}" data-i="${i}" ${on==null?'':'aria-pressed="'+on+'"'} ${extra}>${label}</button>`;
  const star=r=>marks[r.id]?t('★ Saved','★ ذخیره شد'):t('☆ Save','☆ ذخیره');
+ const groupNames=()=>[t('Everyday German','روزمره'),t('Grammar','دستور زبان'),t('Work & email','کار و ایمیل'),t('Exam skills','مهارت‌های آزمون')];
+ const related=[4,0,1,6,5,5,1,2,4,0,6,6,1,2,7,3];
+ const examPick=[9,2,13,15,0,4,11,14];
+ const progress=get(key+'-study',{});
+ let group=0,lesson=-1,step=0,attempt=-1;
+ const done=i=>progress[i]===3;
+ function learnView(){
+ const labels=groupNames();
+ if(lesson<0){
+ const items=studyTopics.map((s,i)=>Math.floor(i/4)===group?btn('lesson',i,`<bdi>${s[0]}</bdi><span>${t(s[1],s[2])}</span><small>${done(i)?t('✓ Done','✓ انجام شد'):progress[i]?t('Resume','ادامه'):language==='fa'?'←':'→'}</small>`):'').join('');
+ return `<div class="ex-line"><div class="ex-tabs ex-groups">${labels.map((v,i)=>btn('group',i,v,i===group)).join('')}</div><small>${studyTopics.filter((_,i)=>done(i)).length} / 16 ${t('completed','تکمیل شده')}</small></div><div class="ex-lessons">${items}</div>`;
+ }
+ const s=studyTopics[lesson],source=rows.find(x=>x.pick===lesson),topic=related[lesson];
+ const question=6+step*3,correct=attempt===0;
+ const options=((lesson+step+Math.floor(lesson/3))%2?[1,0]:[0,1]).map(n=>btn('try',n,(attempt===n?(correct?'✓ ':'× ' ):'')+s[question+1+n],attempt===n,correct?'disabled':'')).join('');
+ const sourceView=source?`<details class="ex-source"><summary>${t('Original note · unverified','یادداشت اصلی · بررسی‌نشده')}</summary><div class="ex-line">${btn('star',source.i,star(source),!!marks[source.id])}<small dir="ltr">${safe(source.file)}</small></div><p dir="auto">${safe(source.text)}</p></details>`:'';
+ const phrases=studyPhrases[lesson];
+ const credit=[6,8,11,13,14].includes(lesson)?t('TestDaF study notes','یادداشت‌های تمرین تست‌داف'):'Deutsch mit Mahroo';
+ const pocket=`<details class="ex-pocket"><summary>${t('Useful phrases','عبارت‌های کاربردی')}</summary>${[0,3].map(j=>`<div class="ex-pair"><div><strong dir="ltr" lang="de">${phrases[j]}</strong><p>${t(phrases[j+1],phrases[j+2])}</p></div>${listenButton(phrases[j])}</div>`).join('')}<small>${t('Adapted from','برگرفته از')} <bdi>${credit}</bdi></small></details>`;
+ const visual=lesson===14?`<div class="ex-chart" lang="de" dir="ltr"><div>Vorher <span style="width:20%"></span>20 %</div><div>Heute <span style="width:30%"></span>30 %</div></div>`:'';
+ return `<div class="ex-line">${btn('back',group,labels[group])}<small>${s[0]} · ${t('Question','سؤال')} ${step+1} / 2</small></div>
+ <article class="ex-lesson"><h3 id="ex-lesson-title" tabindex="-1">${t(s[1],s[2])}</h3>
+ <div class="ex-model" dir="ltr" lang="de"><p>${s[3]}</p>${listenButton(s[3])}</div>${visual}
+ <p>${t(s[4],s[5])}</p>${pocket}
+ <div id="ex-quiz" dir="ltr" lang="de" tabindex="-1"><strong id="ex-ask">${s[question]}</strong>
+ <div class="ex-options" role="group" aria-labelledby="ex-ask">${options}</div></div>
+ <div id="ex-explain" role="status" tabindex="-1">${attempt<0?'':`<b>${correct?t('✓ Correct','✓ درست است'):t('Try again','دوباره امتحان کن')}</b><p>${t(s[12],s[13])}</p>`}</div>
+ ${correct?`<div class="ex-line">${step?btn('back',group,t('All topics','همهٔ موضوع‌ها'))+btn('apply',topic,t('Practice','تمرین')+' · <bdi>'+sets[topic][0]+'</bdi>'):btn('continue',1,t('Next question','سؤال بعدی'))}</div>`:''}
+ ${sourceView}</article>`
+ }
+ function studyClick(k,i){
+ if(!['study','group','lesson','try','continue','back','apply'].includes(k))return false;
+ mode='study';
+ if(k==='study'){lesson=-1}
+ if(k==='group'||k==='back'){group=i;lesson=-1}
+ if(k==='lesson'){lesson=i;group=Math.floor(i/4);step=progress[i]===1?1:0;attempt=-1}
+ if(k==='try'){
+ attempt=i;
+ if(i===0){progress[lesson]=(progress[lesson]||0)|(1<<step);put(key+'-study',progress)}
+ }
+ if(k==='continue'){step=1;attempt=-1}
+ if(k==='apply'){level=i;mode=false;put(key+'-last',level)}
+ const host=query('#exams'),old=lesson,opened=host.querySelector('.ex-pocket')?.open;
+ host.innerHTML=body();if(opened&&k==='try')host.querySelector('.ex-pocket').open=true;
+ const el=query(k==='apply'?'[data-ex=topic][aria-pressed=true]':k==='try'?(i===0?'#ex-explain':'[data-ex=try][data-i="1"]'):k==='continue'?'#ex-quiz':old<0?'[data-ex=group][aria-pressed=true]':'#ex-lesson-title',host);
+ el?.focus({preventScroll:true});
+ if(k==='try')query('#ex-explain',host)?.scrollIntoView({block:'nearest',behavior:'instant'});
+ else if(k==='continue')el?.scrollIntoView({block:'nearest',behavior:'instant'});
+ else if(k!=='group')host.scrollIntoView({block:'start',behavior:'instant'});
+ return true;
+ }
+
  function results(){
  const words=normalize(term.trim()).split(/\s+/);
  const list=rows.filter(r=>(tab==='saved'?marks[r.id]:r.ref===(tab==='files'))&&(!tag||r.tags.includes(tag))&&words.every(w=>r.search.includes(w)));
@@ -8722,8 +8941,10 @@ const exams=(()=>{
  <div id="ex-posts" tabindex="-1">${results()}</div>`
  }
  function body(){
+ try{history.replaceState(null,'',mode==='study'?'#study':'#exams')}catch{}
  const s=sets[level],r=saved[level],score=Number(r.a[0]===0)+Number(r.a[1]===0);
- const title=`<div class="ex-line ex-head"><h2 id="ex-title">${t('Exam practice','تمرین آزمون')}</h2>${rows.length?`<div class="ex-tabs">${btn('practice',0,t('Practice','تمرین'),!mode)}${btn('notes',0,t('My materials','منابع من'),mode)}</div>`:''}</div>`;
+ const title=`<div class="ex-line ex-head"><h2 id="ex-title">${t('Exam practice','تمرین آزمون')}</h2><div class="ex-tabs">${btn('practice',0,t('Practice','تمرین'),!mode)}${btn('study',0,t('Study picks','منتخب‌ها'),mode==='study')}${rows.length?btn('notes',0,t('My materials','منابع من'),mode===true):''}</div></div>`;
+ if(mode==='study')return title+learnView();
  if(mode)return title+library();
  const topic=i=>sets[i][0].split(' · ')[1];
  const menu=`<div class="ex-level" dir="ltr">${['A1','A2','B1','B2'].map((l,i)=>btn('level',i,l,level%4===i)).join('')}</div>
@@ -8741,7 +8962,7 @@ const exams=(()=>{
  }
  return '<article>'+text+'</article>'
  }
- return title+menu+`<div class="ex-grid">${card(1,0)}${card(7,1)}</div><div class="ex-line ex-check"><span tabindex="-1" role="status" id="ex-status">${r.checked?`<bdi>${score} / 2</bdi> · Lesen &amp; Hören`:t('Reading & listening','خواندن و شنیدن')}</span>${r.checked?btn('retry',0,t('Try again','تلاش دوباره')):btn('grade',0,t('Check answers','بررسی پاسخ‌ها'))}</div><div class="ex-grid">${card(13,2)}${card(15,3)}</div>`;
+ return title+menu+`<div class="ex-grid">${card(1,0)}${card(7,1)}</div><div class="ex-line ex-check"><span tabindex="-1" role="status" id="ex-status">${r.checked?`<bdi>${score} / 2</bdi> · Lesen &amp; Hören`:t('Reading & listening','خواندن و شنیدن')}</span>${r.checked?btn('retry',0,t('Try again','تلاش دوباره')):btn('grade',0,t('Check answers','بررسی پاسخ‌ها'))}</div><div class="ex-grid">${card(13,2)}${card(15,3)}</div><div class="ex-line"><small>${t('Related lesson','درس مرتبط')}</small>${btn('lesson',examPick[level],t(...studyTopics[examPick[level]].slice(1,3)))}</div>`;
  }
  main.addEventListener('input',e=>{
  const b=e.target;
@@ -8751,13 +8972,14 @@ const exams=(()=>{
  main.addEventListener('click',e=>{
  const b=e.target.closest('[data-ex]');if(!b)return;
  const i=+b.dataset.i,k=b.dataset.ex,r=saved[level];
+ if(studyClick(k,i))return;
  if(k==='level')level=i;
  if(k==='topic')level=i;
  if(k==='level'||k==='topic')put(key+'-last',level);
  if(k==='notes'||k==='practice')mode=k==='notes';
  if(k==='star'){
  const row=rows[i];marks[row.id]=!marks[row.id];put(key+'-stars',marks);
- if(tab!=='saved'){b.textContent=star(row);b.setAttribute('aria-pressed',String(marks[row.id]));return}
+ if(mode==='study'||tab!=='saved'){b.textContent=star(row);b.setAttribute('aria-pressed',String(marks[row.id]));return}
  }
  if(['text','files','saved'].includes(k)){tab=k;page=0}
  if(k==='clear'){term=tag='';page=0}
@@ -8779,10 +9001,10 @@ const exams=(()=>{
  if(k==='page'||k==='retry'||k==='star')el?.scrollIntoView({block:'start',behavior:'instant'});
  if(k==='grade')query('#exams .ex-why')?.scrollIntoView({block:'nearest',behavior:'instant'});
  });
- return {body};
+ return {body,studying:()=>mode==='study'};
 })();
 
-let homePanel=location.hash==='#exams'?'exams':location.hash==='#everyday'?'everyday':location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
+let homePanel=['#study','#exams'].includes(location.hash)?'exams':location.hash==='#everyday'?'everyday':location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
 const homeSections={map:'.line-map',exams:'#exams',everyday:'#everyday',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
 let openedStory=false;
 function drawHomeStory(focus=''){
@@ -8821,7 +9043,7 @@ function setHomePanel(key){
   if(!clock.firstChild)clock.innerHTML=timeLab.body();
  }else clock.replaceChildren();
  const link=['cases','time','everyday','exams'].includes(key);
- if(link||['#cases','#time','#everyday','#exams'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
+ if(link||['#cases','#time','#everyday','#exams','#study'].includes(location.hash))try{history.replaceState(null,'',link?(key==='exams'&&exams.studying()?'#study':'#'+key):location.href.split('#')[0])}catch{}
  for(const [name,sel] of Object.entries(homeSections)){
   const panel=query(sel);
   if(!panel)continue;
@@ -8835,7 +9057,7 @@ function setHomePanel(key){
 function showCaseLink(){
  if(['cases','time','everyday','exams'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
 }
-if(['#cases','#time','#everyday','#exams'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
+if(['#cases','#time','#everyday','#exams','#study'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
 function homeNav(){
  const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
  return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
