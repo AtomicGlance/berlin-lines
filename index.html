@@ -2974,7 +2974,7 @@ html[lang=fa] #exams article{direction:rtl}
 #exams .ex-chart span{display:block;height:14px;border-radius:4px;background:var(--sea)}
 #exams .ex-chart div:first-child span{background:var(--accent)}
 @media(max-width:600px){
- #exams .ex-tabs.ex-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #exams .ex-tabs.ex-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
  #exams .ex-lessons button{gap:9px;font-size:.95rem}
  #exams .ex-head .ex-tabs button{font-size:.82rem;padding-inline:5px}
  #exams .ex-model{flex-wrap:wrap;font-size:1rem}
@@ -8793,6 +8793,22 @@ const studyTopics=[
 'For third-person singular, sein becomes sei and haben becomes habe. Wäre and hätte belong to Konjunktiv II.',
 'در سوم‌شخص مفرد، شکل اول التزامیِ sein و haben به‌ترتیب sei و habe است. شکل‌های wäre و hätte به وجه التزامی دوم تعلق دارند.']
 ];
+studyTopics.push(
+["A1", "Fill in a form", "پر کردن فرم", "Ich bin am 3. Mai 2001 in Bonn geboren.", "Look at the last part of the word. Datum asks when, Ort asks where. Write the city where you were born even if you live elsewhere now.", "به بخش آخر واژه دقت کن. Datum تاریخ می‌خواهد و Ort مکان. محل تولدت را بنویس، حتی اگر حالا در شهر دیگری زندگی می‌کنی.", "Geburtsort", "Bonn", "03.05.2001", "Geburtsdatum", "03.05.2001", "Bonn", "Am introduces the date here. In introduces the city.", "اینجا بعد از am تاریخ و بعد از in نام شهر آمده است."],
+["A1", "Find things in the kitchen", "وسایل آشپزخانه", "Wo ist die Milch? – Sie ist im Kühlschrank.", "When you answer, replace die Milch with sie. A thing can take er, sie or es depending on the noun’s grammatical gender.", "در جواب به جای die Milch از sie استفاده کن. برای اشیا هم بسته به جنس دستوری اسم از er یا sie یا es استفاده می‌کنیم.", "Wo ist der Topf? – ___ steht auf dem Herd.", "Er", "Sie", "Wo ist das Brot? – ___ liegt auf dem Tisch.", "Es", "Er", "Match the pronoun to the item you are looking for. Der Topf becomes er and das Brot becomes es.", "ضمیر را با چیزی که دنبالش می‌گردی هماهنگ کن. برای der Topf از er و برای das Brot از es استفاده کن."],
+["A1", "Say what hurts", "گفتن اینکه کجایت درد می‌کند", "Ich habe Halsschmerzen. Mein Kopf tut auch weh.", "You can name a symptom after haben. With wehtun, the body part becomes the subject. One head takes tut and two feet take tun.", "بعد از haben می‌توانی نام درد را بگویی. با wehtun عضو بدن فاعل است. برای یک عضو tut و برای چند عضو tun می‌آید.", "Ich ___ Kopfschmerzen.", "habe", "bin", "Meine Füße ___ weh.", "tun", "tut", "The ending of tun follows the subject. Meine Füße is plural.", "فعل با فاعل هماهنگ می‌شود. چون Meine Füße جمع است، tun می‌آید."],
+["A1", "Ask for directions", "آدرس پرسیدن", "Wie komme ich zum Bahnhof? – Nehmen Sie die U-Bahn bis zum Hauptplatz.", "Wie asks for a route. In a polite instruction, put the verb before Sie. Bis zum names the stop where you get off.", "با Wie مسیر را می‌پرسی. در راهنمایی مؤدبانه اول فعل را بگو و بعد Sie را بیاور. بعد از bis zum نام ایستگاهی را می‌شنوی که باید پیاده شوی.", "___ komme ich zum Museum? – Mit der U-Bahn.", "Wie", "Wann", "Welche Form ist höflich und formell?", "Nehmen Sie den Bus.", "Nimm den Bus.", "Wann asks about time. Nimm is for someone you address as du.", "با Wann زمان را می‌پرسی. Nimm برای کسی است که او را با du خطاب می‌کنی."],
+["A2", "Travel to Switzerland", "سفر به سوئیس", "Wir fahren nach Italien und dann in die Schweiz. Jetzt sind wir in der Schweiz.", "Most country names appear without an article and take nach for a destination. Die Schweiz keeps its article. Use in with accusative to go there and dative to say where you are.", "بیشتر نام‌های کشورها بدون حرف تعریف می‌آیند و برای مقصد nach می‌گیرند. سوئیس حرف تعریف دارد. با in برای مقصد آکوزاتیو و برای محل حضور داتیو به کار ببر.", "Morgen fliegen wir ___ Schweiz.", "in die", "nach die", "Wir wohnen seit Mai ___ Schweiz.", "in der", "in die", "Ask wohin for the flight and wo for the place you live.", "برای پرواز بپرس «به کجا؟» و برای محل زندگی «کجا؟»."],
+["B1", "Read a rental ad", "خواندن آگهی اجاره", "Die Kaltmiete beträgt 700 Euro. Dazu kommen 150 Euro Nebenkosten inklusive Heizung.", "Kaltmiete is the base rent. Add the listed costs to get the monthly total in this example. Check separately what the ad says about electricity.", "Kaltmiete اجارهٔ پایه است. در این مثال هزینه‌های جانبی شامل گرمایش را به آن اضافه کن. برای برق جداگانه ببین آگهی چه می‌گوید.", "Wie hoch ist hier die Warmmiete?", "850 Euro", "700 Euro", "Sind die Stromkosten im Text ausdrücklich genannt?", "Nein", "Ja", "Inklusive Heizung explicitly includes heating. It says nothing about electricity.", "عبارت inklusive Heizung فقط گرمایش را مشخص می‌کند. دربارهٔ برق چیزی نگفته است."],
+["B1", "Cancel a booking", "لغو رزرو", "Ich habe das Zimmer storniert und die Rezeption informiert.", "Verbs ending in the suffix -ieren form the past participle with -t and no ge-. The auxiliary carries the tense and person in the perfect.", "فعل‌هایی با پسوند ‎-ieren در قسمت سوم فعل ‎-t می‌گیرند و ge نمی‌گیرند. در زمان کامل، فعل کمکی صرف می‌شود.", "Wir haben die Reise ___.", "storniert", "gestorniert", "Sie hat gestern einen Tisch ___.", "reserviert", "gereserviert", "Remove -en and add -t to the stem. The same pattern works for informieren.", "از آخر مصدر en را بردار و به بن فعل t اضافه کن. informieren هم همین الگو را دارد."],
+["B1", "Cover for a colleague", "کمک به همکار", "Ich halte dir den Rücken frei und übernehme die Anrufe. Dann kannst du in Ruhe schreiben.", "The speaker takes over a task so a colleague can concentrate. The person gets the dative. In the main clause, frei separates from halten.", "گوینده بخشی از کار همکارش را به عهده می‌گیرد تا او بتواند تمرکز کند. شخص با داتیو می‌آید و در جملهٔ اصلی frei از فعل جدا می‌شود.", "Kannst du ___ den Rücken freihalten?", "mir", "mich", "Was bietet die Kollegin an?", "Sie übernimmt Aufgaben.", "Sie lehnt jede Hilfe ab.", "Den Rücken is already accusative. The person who benefits is mir or dir.", "عبارت den Rücken خودش آکوزاتیو است. کسی که از کمک بهره می‌برد با mir یا dir می‌آید."],
+["B1", "Although or nevertheless?", "با اینکه یا با این حال؟", "Obwohl es regnet, gehen wir raus. Es regnet. Trotzdem gehen wir raus.", "Obwohl opens a subordinate clause with its verb at the end. Trotzdem starts a main clause here, so the verb follows immediately.", "بعد از obwohl فعل به انتهای بند وابسته می‌رود. در مثال دوم trotzdem اول جملهٔ اصلی است، پس فعل بلافاصله بعدش می‌آید.", "___ ich müde bin, lese ich weiter.", "Obwohl", "Trotzdem", "Ich bin müde. Trotzdem ___ weiter.", "lese ich", "ich lese", "The contrast stays the same. Check whether the verb closes the clause or sits in second position.", "تضاد همان است. ببین فعل آخر بند آمده یا جای دوم جمله."],
+["B1", "While doing something", "هنگام انجام کار", "Ich lese im Sitzen. Beim Lesen mache ich mir Notizen.", "Im Sitzen describes posture. Beim Lesen names the activity during which something happens. Both infinitives act as nouns, so capitalize them.", "عبارت im Sitzen حالت بدن را می‌گوید و beim Lesen کاری را که هم‌زمان در جریان است. هر دو مصدر نقش اسم دارند، پس با حرف بزرگ شروع می‌شوند.", "Ich esse ungern im ___.", "Stehen", "stehen", "Während ich koche, höre ich Radio. → ___ höre ich Radio.", "Beim Kochen", "Beim kochen", "Im combines in and dem. Beim combines bei and dem. Here the article signals a noun.", "در im و beim حرف تعریف dem پنهان است. اینجا همین حرف تعریف نشان می‌دهد که مصدر نقش اسم دارد."],
+["B2", "Compare or draw a conclusion", "مقایسه یا نتیجه‌گیری", "Gemessen an der Einwohnerzahl hat die Stadt wenige Busse. Entsprechend voll sind sie morgens.", "Gemessen an introduces the benchmark. Entsprechend connects the crowded buses to the shortage just mentioned.", "بعد از gemessen an معیار مقایسه می‌آید. واژهٔ entsprechend شلوغی اتوبوس‌ها را به کم بودن تعدادشان ربط می‌دهد.", "Gemessen an ___ Größe ist der Raum günstig.", "seiner", "seine", "Die Nachfrage ist hoch. ___ lang ist die Warteliste.", "Entsprechend", "Gemessen an", "The benchmark follows an in the dative. Entsprechend can connect a consequence to the previous sentence.", "معیار بعد از an با داتیو می‌آید. با entsprechend می‌توانی نتیجه را به جملهٔ قبلی وصل کنی."],
+["B2", "Refer to a previous email", "ارجاع به ایمیل قبلی", "In Bezug auf Ihren Vorschlag habe ich eine Frage. Bezüglich Ihres Vorschlags melde ich mich morgen.", "The two openings refer to the same proposal. In Bezug auf takes accusative. In formal writing, bezüglich normally takes genitive.", "هر دو عبارت به همان پیشنهاد اشاره دارند. بعد از in Bezug auf آکوزاتیو می‌آید. در نوشتهٔ رسمی بعد از bezüglich معمولاً از گنیتیو استفاده می‌کنیم.", "In Bezug auf ___ Antrag fehlen noch Unterlagen.", "Ihren", "Ihrem", "Bezüglich ___ Antrags habe ich eine Rückfrage.", "Ihres", "Ihren", "The masculine noun Antrag makes the contrast visible. Genitive adds -s to the noun as well.", "در اسم مذکر Antrag تفاوت روشن است. در گنیتیو خود اسم هم s می‌گیرد."],
+["B2", "Turn a verb into a noun", "تبدیل فعل به اسم", "Viele Studierende nehmen am Kurs teil. → Die Teilnahme am Kurs ist kostenlos.", "Teilnehmen becomes die Teilnahme. The link to the course stays an plus dative. A noun lets you make participation itself the subject.", "فعل teilnehmen به اسم die Teilnahme تبدیل می‌شود. ارتباط با دوره همچنان با an و داتیو است. حالا خود شرکت در دوره می‌تواند فاعل باشد.", "Für die ___ am Seminar gibt es ein Zertifikat.", "Teilnahme", "teilnehmen", "Nach dem ___ des Kurses bekam ich ein Zertifikat.", "Abschluss", "abschließen", "Learn the noun with its article and preposition. An dem shortens to am.", "اسم را با حرف تعریف و حرف اضافه‌اش یاد بگیر. an dem کوتاه می‌شود و به شکل am می‌آید."],
+["B2", "Describe a shortage", "بیان کمبود", "Der Schule fehlen Lehrkräfte. Es fehlt an ruhigen Räumen.", "With no an, the missing things are the subject and determine verb agreement. In es fehlt an, keep fehlt singular and put the missing resource in the dative.", "بدون an چیزی که کم است فاعل جمله است و فعل با آن هماهنگ می‌شود. در ساختار es fehlt an فعل مفرد می‌ماند و آنچه کم است داتیو می‌گیرد.", "Dem Team ___ zwei Fachkräfte.", "fehlen", "fehlt", "Es fehlt an gut ausgebildeten ___.", "Fachkräften", "Fachkräfte", "Two specialists require fehlen in the first sentence. After an, the dative plural adds -n to Fachkräfte.", "در جملهٔ اول دو متخصص فاعل‌اند و فعل جمع می‌آید. بعد از an به جمع Fachkräfte در داتیو یک n اضافه می‌شود."]
+);
 
 const studyPhrases=[
 ['Ich komme gegen fünf Uhr zurück.','I’ll be back around five.','حدود ساعت پنج برمی‌گردم.','Sie arbeiten rund um die Uhr.','They work around the clock.','شبانه‌روز کار می‌کنند.'],
@@ -8812,6 +8828,22 @@ const studyPhrases=[
 ['Das Schaubild zeigt …','The chart shows …','نمودار نشان می‌دهد …','Aus der Tabelle geht hervor, dass …','The table shows that …','از جدول می‌توان دریافت که …'],
 ['Er sagt, er habe keine Zeit.','He says he has no time.','می‌گوید وقت ندارد.','Sie meint, sie wolle morgen kommen.','She says she wants to come tomorrow.','می‌گوید می‌خواهد فردا بیاید.']
 ];
+studyPhrases.push(
+["der Geburtsort", "place of birth", "محل تولد", "der Familienstand", "marital status", "وضعیت تأهل"],
+["der Herd", "stove", "اجاق", "der Kühlschrank", "fridge", "یخچال"],
+["die Kopfschmerzen", "headache", "سردرد", "die Halsschmerzen", "sore throat", "گلودرد"],
+["in die Stadt fahren", "go into town", "به مرکز شهر رفتن", "die U-Bahn nehmen", "take the subway", "سوار مترو شدن"],
+["die Schweiz", "Switzerland", "سوئیس", "die Mongolei", "Mongolia", "مغولستان"],
+["der Mieter", "tenant", "مستأجر", "der Vermieter", "landlord", "موجر"],
+["eine Buchung stornieren", "cancel a booking", "رزرو را لغو کردن", "die Stornierung", "cancellation", "لغو رزرو"],
+["jemandem den Rücken freihalten", "take work off someone’s hands", "بخشی از کار کسی را به عهده گرفتن", "jemanden entlasten", "lighten someone’s workload", "از بار کار کسی کم کردن"],
+["obwohl", "although", "با اینکه", "trotzdem", "nevertheless", "با این حال"],
+["im Liegen", "lying down", "در حالت درازکش", "beim Lernen", "while studying", "هنگام مطالعه"],
+["gemessen an", "measured against", "در مقایسه با", "entsprechend", "accordingly", "به همین تناسب"],
+["in Bezug auf", "with regard to", "در رابطه با", "hinsichtlich", "regarding", "در خصوص"],
+["die Teilnahme", "participation", "شرکت در برنامه", "der Abschluss", "completion", "اتمام دوره"],
+["es fehlt an", "there is a lack of", "کمبود وجود دارد", "es mangelt an", "there is a shortage of", "به اندازهٔ کافی موجود نیست"]
+);
 
 const examNotes=[];
 const exams=(()=>{
@@ -8866,34 +8898,36 @@ const exams=(()=>{
  const topics=[...new Set(rows.flatMap(r=>r.tags))].sort();
  const btn=(k,i,label,on,extra='')=>`<button type="button" data-ex="${k}" data-i="${i}" ${on==null?'':'aria-pressed="'+on+'"'} ${extra}>${label}</button>`;
  const star=r=>marks[r.id]?t('★ Saved','★ ذخیره شد'):t('☆ Save','☆ ذخیره');
- const groupNames=()=>[t('Everyday German','روزمره'),t('Grammar','دستور زبان'),t('Work & email','کار و ایمیل'),t('Exam skills','مهارت‌های آزمون')];
- const related=[4,0,1,6,5,5,1,2,4,0,6,6,1,2,7,3];
- const examPick=[9,2,13,15,0,4,11,14];
+ const groupNames=()=>['A1','A2','B1','B2'];
+ const levelOf=i=>groupNames().indexOf(studyTopics[i][0]);
+ const members=g=>studyTopics.map((_,i)=>i).filter(i=>levelOf(i)===g);
+ const related=[4,0,1,6,5,5,1,2,4,0,6,6,1,2,7,3,0,1,1,4,4,6,1,6,2,2,7,6,7,3];
+ const examPick=[16,18,24,29,19,20,11,14];
  const progress=get(key+'-study',{});
- let group=0,lesson=-1,step=0,attempt=-1;
+ let group=groupNames().indexOf(get(key+"-pick-level","A1"));if(group<0)group=0;let lesson=-1,step=0,attempt=-1;
  const done=i=>progress[i]===3;
  function learnView(){
  const labels=groupNames();
  if(lesson<0){
- const items=studyTopics.map((s,i)=>Math.floor(i/4)===group?btn('lesson',i,`<bdi>${s[0]}</bdi><span>${t(s[1],s[2])}</span><small>${done(i)?t('✓ Done','✓ انجام شد'):progress[i]?t('Resume','ادامه'):language==='fa'?'←':'→'}</small>`):'').join('');
- return `<div class="ex-line"><div class="ex-tabs ex-groups">${labels.map((v,i)=>btn('group',i,v,i===group)).join('')}</div><small>${studyTopics.filter((_,i)=>done(i)).length} / 16 ${t('completed','تکمیل شده')}</small></div><div class="ex-lessons">${items}</div>`;
+ const items=studyTopics.map((s,i)=>levelOf(i)===group?btn('lesson',i,`<bdi>${String(members(group).indexOf(i)+1).padStart(2,"0")}</bdi><span>${t(s[1],s[2])}</span><small>${done(i)?t('✓ Done','✓ انجام شد'):progress[i]?t('Resume','ادامه'):language==='fa'?'←':'→'}</small>`):'').join('');
+ return `<div class="ex-line"><div class="ex-tabs ex-groups" dir="ltr">${labels.map((v,i)=>btn('group',i,v,i===group)).join('')}</div><small><bdi>${members(group).filter(done).length} / ${members(group).length}</bdi> ${t('completed','تکمیل شده')}</small></div><div class="ex-lessons">${items}</div>`;
  }
  const s=studyTopics[lesson],source=rows.find(x=>x.pick===lesson),topic=related[lesson];
  const question=6+step*3,correct=attempt===0;
  const options=((lesson+step+Math.floor(lesson/3))%2?[1,0]:[0,1]).map(n=>btn('try',n,(attempt===n?(correct?'✓ ':'× ' ):'')+s[question+1+n],attempt===n,correct?'disabled':'')).join('');
  const sourceView=source?`<details class="ex-source"><summary>${t('Original note · unverified','یادداشت اصلی · بررسی‌نشده')}</summary><div class="ex-line">${btn('star',source.i,star(source),!!marks[source.id])}<small dir="ltr">${safe(source.file)}</small></div><p dir="auto">${safe(source.text)}</p></details>`:'';
  const phrases=studyPhrases[lesson];
- const credit=[6,8,11,13,14].includes(lesson)?t('TestDaF study notes','یادداشت‌های تمرین تست‌داف'):'Deutsch mit Mahroo';
+ const credit=[6,8,11,13,14,24,25,26,28,29].includes(lesson)?t('Exam study notes','یادداشت‌های تمرین آزمون'):'Deutsch mit Mahroo';
  const pocket=`<details class="ex-pocket"><summary>${t('Useful phrases','عبارت‌های کاربردی')}</summary>${[0,3].map(j=>`<div class="ex-pair"><div><strong dir="ltr" lang="de">${phrases[j]}</strong><p>${t(phrases[j+1],phrases[j+2])}</p></div>${listenButton(phrases[j])}</div>`).join('')}<small>${t('Adapted from','برگرفته از')} <bdi>${credit}</bdi></small></details>`;
  const visual=lesson===14?`<div class="ex-chart" lang="de" dir="ltr"><div>Vorher <span style="width:20%"></span>20 %</div><div>Heute <span style="width:30%"></span>30 %</div></div>`:'';
- return `<div class="ex-line">${btn('back',group,labels[group])}<small>${s[0]} · ${t('Question','سؤال')} ${step+1} / 2</small></div>
+ return `<div class="ex-line">${btn('back',group,labels[group]+' · '+t('Topics','موضوع‌ها'))}<small>${s[0]} · ${t('Question','سؤال')} ${step+1} / 2</small></div>
  <article class="ex-lesson"><h3 id="ex-lesson-title" tabindex="-1">${t(s[1],s[2])}</h3>
  <div class="ex-model" dir="ltr" lang="de"><p>${s[3]}</p>${listenButton(s[3])}</div>${visual}
  <p>${t(s[4],s[5])}</p>${pocket}
  <div id="ex-quiz" dir="ltr" lang="de" tabindex="-1"><strong id="ex-ask">${s[question]}</strong>
  <div class="ex-options" role="group" aria-labelledby="ex-ask">${options}</div></div>
  <div id="ex-explain" role="status" tabindex="-1">${attempt<0?'':`<b>${correct?t('✓ Correct','✓ درست است'):t('Try again','دوباره امتحان کن')}</b><p>${t(s[12],s[13])}</p>`}</div>
- ${correct?`<div class="ex-line">${step?btn('back',group,t('All topics','همهٔ موضوع‌ها'))+btn('apply',topic,t('Practice','تمرین')+' · <bdi>'+sets[topic][0]+'</bdi>'):btn('continue',1,t('Next question','سؤال بعدی'))}</div>`:''}
+ ${correct?`<div class="ex-line">${step?btn('back',group,t('Topics','موضوع‌ها'))+btn('apply',topic,t('Practice','تمرین')+' · <bdi>'+sets[topic][0]+'</bdi>'):btn('continue',1,t('Next question','سؤال بعدی'))}</div>`:''}
  ${sourceView}</article>`
  }
  function studyClick(k,i){
@@ -8901,7 +8935,8 @@ const exams=(()=>{
  mode='study';
  if(k==='study'){lesson=-1}
  if(k==='group'||k==='back'){group=i;lesson=-1}
- if(k==='lesson'){lesson=i;group=Math.floor(i/4);step=progress[i]===1?1:0;attempt=-1}
+ if(k==='lesson'){lesson=i;group=levelOf(i);step=progress[i]===1?1:0;attempt=-1}
+ put(key+'-pick-level',groupNames()[group]);
  if(k==='try'){
  attempt=i;
  if(i===0){progress[lesson]=(progress[lesson]||0)|(1<<step);put(key+'-study',progress)}
