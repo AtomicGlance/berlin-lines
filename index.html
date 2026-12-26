@@ -2892,16 +2892,66 @@ html[lang=fa] :is(#time,#everyday) .tm-reading{direction:rtl}
 
 main .quick-trips{grid-template-columns:repeat(9,minmax(0,1fr))}
 @media(max-width:1250px){main .quick-trips{grid-template-columns:repeat(3,minmax(0,1fr))}main .quick-trips button,main .quick-trips button:nth-child(n+5){grid-column:auto}}
-#exams{max-width:940px;margin:2rem auto;line-height:1.75;overflow-wrap:anywhere}
-#exams .ex-bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-#exams .btn{white-space:normal;height:auto;max-width:100%;padding:10px 15px}
-#exams .btn[aria-pressed=true]{background:#126455;color:white;border-color:#126455}
-#exams article,#exams details{padding:clamp(14px,3vw,26px);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;margin:16px 0}
-#exams summary{cursor:pointer;font-weight:600}
-#exams textarea,#exams input,#exams select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:10px;max-width:100%;min-width:0}
-#exams option{color:CanvasText;background:Canvas}
-#exams textarea{width:100%;min-height:130px;resize:vertical}
-#ex-posts p{white-space:pre-wrap;overflow-wrap:anywhere}
+#exams{max-width:1020px;margin:0 auto 48px;line-height:1.6;overflow-wrap:anywhere;--rule:color-mix(in srgb,var(--ink) 20%,var(--surface));--wash:color-mix(in srgb,var(--sea) 9%,var(--surface));--soft:color-mix(in srgb,var(--ink) 75%,var(--surface));--accent:color-mix(in srgb,var(--sea) 68%,var(--ink))}
+#exams :is(button,input,select,textarea):not(.listen-de){border:1px solid var(--rule);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.45;min-width:0;max-width:100%;padding:10px 15px;min-height:44px}
+#exams button[data-ex]{cursor:pointer;font-size:.95rem;font-weight:650;transition:background .15s}
+#exams button[data-ex]:enabled:hover{background:var(--tint);border-color:var(--ink)}
+#exams button[data-ex][aria-pressed=true],#exams button[data-ex=grade]{background:var(--sea);color:var(--on-sea);border-color:var(--sea)}
+#exams button[data-ex=grade]:hover{filter:brightness(.92)}
+#exams button:disabled{opacity:1;cursor:default}
+#exams :focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+#exams .ex-why,#exams [tabindex],#exams button{scroll-margin-block:100px}
+#exams .ex-line,#exams .ex-tabs,#exams .ex-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#exams .ex-line{justify-content:space-between;margin:16px 0}
+#exams .ex-head{margin:0 0 24px}
+#exams h2{margin:0;font:normal clamp(2rem,4vw,3rem)/1.2 Georgia,serif;letter-spacing:-.03em}
+html[lang=fa] #exams h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.4;letter-spacing:0;font-family:inherit;font-weight:700}
+#exams .ex-tabs{gap:4px;padding:4px;background:var(--surface);border:1px solid var(--rule);border-radius:15px;justify-content:flex-start;width:fit-content;max-width:100%}
+#exams .ex-tabs button{border-color:transparent;padding-inline:12px}
+#exams .ex-level{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#exams .ex-level button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;font-weight:750;font-size:1.06rem}
+#exams .ex-level button:before{content:'';border:3px solid #229b86;background:var(--surface);width:13px;height:13px;border-radius:100%}
+#exams .ex-level button:nth-child(2):before{border-color:#e49448}
+#exams .ex-level button:nth-child(3):before{border-color:#9381e0}
+#exams .ex-level button:nth-child(4):before{border-color:#db6484}
+#exams .ex-level button[aria-pressed=true]:before{outline:2px solid currentColor;outline-offset:2px}
+#exams small,#exams label{font-size:.92rem;color:var(--soft)}
+#exams .ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;direction:ltr}
+html[lang=fa] #exams article{direction:rtl}
+#exams article{padding:clamp(16px,2.4vw,28px);border:1px solid var(--rule);border-radius:20px;background:var(--surface);display:flex;flex-direction:column;gap:14px}
+#exams h3{display:flex;align-items:center;gap:12px;margin:0;font-size:1.25rem}
+#exams h3 span{color:var(--accent);background:var(--wash);padding:4px 9px;border-radius:9px;font-size:.87rem;font-variant-numeric:tabular-nums}
+#exams p{margin:0;text-align:start}
+#exams [lang=de]{font-size:1.04rem}
+#exams .ex-choice{display:grid;gap:8px;margin-top:auto}
+#exams .ex-choice button{text-align:left;display:flex;align-items:center;gap:12px;font-weight:500}
+#exams .ex-choice span{font-size:.8rem;font-weight:750;width:24px;flex:none;text-align:center;border:1px solid;border-radius:7px;line-height:22px}
+#exams .ex-why{padding-block:12px;border-top:1px solid var(--rule)}
+#exams .ex-check{padding-inline:6px;margin:20px 0 30px}
+#exams .ex-check span{font-weight:650}
+#exams summary{cursor:pointer;line-height:1.6;padding-block:9px;font-weight:600;color:var(--accent)}
+#exams .ex-audio{direction:ltr}
+#exams details p{padding:10px 0;white-space:pre-line}
+#exams label{margin-top:auto}
+#exams textarea{width:100%;resize:vertical;min-height:132px;margin:8px 0 0;display:block;font-size:1rem}
+#exams .ex-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,28%);gap:12px;margin:20px 0}
+#exams #ex-posts{max-width:100%}
+#exams .ex-row{border-bottom:1px solid var(--rule)}
+#exams .ex-row summary{padding:17px 4px;color:var(--ink);font-weight:500}
+#exams .ex-row summary small{display:block;color:var(--accent);padding-inline:20px;font-weight:500;font-size:.84rem;margin-top:6px}
+#exams .ex-row[open]{background:var(--surface);border-radius:14px;padding:0 16px 16px}
+#exams .ex-row p{max-width:70ch;margin:auto;line-height:1.9;unicode-bidi:plaintext}
+@media(max-width:740px){
+ #exams .ex-grid{grid-template-columns:1fr;gap:12px}
+ #exams .ex-find{grid-template-columns:1fr}
+ #exams .ex-level{gap:5px}
+ #exams .ex-level button{padding-inline:3px;font-size:.92rem;gap:6px}
+ #exams .ex-tabs button{font-size:.88rem;padding-inline:8px;flex:1 1 auto}
+ #exams .ex-tabs{width:100%;justify-content:center}
+ #exams .ex-check button{width:100%}
+ #exams .ex-head{margin-bottom:16px}
+ #exams .ex-picks{gap:6px}
+}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -8603,7 +8653,7 @@ const exams=(()=>{
  'Hier ist die Sprachschule. Heute treffen wir uns in Raum sieben. Raum drei ist noch geschlossen.','Wo findet der Unterricht statt?','Raum 7','Raum 3','Noch geschlossen means still closed.','اتاق سه هنوز بسته است.',
  'Schreib der Schule. Nenne deinen Namen und frage nach der Kursgebühr.','Guten Tag, ich heiße Mina Rahimi. Wie viel kostet der Deutschkurs? Viele Grüße, Mina Rahimi',
  'Stell dich vor und sage, wann du Deutsch lernst.','Ich heiße Mina. Ich lerne abends Deutsch, meistens nach der Arbeit.'],
- ['A2 · Gesundheit','Die Praxis ist vormittags nur für Termine geöffnet. Wer keinen Termin hat, kann ab 14 Uhr kommen.','Wann kann man ohne Termin kommen?','Ab 14 Uhr','Nur vormittags','Ohne Termin matches keinen Termin.','هر دو عبارت یعنی بدون وقت قبلی.',
+ ['A2 · Gesundheit','Vormittags behandeln wir nur Patienten mit Termin. Wer keinen Termin hat, kann ab 14 Uhr kommen.','Wann kann man ohne Termin kommen?','Ab 14 Uhr','Nur vormittags','Ohne Termin matches keinen Termin.','هر دو عبارت یعنی بدون وقت قبلی.',
  'Ihr Termin am Mittwoch fällt aus. Wir haben am Freitag um halb elf noch einen Platz frei.','Wann ist der Ersatztermin?','Freitag, 10:30 Uhr','Freitag, 11:30 Uhr','Halb elf is thirty minutes before eleven.','نیم ساعت مانده به یازده یعنی ده و نیم.',
  'Sag einen Termin ab. Begründe die Absage und schlage einen neuen Tag vor.','Guten Tag, ich kann morgen leider nicht kommen, weil ich arbeiten muss. Haben Sie am Freitag noch einen Termin frei?',
  'Erkläre der Ärztin, seit wann du Beschwerden hast.','Seit drei Tagen tut mir der Hals weh. Morgens ist es besonders schlimm.'],
@@ -8614,53 +8664,120 @@ const exams=(()=>{
  ['B2+ · TestDaF','Eine Hochschule befragte 200 Studierende. 60 Prozent nutzen Gesundheits-Apps. Von diesen Nutzern prüft nur ein Viertel regelmäßig die Datenschutzeinstellungen.','Wie viele Befragte prüfen die Einstellungen regelmäßig?','30','50','A quarter of the 120 users is 30. The second percentage has a smaller base.','یک‌چهارمِ ۱۲۰ کاربر می‌شود ۳۰ نفر، نه یک‌چهارمِ کل شرکت‌کنندگان.',
  'In der Gruppe mit Erinnerungsfunktion stieg die tägliche Schrittzahl. Da die Studierenden ihre Gruppe selbst gewählt hatten, lässt sich die Veränderung jedoch nicht eindeutig auf die App zurückführen.','Welche Aussage ist belegt?','Die Schrittzahl stieg in einer Gruppe.','Die App verursachte den Anstieg.','An observed change alone does not establish its cause.','افزایش مشاهده شده است ولی علت آن مشخص نیست.',
  'Fasse die Umfrage aus dem Lesetext zusammen. Erkläre eine Grenze der Daten.','Von 200 Befragten verwenden 120 eine Gesundheits-App. Nur 30 von ihnen kontrollieren regelmäßig die Datenschutzeinstellungen. Aus den Zahlen geht nicht hervor, warum die übrigen Nutzer darauf verzichten.',
- 'Soll die Hochschule eine Gesundheits-App empfehlen? Begründe deinen Standpunkt und gehe auf einen Einwand ein.','Ich halte eine freiwillige Empfehlung für sinnvoll, sofern die Hochschule über den Datenschutz informiert. Zwar können Erinnerungen motivieren, doch lässt sich ihre Wirkung anhand dieser Daten nicht sicher beurteilen.']
+ 'Soll die Hochschule eine Gesundheits-App empfehlen? Begründe deinen Standpunkt und gehe auf einen Einwand ein.','Ich halte eine freiwillige Empfehlung für sinnvoll, sofern die Hochschule über den Datenschutz informiert. Zwar können Erinnerungen motivieren, doch lässt sich ihre Wirkung anhand dieser Daten nicht sicher beurteilen.'],
+ ['A1 · Bahnhof','Der Zug nach Potsdam fährt heute von Gleis 6. Am Gleis 4 hält heute nur der Zug nach Spandau.','Du willst nach Potsdam. Wohin gehst du?','Zu Gleis 6','Zu Gleis 4','Nach names your destination. Von names the departure track.','بعد از nach مقصد می‌آید و بعد از von سکویی که قطار از آن حرکت می‌کند.',
+ 'Achtung, der Zug nach Potsdam hat zehn Minuten Verspätung. Er fährt heute um zehn Uhr zwanzig statt um zehn Uhr zehn.','Wann fährt der Zug heute?','Um 10:20 Uhr','Um 10:10 Uhr','Statt introduces the time that has changed.','ساعت بعد از statt زمان قبلی حرکت قطار است.',
+ 'Schreib einer Freundin, dass du später kommst. Nenne den Grund und die neue Uhrzeit.','Hallo Jana, mein Zug hat Verspätung. Ich bin erst um elf am Bahnhof. Bis gleich!',
+ 'Frag am Schalter nach der Abfahrtszeit und dem Gleis.','Entschuldigung, wann fährt der nächste Zug nach Potsdam und von welchem Gleis fährt er ab?'],
+ ['A2 · Fahrschule','Die erste Fahrstunde kostet 55 Euro. Wer sie weniger als 24 Stunden vorher absagt, muss die Hälfte bezahlen.','Du sagst zwei Stunden vorher ab. Wie viel zahlst du?','27,50 Euro','55 Euro','Two hours is inside the 24-hour window. Die Hälfte means half.','دو ساعت کمتر از ۲۴ ساعت است. پس باید نصف هزینه را بدهی.',
+ 'Wir treffen uns morgen nicht vor der Fahrschule, sondern direkt am Bahnhof. Ich warte dort am Taxistand auf dich.','Wo wartet der Fahrlehrer?','Am Taxistand','Vor der Fahrschule','After nicht … sondern, the second place replaces the first.','در ساختار nicht … sondern مکان اول رد می‌شود و مکان دوم درست است.',
+ 'Du brauchst einen anderen Termin. Frag nach einem freien Nachmittag und nach den Kosten.','Guten Tag, kann ich meine Fahrstunde auf einen Nachmittag verschieben? Kostet die Änderung etwas?',
+ 'Erkläre, wie du von zu Hause zum Bahnhof kommst.','Ich nehme den Bus bis zur Post. Von dort gehe ich noch fünf Minuten zu Fuß.'],
+ ['B1 · Bewerbung','Bitte schicken Sie uns zunächst nur Ihren Lebenslauf. Zeugnisse benötigen wir erst, wenn wir Sie zu einem Gespräch einladen.','Was soll die erste E-Mail enthalten?','Nur den Lebenslauf','Lebenslauf und Zeugnisse','Zunächst sets the first step. Erst wenn delays the certificates until an invitation arrives.','فعلاً فقط رزومه لازم است. عبارت erst wenn یعنی مدارک را تازه وقتی می‌خواهند که به مصاحبه دعوت شوی.',
+ 'Wir können Ihnen einen Termin am Donnerstag anbieten. Falls Sie dann arbeiten müssen, wäre auch Freitag möglich, allerdings nur vormittags.','Du arbeitest donnerstags. Wann kannst du kommen?','Freitagvormittag','Freitagnachmittag','Allerdings introduces a limit on the Friday option.','بعد از allerdings محدودیت وقت جمعه را می‌شنوی. فقط صبح می‌توانی بروی.',
+ 'Bestätige den Freitagstermin und frage, welche Unterlagen du mitbringen sollst.','Guten Tag, vielen Dank für die Einladung. Freitagvormittag passt mir gut. Welche Unterlagen soll ich zum Gespräch mitbringen? Viele Grüße aus Berlin, Kim Berg',
+ 'Beschreibe eine Stärke und gib ein Beispiel aus deinem Alltag.','Ich kann gut organisieren. Letzte Woche habe ich für unseren Verein einen Ausflug geplant und die Fahrt für zwanzig Personen gebucht.'],
+ ['B2 · Sprachkurse','Im Winter besuchten 80 von 100 angemeldeten Personen den Kurs bis zum Ende. Im Sommer waren es 90 von 150. Die Hochschule spricht von einer höheren Zahl an Abschlüssen.','Wie hat sich die Abschlussquote entwickelt?','Sie sank um 20 Prozentpunkte.','Sie stieg um 10 Prozentpunkte.','More people finished, but the share fell from 80% to 60%. Compare the two proportions.','تعداد افرادی که دوره را تمام کردند بیشتر شد، ولی سهمشان از ۸۰ به ۶۰ درصد رسید. اختلاف ۲۰ واحد درصد است.',
+ 'Mehrere Teilnehmende wünschen sich Abendkurse. Ob wir sie anbieten können, hängt allerdings davon ab, ob uns zusätzliche Räume zur Verfügung stehen.','Was ist noch offen?','Ob genügend Räume frei sind.','Ob Interesse an Abendkursen besteht.','Hängt davon ab introduces the unresolved condition. Interest has already been expressed.','علاقه به کلاس عصر مشخص است. عبارت hängt davon ab نشان می‌دهد که برگزاری کلاس به خالی بودن اتاق‌ها بستگی دارد.',
+ 'Fasse beide Zahlen aus dem Lesetext zusammen. Erkläre, warum die Aussage der Hochschule nur einen Teil des Bildes zeigt.','Im Sommer schlossen 90 statt 80 Personen den Kurs ab. Da aber auch die Zahl der Anmeldungen zunahm, sank die Abschlussquote von 80 auf 60 Prozent.',
+ 'Schlage eine Alternative vor, falls abends keine Räume frei sind. Wäge einen Vor- und einen Nachteil ab.','Ein Onlinekurs wäre eine Möglichkeit. Berufstätige könnten sich den Weg sparen. Allerdings hätten Teilnehmende ohne ruhigen Arbeitsplatz zu Hause einen Nachteil.']
  ];
- let level=0,mode=0,tag='',term='';
  const t=voice,key='berlin-exams-v1',safe=visText;
- let saved=sets.map(()=>({a:[],draft:['',''],checked:false}));
- try{const x=JSON.parse(localStorage.getItem(key));if(x?.length===4&&x.every(s=>Array.isArray(s.a)&&Array.isArray(s.draft)))saved=x}catch{}
- const store=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}};
- const btn=(k,i,label,on)=>`<button class="btn secondary" data-ex="${k}" data-i="${i}" ${on==null?'':'aria-pressed="'+on+'"'}>${label}</button>`;
+ function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+ function put(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch{}}
+ const previous=get(key,[]);
+ const saved=sets.map((_,i)=>{const s=previous?.[i];return Array.isArray(s?.a)&&Array.isArray(s?.draft)?s:{a:[],draft:['',''],checked:false}});
+ const store=()=>put(key,saved);
+ let level=Number(get(key+'-last',0));if(!sets[level])level=0;
+ let mode=false,tab='text',tag='',term='',page=0;
+ const marks=get(key+'-stars',{}),limit=12;
+ const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f\u064b-\u065f\u200c]/g,'').replace(/ك/g,'ک').replace(/[ىي]/g,'ی').replace(/ß/g,'ss');
+ const rows=examNotes.map(([file,tags,text,batch,title,mid],i)=>{
+  let hash=0;for(const c of text)hash=(Math.imul(31,hash)+c.charCodeAt(0))>>>0;
+  return {file,tags,text,batch,title:title==='-'?'':title,ref:!!title,id:batch+'-'+(mid||hash),i,search:normalize([title,text,...tags].join(' '))}
+ });
+ const topics=[...new Set(rows.flatMap(r=>r.tags))].sort();
+ const btn=(k,i,label,on,extra='')=>`<button type="button" data-ex="${k}" data-i="${i}" ${on==null?'':'aria-pressed="'+on+'"'} ${extra}>${label}</button>`;
+ const star=r=>marks[r.id]?t('★ Saved','★ ذخیره شد'):t('☆ Save','☆ ذخیره');
  function results(){
- const rows=examNotes.filter(([file,tags,s])=>(!tag||tags.includes(tag))&&s.toLowerCase().includes(term.toLowerCase()));
- return '<p>'+rows.length+' '+t('matching posts','پیام مرتبط')+'</p>'+rows.map(([f,g,s])=>'<details><summary dir="auto">'+safe(s.slice(0,95))+'…</summary><small dir="ltr">'+safe(f+' · '+g.join(' / '))+'</small><p dir="auto">'+safe(s)+'</p></details>').join('')
+ const words=normalize(term.trim()).split(/\s+/);
+ const list=rows.filter(r=>(tab==='saved'?marks[r.id]:r.ref===(tab==='files'))&&(!tag||r.tags.includes(tag))&&words.every(w=>r.search.includes(w)));
+ page=Math.max(0,Math.min(page,Math.ceil(list.length/limit)-1));
+ const start=page*limit;
+ return `<div class="ex-line"><small role="status">${list.length?`<bdi>${start+1}–${Math.min(start+limit,list.length)} / ${list.length}</bdi>`:tab==='saved'&&!term&&!tag?t('Open a note or reference and choose Save.','یک یادداشت یا منبع را باز کن و «ذخیره» را بزن.'):t('No matches','نتیجه‌ای پیدا نشد')}</small>${tag||term?btn('clear',0,t('Clear filters','حذف فیلترها')):''}</div>`+
+ list.slice(start,start+limit).map(r=>{
+ const readable=str=>str.replace(/([a-zäöüß])([آ-ی])/gi,'$1 $2').replace(/([آ-ی])([a-zäöüß])/gi,'$1 $2');
+ const label=readable(r.title||r.text).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\ufe0f\u200d]/gu,' ').replace(/[-—ـ_]{3,}/g,' ').replace(/\s+/g,' ').trim();
+ return `<details class="ex-row"><summary><span dir="auto">${safe(Array.from(label).slice(0,98).join(''))}${label.length>98?'…':''}</span><small dir="ltr">${safe(r.tags.slice(0,4).join(' · '))}</small></summary>
+ <div class="ex-line">${btn('star',r.i,star(r),!!marks[r.id])}<small dir="ltr">${r.batch} / ${safe(r.file)} ${r.mid?'#'+r.mid:''}</small></div>
+ ${r.ref?`<small>${t('Attachment not included','فایل پیوست در دسترس نیست')}</small>`:''}
+ ${r.title?`<p dir="auto">${safe(r.title)}</p>`:''}
+ ${r.text.split(/\n{2,}/).map(line=>`<p dir="auto">${safe(readable(line))}</p>`).join('')}</details>`
+ }).join('')+`<div class="ex-line">${page?btn('page',page-1,t('Previous','قبلی')):''}${start+limit<list.length?btn('page',page+1,t('Next','بعدی')):''}</div>`;
+ }
+ function library(){
+ return `<div class="ex-line ex-tabs">${['text','files','saved'].map((k,i)=>btn(k,0,[t('Notes','یادداشت‌ها'),t('References','معرفی منابع'),t('Saved','ذخیره‌شده‌ها')][i],k===tab)).join('')}</div>
+ <small>${t('Imported posts are unverified. Attachments are unavailable.','محتوای پیام‌ها بررسی نشده است. فایل‌های پیوست در دسترس نیستند.')}</small>
+ <div class="ex-find"><input id="ex-search" type="search" dir="auto" aria-label="${t('Search materials','جست‌وجو در منابع')}" value="${safe(term)}" placeholder="${t('Search German or Persian','جست‌وجو به آلمانی یا فارسی')}"><select id="ex-filter" aria-label="${t('Topic or level','موضوع یا سطح')}"><option value="">${t('All topics','همهٔ موضوع‌ها')}</option>${topics.map(k=>'<option '+(tag===k?'selected':'')+'>'+safe(k)+'</option>').join('')}</select></div>
+ <div id="ex-posts" tabindex="-1">${results()}</div>`
  }
  function body(){
- const s=sets[level],r=saved[level];
- const title='<h2 id="ex-title">'+t('Exam practice','تمرین آزمون')+'</h2>';
- const menu='<div class="ex-bar">'+sets.map((v,i)=>btn('level',i,v[0],!mode&&level===i)).join('')+(examNotes.length?btn('notes',0,t('My materials','منابع من'),!!mode):'')+'</div>';
- if(mode)return title+menu+'<p>'+t('Private export · unverified study notes','آرشیو خصوصی · یادداشت‌های تأییدنشده')+'</p><div class="ex-bar"><input id="ex-search" type="search" aria-label="'+t('Search','جست‌وجو')+'" value="'+safe(term)+'" placeholder="'+t('Search posts','جست‌وجو در پیام‌ها')+'"><select id="ex-filter" aria-label="'+t('Exam or skill','آزمون یا مهارت')+'"><option value="">'+t('All topics','همهٔ موضوع‌ها')+'</option>'+[...new Set(examNotes.flatMap(x=>x[1]))].map(k=>'<option '+(tag===k?'selected':'')+'>'+k+'</option>').join('')+'</select></div><div id="ex-posts">'+results()+'</div>';
- const score=Number(r.a[0]===0)+Number(r.a[1]===0);
- return title+menu+'<p>'+t('Unofficial mini exam. Reading and listening are scored. Compare your writing and speaking with the models.','آزمون کوتاه غیررسمی. خواندن و شنیدن نمره دارند. نوشتن و صحبت کردن را با نمونه‌ها مقایسه کنید.')+'</p>'+
- [1,7,13,15].map((j,i)=>{
- let text='<h3 lang="de">'+['Lesen','Hören','Schreiben','Sprechen'][i]+'</h3>';
- if(i===1)text+=listenButton(s[j])+'<details><summary>'+t('Transcript','متن فایل شنیداری')+'</summary><p dir="ltr" lang="de">'+s[j]+'</p></details>';
- else text+='<p lang="de" dir="ltr">'+s[j]+'</p>';
+ const s=sets[level],r=saved[level],score=Number(r.a[0]===0)+Number(r.a[1]===0);
+ const title=`<div class="ex-line ex-head"><h2 id="ex-title">${t('Exam practice','تمرین آزمون')}</h2>${rows.length?`<div class="ex-tabs">${btn('practice',0,t('Practice','تمرین'),!mode)}${btn('notes',0,t('My materials','منابع من'),mode)}</div>`:''}</div>`;
+ if(mode)return title+library();
+ const topic=i=>sets[i][0].split(' · ')[1];
+ const menu=`<div class="ex-level" dir="ltr">${['A1','A2','B1','B2'].map((l,i)=>btn('level',i,l,level%4===i)).join('')}</div>
+ <div class="ex-line ex-picks"><div class="ex-tabs" dir="ltr" lang="de">${[level%4,level%4+4].map(i=>btn('topic',i,(i===3?'B2+ · ':'')+topic(i),level===i)).join('')}</div><small>${t('Unofficial mini exam','آزمون کوتاه غیررسمی')}</small></div>`;
+ function card(j,i){
+ let text=`<h3 dir="ltr" lang="de"><span>0${i+1}</span>${['Lesen','Hören','Schreiben','Sprechen'][i]}</h3>`;
+ if(i===1)text+=`<div class="ex-audio">${listenButton(s[j])}<details><summary>${t('Transcript','متن شنیداری')}</summary><p dir="ltr" lang="de">${s[j]}</p></details></div>`;
+ else text+=`<p lang="de" dir="ltr">${s[j]}</p>`;
  if(i<2){
- text+='<p lang="de" dir="ltr"><strong>'+s[j+1]+'</strong></p><div dir="ltr" class="ex-bar">'+((i+level)%2?[1,0]:[0,1]).map(n=>btn('answer',2*i+n,s[j+2+n],r.a[i]===n)).join('')+'</div>';
- if(r.checked)text+='<p role="status">'+(r.a[i]===0?'✓ ':'✗ ')+'<bdi>'+s[j+2]+'</bdi> · '+t(s[j+4],s[j+5])+'</p>';
+ text+=`<p lang="de" dir="ltr" id="ex-q-${i}"><strong>${s[j+1]}</strong></p><div dir="ltr" class="ex-choice" role="group" aria-labelledby="ex-q-${i}" lang="de">${((i+level+Math.floor(level/4))%2?[1,0]:[0,1]).map((n,pos)=>btn('answer',2*i+n,`<span>${r.checked?(n===0?'✓':r.a[i]===n?'×':'·'):pos?'B':'A'}</span>${s[j+2+n]}`,r.a[i]===n,r.checked?'disabled':'')).join('')}</div>`;
+ if(r.checked)text+=`<p class="ex-why"><b>${r.a[i]===0?t('Correct','درست'):t('Answer','پاسخ درست')} · <bdi lang="de">${s[j+2]}</bdi></b><br>${t(s[j+4],s[j+5])}</p>`;
  }else{
- text+='<label>'+ (i===2?t('Your response','پاسخ شما'):t('Speak aloud, then jot down key points','بلند پاسخ دهید و نکته‌های اصلی را بنویسید'))+'<textarea id="ex-draft-'+i+'" dir="ltr" lang="de" data-draft="'+(i-2)+'">'+safe(r.draft[i-2]||'')+'</textarea></label>';
- if(r.checked)text+='<details><summary>'+t('Compare with a model','مقایسه با نمونه')+'</summary><p dir="ltr" lang="de">'+s[j+1]+'</p></details>';
+ text+=`<label>${i===2?t('Your response','پاسخ شما'):t('Speak aloud, then jot down key points','بلند پاسخ بده و نکات اصلی را بنویس')}<textarea id="ex-draft-${i}" dir="ltr" lang="de" data-draft="${i-2}">${safe(r.draft[i-2]||'')}</textarea></label>
+ <details><summary>${t('Compare with a model','مقایسه با نمونه')}</summary><p dir="ltr" lang="de">${s[j+1]}</p></details>`;
  }
  return '<article>'+text+'</article>'
- }).join('')+'<div class="ex-bar">'+(r.checked?'<strong>'+score+' / 2</strong>'+btn('retry',0,t('Retry both questions','تمرین دوبارهٔ دو سؤال')):btn('grade',0,t('Check answers','بررسی پاسخ‌ها')))+'<span role="status" id="ex-status"></span></div>';
+ }
+ return title+menu+`<div class="ex-grid">${card(1,0)}${card(7,1)}</div><div class="ex-line ex-check"><span tabindex="-1" role="status" id="ex-status">${r.checked?`<bdi>${score} / 2</bdi> · Lesen &amp; Hören`:t('Reading & listening','خواندن و شنیدن')}</span>${r.checked?btn('retry',0,t('Try again','تلاش دوباره')):btn('grade',0,t('Check answers','بررسی پاسخ‌ها'))}</div><div class="ex-grid">${card(13,2)}${card(15,3)}</div>`;
  }
  main.addEventListener('input',e=>{
  const b=e.target;
  if(b.dataset.draft!=null&&b.closest('#exams')){saved[level].draft[+b.dataset.draft]=b.value;store()}
- if(b.id==='ex-search'||b.id==='ex-filter'){term=byId('ex-search').value;tag=byId('ex-filter').value;byId('ex-posts').innerHTML=results()}
+ if(b.id==='ex-search'||b.id==='ex-filter'){term=byId('ex-search').value;tag=byId('ex-filter').value;page=0;byId('ex-posts').innerHTML=results()}
  });
  main.addEventListener('click',e=>{
  const b=e.target.closest('[data-ex]');if(!b)return;
  const i=+b.dataset.i,k=b.dataset.ex,r=saved[level];
- if(k==='level'){level=i;mode=0}
- if(k==='notes')mode=1;
- if(k==='answer'){if(r.checked)return;r.a[Math.floor(i/2)]=i%2}
- if(k==='grade'){if(![0,1].every(n=>[0,1].includes(r.a[n]))){byId('ex-status').textContent=t('Answer both questions first.','اول به هر دو سؤال پاسخ دهید.');return}r.checked=true}
+ if(k==='level')level=i;
+ if(k==='topic')level=i;
+ if(k==='level'||k==='topic')put(key+'-last',level);
+ if(k==='notes'||k==='practice')mode=k==='notes';
+ if(k==='star'){
+ const row=rows[i];marks[row.id]=!marks[row.id];put(key+'-stars',marks);
+ if(tab!=='saved'){b.textContent=star(row);b.setAttribute('aria-pressed',String(marks[row.id]));return}
+ }
+ if(['text','files','saved'].includes(k)){tab=k;page=0}
+ if(k==='clear'){term=tag='';page=0}
+ if(k==='page')page=i;
+ if(k==='answer'){
+ if(r.checked)return;
+ r.a[Math.floor(i/2)]=i%2;store();
+ for(const x of b.parentElement.children)x.setAttribute('aria-pressed',String(x===b));
+ byId('ex-status').textContent=t('Reading & listening','خواندن و شنیدن');return
+ }
+ if(k==='grade'){
+ if(![0,1].every(n=>[0,1].includes(r.a[n]))){byId('ex-status').textContent=t('Answer both questions first.','اول به هر دو سؤال پاسخ بده.');return}
+ r.checked=true
+ }
  if(k==='retry'){r.checked=false;r.a=[]}
- store();query('#exams').innerHTML=body();query('[data-ex="'+k+'"][data-i="'+i+'"]')?.focus({preventScroll:true})
+ store();query('#exams').innerHTML=body();
+ const target=k==='grade'?'#ex-status':k==='retry'?'[data-ex=answer]':k==='clear'?'#ex-search':k==='page'||k==='star'?'#ex-posts':'[data-ex="'+k+'"][data-i="'+i+'"]';
+ const el=query(target);el?.focus({preventScroll:true});
+ if(k==='page'||k==='retry'||k==='star')el?.scrollIntoView({block:'start',behavior:'instant'});
+ if(k==='grade')query('#exams .ex-why')?.scrollIntoView({block:'nearest',behavior:'instant'});
  });
  return {body};
 })();
