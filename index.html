@@ -2889,6 +2889,19 @@ html[lang=fa] :is(#time,#everyday) .tm-reading{direction:rtl}
 }
 @media print{:is(#time,#everyday) .tm-list>table{display:table}:is(#time,#everyday) .tm-tabs{display:none}}
 
+
+main .quick-trips{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:1250px){main .quick-trips{grid-template-columns:repeat(3,minmax(0,1fr))}main .quick-trips button,main .quick-trips button:nth-child(n+5){grid-column:auto}}
+#exams{max-width:940px;margin:2rem auto;line-height:1.75;overflow-wrap:anywhere}
+#exams .ex-bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#exams .btn{white-space:normal;height:auto;max-width:100%;padding:10px 15px}
+#exams .btn[aria-pressed=true]{background:#126455;color:white;border-color:#126455}
+#exams article,#exams details{padding:clamp(14px,3vw,26px);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;margin:16px 0}
+#exams summary{cursor:pointer;font-weight:600}
+#exams textarea,#exams input,#exams select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:10px;max-width:100%;min-width:0}
+#exams option{color:CanvasText;background:Canvas}
+#exams textarea{width:100%;min-height:130px;resize:vertical}
+#ex-posts p{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head><body>
 <div id="top"></div><main id="main" tabindex="-1"></main>
@@ -8583,8 +8596,77 @@ const everyday=(()=>{
  return {body};
 })();
 
-let homePanel=location.hash==='#everyday'?'everyday':location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
-const homeSections={map:'.line-map',everyday:'#everyday',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
+const examNotes=[];
+const exams=(()=>{
+ const sets=[
+ ['A1 · Sprachkurs','Der Deutschkurs beginnt am Dienstag um neun. Die Anmeldung ist nur bis Montag möglich.','Wann ist der letzte Anmeldetag?','Montag','Dienstag','Bis marks the deadline. The course starts a day later.','مهلت تا دوشنبه است. کلاس یک روز بعد شروع می‌شود.',
+ 'Hier ist die Sprachschule. Heute treffen wir uns in Raum sieben. Raum drei ist noch geschlossen.','Wo findet der Unterricht statt?','Raum 7','Raum 3','Noch geschlossen means still closed.','اتاق سه هنوز بسته است.',
+ 'Schreib der Schule. Nenne deinen Namen und frage nach der Kursgebühr.','Guten Tag, ich heiße Mina Rahimi. Wie viel kostet der Deutschkurs? Viele Grüße, Mina Rahimi',
+ 'Stell dich vor und sage, wann du Deutsch lernst.','Ich heiße Mina. Ich lerne abends Deutsch, meistens nach der Arbeit.'],
+ ['A2 · Gesundheit','Die Praxis ist vormittags nur für Termine geöffnet. Wer keinen Termin hat, kann ab 14 Uhr kommen.','Wann kann man ohne Termin kommen?','Ab 14 Uhr','Nur vormittags','Ohne Termin matches keinen Termin.','هر دو عبارت یعنی بدون وقت قبلی.',
+ 'Ihr Termin am Mittwoch fällt aus. Wir haben am Freitag um halb elf noch einen Platz frei.','Wann ist der Ersatztermin?','Freitag, 10:30 Uhr','Freitag, 11:30 Uhr','Halb elf is thirty minutes before eleven.','نیم ساعت مانده به یازده یعنی ده و نیم.',
+ 'Sag einen Termin ab. Begründe die Absage und schlage einen neuen Tag vor.','Guten Tag, ich kann morgen leider nicht kommen, weil ich arbeiten muss. Haben Sie am Freitag noch einen Termin frei?',
+ 'Erkläre der Ärztin, seit wann du Beschwerden hast.','Seit drei Tagen tut mir der Hals weh. Morgens ist es besonders schlimm.'],
+ ['B1 · Freiwilliges Jahr','Die Stadtbibliothek sucht Freiwillige. Erfahrung ist willkommen, aber keine Voraussetzung. Die Teilnahme an der Einführung ist dagegen Pflicht.','Was ist verpflichtend?','Die Einführung','Berufserfahrung','Dagegen marks a contrast. Pflicht means compulsory.','واژهٔ dagegen تضاد را نشان می‌دهد. جلسهٔ معارفه اجباری است.',
+ 'Ursprünglich wollten wir im Mai anfangen. Wegen der Renovierung geht es aber erst im Juni los. Bewerben könnt ihr euch schon im April.','Wann beginnt das Projekt tatsächlich?','Im Juni','Im April','Erst marks the delayed start. April is for applications.','شروع به ژوئن افتاده است. آوریل زمان درخواست است.',
+ 'Bewirb dich bei der Bibliothek. Beschreibe deine Motivation und deine Erfahrung.','Sehr geehrte Damen und Herren, ich möchte Jugendliche beim Lesen unterstützen. In meiner Schule habe ich bereits eine Lesegruppe betreut. Wann könnte ich bei Ihnen anfangen? Mit freundlichen Grüßen, Sam Weber',
+ 'Würdest du ein freiwilliges Jahr machen? Nenne einen Vorteil und einen Nachteil.','Ich würde es ausprobieren, weil ich verschiedene Berufe kennenlernen könnte. Allerdings würde ich in dieser Zeit wenig verdienen.'],
+ ['B2+ · TestDaF','Eine Hochschule befragte 200 Studierende. 60 Prozent nutzen Gesundheits-Apps. Von diesen Nutzern prüft nur ein Viertel regelmäßig die Datenschutzeinstellungen.','Wie viele Befragte prüfen die Einstellungen regelmäßig?','30','50','A quarter of the 120 users is 30. The second percentage has a smaller base.','یک‌چهارمِ ۱۲۰ کاربر می‌شود ۳۰ نفر، نه یک‌چهارمِ کل شرکت‌کنندگان.',
+ 'In der Gruppe mit Erinnerungsfunktion stieg die tägliche Schrittzahl. Da die Studierenden ihre Gruppe selbst gewählt hatten, lässt sich die Veränderung jedoch nicht eindeutig auf die App zurückführen.','Welche Aussage ist belegt?','Die Schrittzahl stieg in einer Gruppe.','Die App verursachte den Anstieg.','An observed change alone does not establish its cause.','افزایش مشاهده شده است ولی علت آن مشخص نیست.',
+ 'Fasse die Umfrage aus dem Lesetext zusammen. Erkläre eine Grenze der Daten.','Von 200 Befragten verwenden 120 eine Gesundheits-App. Nur 30 von ihnen kontrollieren regelmäßig die Datenschutzeinstellungen. Aus den Zahlen geht nicht hervor, warum die übrigen Nutzer darauf verzichten.',
+ 'Soll die Hochschule eine Gesundheits-App empfehlen? Begründe deinen Standpunkt und gehe auf einen Einwand ein.','Ich halte eine freiwillige Empfehlung für sinnvoll, sofern die Hochschule über den Datenschutz informiert. Zwar können Erinnerungen motivieren, doch lässt sich ihre Wirkung anhand dieser Daten nicht sicher beurteilen.']
+ ];
+ let level=0,mode=0,tag='',term='';
+ const t=voice,key='berlin-exams-v1',safe=visText;
+ let saved=sets.map(()=>({a:[],draft:['',''],checked:false}));
+ try{const x=JSON.parse(localStorage.getItem(key));if(x?.length===4&&x.every(s=>Array.isArray(s.a)&&Array.isArray(s.draft)))saved=x}catch{}
+ const store=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}};
+ const btn=(k,i,label,on)=>`<button class="btn secondary" data-ex="${k}" data-i="${i}" ${on==null?'':'aria-pressed="'+on+'"'}>${label}</button>`;
+ function results(){
+ const rows=examNotes.filter(([file,tags,s])=>(!tag||tags.includes(tag))&&s.toLowerCase().includes(term.toLowerCase()));
+ return '<p>'+rows.length+' '+t('matching posts','پیام مرتبط')+'</p>'+rows.map(([f,g,s])=>'<details><summary dir="auto">'+safe(s.slice(0,95))+'…</summary><small dir="ltr">'+safe(f+' · '+g.join(' / '))+'</small><p dir="auto">'+safe(s)+'</p></details>').join('')
+ }
+ function body(){
+ const s=sets[level],r=saved[level];
+ const title='<h2 id="ex-title">'+t('Exam practice','تمرین آزمون')+'</h2>';
+ const menu='<div class="ex-bar">'+sets.map((v,i)=>btn('level',i,v[0],!mode&&level===i)).join('')+(examNotes.length?btn('notes',0,t('My materials','منابع من'),!!mode):'')+'</div>';
+ if(mode)return title+menu+'<p>'+t('Private export · unverified study notes','آرشیو خصوصی · یادداشت‌های تأییدنشده')+'</p><div class="ex-bar"><input id="ex-search" type="search" aria-label="'+t('Search','جست‌وجو')+'" value="'+safe(term)+'" placeholder="'+t('Search posts','جست‌وجو در پیام‌ها')+'"><select id="ex-filter" aria-label="'+t('Exam or skill','آزمون یا مهارت')+'"><option value="">'+t('All topics','همهٔ موضوع‌ها')+'</option>'+[...new Set(examNotes.flatMap(x=>x[1]))].map(k=>'<option '+(tag===k?'selected':'')+'>'+k+'</option>').join('')+'</select></div><div id="ex-posts">'+results()+'</div>';
+ const score=Number(r.a[0]===0)+Number(r.a[1]===0);
+ return title+menu+'<p>'+t('Unofficial mini exam. Reading and listening are scored. Compare your writing and speaking with the models.','آزمون کوتاه غیررسمی. خواندن و شنیدن نمره دارند. نوشتن و صحبت کردن را با نمونه‌ها مقایسه کنید.')+'</p>'+
+ [1,7,13,15].map((j,i)=>{
+ let text='<h3 lang="de">'+['Lesen','Hören','Schreiben','Sprechen'][i]+'</h3>';
+ if(i===1)text+=listenButton(s[j])+'<details><summary>'+t('Transcript','متن فایل شنیداری')+'</summary><p dir="ltr" lang="de">'+s[j]+'</p></details>';
+ else text+='<p lang="de" dir="ltr">'+s[j]+'</p>';
+ if(i<2){
+ text+='<p lang="de" dir="ltr"><strong>'+s[j+1]+'</strong></p><div dir="ltr" class="ex-bar">'+((i+level)%2?[1,0]:[0,1]).map(n=>btn('answer',2*i+n,s[j+2+n],r.a[i]===n)).join('')+'</div>';
+ if(r.checked)text+='<p role="status">'+(r.a[i]===0?'✓ ':'✗ ')+'<bdi>'+s[j+2]+'</bdi> · '+t(s[j+4],s[j+5])+'</p>';
+ }else{
+ text+='<label>'+ (i===2?t('Your response','پاسخ شما'):t('Speak aloud, then jot down key points','بلند پاسخ دهید و نکته‌های اصلی را بنویسید'))+'<textarea id="ex-draft-'+i+'" dir="ltr" lang="de" data-draft="'+(i-2)+'">'+safe(r.draft[i-2]||'')+'</textarea></label>';
+ if(r.checked)text+='<details><summary>'+t('Compare with a model','مقایسه با نمونه')+'</summary><p dir="ltr" lang="de">'+s[j+1]+'</p></details>';
+ }
+ return '<article>'+text+'</article>'
+ }).join('')+'<div class="ex-bar">'+(r.checked?'<strong>'+score+' / 2</strong>'+btn('retry',0,t('Retry both questions','تمرین دوبارهٔ دو سؤال')):btn('grade',0,t('Check answers','بررسی پاسخ‌ها')))+'<span role="status" id="ex-status"></span></div>';
+ }
+ main.addEventListener('input',e=>{
+ const b=e.target;
+ if(b.dataset.draft!=null&&b.closest('#exams')){saved[level].draft[+b.dataset.draft]=b.value;store()}
+ if(b.id==='ex-search'||b.id==='ex-filter'){term=byId('ex-search').value;tag=byId('ex-filter').value;byId('ex-posts').innerHTML=results()}
+ });
+ main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ex]');if(!b)return;
+ const i=+b.dataset.i,k=b.dataset.ex,r=saved[level];
+ if(k==='level'){level=i;mode=0}
+ if(k==='notes')mode=1;
+ if(k==='answer'){if(r.checked)return;r.a[Math.floor(i/2)]=i%2}
+ if(k==='grade'){if(![0,1].every(n=>[0,1].includes(r.a[n]))){byId('ex-status').textContent=t('Answer both questions first.','اول به هر دو سؤال پاسخ دهید.');return}r.checked=true}
+ if(k==='retry'){r.checked=false;r.a=[]}
+ store();query('#exams').innerHTML=body();query('[data-ex="'+k+'"][data-i="'+i+'"]')?.focus({preventScroll:true})
+ });
+ return {body};
+})();
+
+let homePanel=location.hash==='#exams'?'exams':location.hash==='#everyday'?'everyday':location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
+const homeSections={map:'.line-map',exams:'#exams',everyday:'#everyday',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
 let openedStory=false;
 function drawHomeStory(focus=''){
  const host=query('#home-story');
@@ -8616,12 +8698,13 @@ function setHomePanel(key){
   if(!story.firstChild)drawHomeStory();
  }else story.replaceChildren();
  const daily=query('#everyday');if(key==='everyday')daily.innerHTML=everyday.body();else daily.replaceChildren();
+ const room=query('#exams');if(key==='exams')room.innerHTML=exams.body();else room.replaceChildren();
  const clock=query('#time');
  if(key==='time'){
   if(!clock.firstChild)clock.innerHTML=timeLab.body();
  }else clock.replaceChildren();
- const link=['cases','time','everyday'].includes(key);
- if(link||['#cases','#time','#everyday'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
+ const link=['cases','time','everyday','exams'].includes(key);
+ if(link||['#cases','#time','#everyday','#exams'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
  for(const [name,sel] of Object.entries(homeSections)){
   const panel=query(sel);
   if(!panel)continue;
@@ -8633,9 +8716,9 @@ function setHomePanel(key){
  }
 }
 function showCaseLink(){
- if(['cases','time','everyday'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
+ if(['cases','time','everyday','exams'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
 }
-if(['#cases','#time','#everyday'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
+if(['#cases','#time','#everyday','#exams'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
 function homeNav(){
  const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
  return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
@@ -8645,7 +8728,7 @@ function homeNav(){
  <button data-panel="time"><svg class="trip-art" width="42" height="40" viewBox="0 0 42 40" fill="none" stroke="#262542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="32" height="29" rx="5" fill="#99dfc6"/><path d="M5 15h30M12 3v6m14-6v6"/><circle cx="27" cy="25" r="12" fill="#ffda87"/><path d="M27 18v7l5 3"/></svg>${voice('Dates & time','ساعت و تاریخ')}</button>
  <button data-panel="mini">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
  <button data-panel="atlas">${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
- <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button><button data-panel="everyday"><svg class="trip-art" aria-hidden="true" viewBox="0 0 42 40" stroke="#262542" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffc59d" d="M5 6h32v22H20L9 36v-8H5z"/><path d="M12 14h18M12 20h12"/></svg>${voice("Everyday","روزمره")}</button></div><section hidden id="everyday" aria-labelledby="ed-heading"></section><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="time" aria-labelledby="tm-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
+ <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button><button data-panel="everyday"><svg class="trip-art" aria-hidden="true" viewBox="0 0 42 40" stroke="#262542" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffc59d" d="M5 6h32v22H20L9 36v-8H5z"/><path d="M12 14h18M12 20h12"/></svg>${voice("Everyday","روزمره")}</button><button data-panel="exams"><svg class="trip-art" aria-hidden="true" viewBox="0 0 42 40" stroke="#262542" stroke-width="2.3" stroke-linejoin="round"><rect x="8" y="5" width="26" height="32" rx="4" fill="#adedd5"/><path fill="#fff" d="M15 3h12v6H15z"/><path fill="none" d="m14 19 4 4 10-10M14 30h14"/></svg>${voice("Exams","آزمون‌ها")}</button></div><section hidden id="exams" aria-labelledby="ex-title"></section><section hidden id="everyday" aria-labelledby="ed-heading"></section><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="time" aria-labelledby="tm-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
 }
 main.addEventListener('click',e=>{
  if(e.target.closest('#home-story [data-nav="home"]')){
