@@ -2774,120 +2774,120 @@ html[lang=fa] #home-story .exchange>:is(aside,section){direction:rtl}
 }
 
 /* One row on wide displays, two balanced rows on smaller screens. */
-@media(min-width:1061px){main .quick-trips{grid-template-columns:repeat(7,minmax(0,1fr))}}
-@media(min-width:1061px) and (max-width:1180px){main .quick-trips button,main .quick-trips button:hover{font-size:.85rem;gap:5px;padding-inline:3px}}
-@media(max-width:1060px){
+@media(min-width:1181px){main .quick-trips{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:1181px) and (max-width:1300px){main .quick-trips button,main .quick-trips button:hover{font-size:.85rem;gap:5px;padding-inline:3px}}
+@media(max-width:1180px){
  main .quick-trips{grid-template-columns:repeat(12,minmax(0,1fr))}
  main .quick-trips button{grid-column:span 3}
- main .quick-trips button:nth-child(n+5){grid-column:span 4}
+ main .quick-trips button:nth-child(n+5){grid-column:span 3}
 }
 @media(max-width:600px){
  main .quick-trips button,main .quick-trips button:hover{flex-direction:column;gap:3px;padding:6px 1px;line-height:1.28;font-size:.81rem;min-height:60px}
 }
 @media(max-width:395px){main .quick-trips button,main .quick-trips button:hover{font-size:.74rem;min-height:68px}}
 @media(max-width:345px){main .quick-trips button,main .quick-trips button:hover{min-height:76px}}
-#time{max-width:1080px;margin:0 auto 32px;line-height:1.55;overflow-wrap:anywhere;--tm-line:color-mix(in srgb,var(--ink) 18%,var(--surface))}
-#time .tm-top,#time .tm-tabs,#time .tm-strip,#time .tm-answers,#time .tm-controls,#time .tm-time{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
-#time .tm-top{justify-content:space-between;margin-bottom:24px;gap:16px}
-#time h2{margin:0;min-height:clamp(40px,5vw,60px);display:flex;align-items:center;font:normal clamp(2rem,4vw,3rem)/1.25 Georgia,serif;letter-spacing:-.03em}
-html[lang=fa] #time h2{font-family:inherit;font-weight:700;letter-spacing:0;font-size:clamp(1.7rem,3vw,2.4rem)}
-#time .tm-tabs{background:var(--surface);padding:5px;border:1px solid var(--line);border-radius:14px;gap:3px}
-#time button,#time select{font:inherit;font-size:.96rem;line-height:1.35;font-weight:600;cursor:pointer;border:1px solid var(--tm-line);border-radius:10px;padding:9px 14px;min-height:44px;background:var(--surface);color:var(--ink);box-shadow:none}
-#time .tm-tabs button,#time .tm-cal button{border-color:transparent}
-#time button:not(:disabled):hover{background:var(--tint);color:var(--violet-dark)}
-#time button[aria-pressed=true],#time .tm-go,#time .tm-cal button[aria-pressed=true]{color:var(--on-sea);background:var(--sea);border-color:var(--sea)}
-#time button:focus-visible,#time summary:focus-visible{outline:2px solid var(--violet-dark);outline-offset:1px}
-#time .tm-grid{direction:ltr;display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4.6vw,56px)}
-#time .tm-combine{margin-top:20px;padding:4px 18px 16px;border-inline-start:3px solid var(--sea);background:var(--surface);border-radius:0 12px 12px 0}
-#time .tm-combine .tm-line{border:0;padding-bottom:0}
-#time .tm-combine .tm-line div{font-size:clamp(1.13rem,2vw,1.42rem)}
-#time .tm-face,#time .tm-cal{background:var(--tint);border-radius:20px;display:grid;justify-items:center;gap:12px;padding:24px;min-width:0}
-#time .tm-clock{display:block;width:min(226px,100%);height:auto}
-#time .tm-time time{font:650 2rem/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:120px;text-align:center}
-#time .tm-time button{min-width:52px;font:600 1rem/1.2 system-ui}
-#time .tm-controls{width:100%;gap:16px}
-#time .tm-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
-#time select{height:auto;min-width:72px;padding:8px 10px}
-html[lang=fa] #time .tm-reading{direction:rtl}
-#time .tm-line{padding:14px 0;border-bottom:1px solid var(--line)}
-#time small{color:var(--muted);font-size:.94rem;display:block;margin-bottom:5px;font-weight:600}
-#time .tm-line div,#time .tm-quiz h3{margin:0;font:400 clamp(1.36rem,2.3vw,1.9rem)/1.4 Georgia,serif;color:var(--ink);letter-spacing:-.012em}
-#time b{color:var(--sea)}
-#time .tm-note{margin:16px 0 0;max-width:70ch;line-height:1.8}
-#time bdi{font-weight:600}
-#time .tm-strip{margin:22px 0;gap:8px}
-#time .tm-strip button{flex:1;min-width:max-content;font-variant-numeric:tabular-nums}
-#time .tm-list{border-top:1px solid var(--line);margin:18px 0 0}
-#time .tm-list+.tm-list{margin-top:0}
-#time summary{padding:16px 4px;cursor:pointer;color:var(--violet-dark);font-weight:650}
-#time table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:0;color:var(--ink);background:none}
-#time table :is(td,th){border:0;border-bottom:1px solid var(--line);white-space:normal;text-align:start;padding:14px 16px;font-size:1rem;background:none;color:inherit;line-height:1.7;vertical-align:middle}
-#time .tm-list th{width:34%;background:var(--surface);text-align:left}
-#time .tm-list caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-#time .tm-cal{display:block;padding:18px}
-#time .tm-cal caption{font:600 1rem/1.5 system-ui;color:var(--ink);padding:14px 0;text-align:center}
-#time .tm-cal table :is(th,td){text-align:center;padding:2px;border:0;height:44px;font:500 .92rem/1.2 system-ui}
-#time .tm-cal table th{height:30px;color:var(--muted)}
-#time .tm-cal abbr{text-decoration:none}
-#time .tm-cal button{width:100%;padding:5px;font:600 .94rem/1.2 system-ui}
-#time .tm-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:25px 0}
-#time .tm-day{display:grid;text-align:center;grid-template-rows:32px 32px auto;justify-items:center;align-items:center;font-size:.97rem}
-#time .tm-day:before{content:"";grid-row:2;width:12px;height:12px;background:var(--surface);border:3px solid var(--tm-line);border-radius:50%;z-index:1}
-#time .tm-day span{grid-row:1;color:var(--muted)}
-#time .tm-day bdi{grid-row:3}
-#time .tm-day.tm-on{color:var(--sea)}
-#time .tm-day.tm-on:before{background:var(--sea);border-color:var(--sea)}
-#time .tm-axis{position:absolute;inset:72px 10% auto;height:3px;background:var(--tm-line)}
-#time .tm-axis i{position:absolute;background:var(--sea);height:5px;top:-1px}
-#time .tm-axis i.tm-open:after{content:"";position:absolute;left:100%;width:32%;border-top:4px dotted var(--sea)}
-#time .tm-live{margin:16px auto 22px;max-width:760px;min-height:175px}
-#time .tm-order{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--tint);padding:25px 16px;border-radius:16px}
-#time .tm-order div{display:grid;text-align:center;gap:8px;flex:1}
-#time .tm-order time{font:600 clamp(1.45rem,3vw,2rem)/1.3 system-ui;color:var(--violet-dark)}
-#time .tm-order span{font-size:1.6rem}
-#time .tm-quiz{text-align:center;background:var(--surface);padding:clamp(20px,4vw,40px);max-width:750px;margin:auto;border-radius:18px}
-#time .tm-answers{margin:20px 0;gap:14px}
-#time .tm-answers button{min-width:120px;font-size:1.16rem;padding:12px 20px}
-#time .tm-answers button[aria-pressed=true]:not(:disabled){background:var(--correction);color:var(--error-ink);text-decoration:line-through;border-color:currentColor}
-#time .tm-feedback{min-height:88px;margin-bottom:16px}
-#time .tm-feedback p{margin:5px auto}
-#time .tm-quiz h3:not([lang]){font-family:inherit}
+:is(#time,#everyday){max-width:1080px;margin:0 auto 32px;line-height:1.55;overflow-wrap:anywhere;--tm-line:color-mix(in srgb,var(--ink) 18%,var(--surface))}
+:is(#time,#everyday) .tm-top,:is(#time,#everyday) .tm-tabs,:is(#time,#everyday) .tm-strip,:is(#time,#everyday) .tm-answers,:is(#time,#everyday) .tm-controls,:is(#time,#everyday) .tm-time{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+:is(#time,#everyday) .tm-top{justify-content:space-between;margin-bottom:24px;gap:16px}
+:is(#time,#everyday) h2{margin:0;min-height:clamp(40px,5vw,60px);display:flex;align-items:center;font:normal clamp(2rem,4vw,3rem)/1.25 Georgia,serif;letter-spacing:-.03em}
+html[lang=fa] :is(#time,#everyday) h2{font-family:inherit;font-weight:700;letter-spacing:0;font-size:clamp(1.7rem,3vw,2.4rem)}
+:is(#time,#everyday) .tm-tabs{background:var(--surface);padding:5px;border:1px solid var(--line);border-radius:14px;gap:3px}
+:is(#time,#everyday) button,:is(#time,#everyday) select{font:inherit;font-size:.96rem;line-height:1.35;font-weight:600;cursor:pointer;border:1px solid var(--tm-line);border-radius:10px;padding:9px 14px;min-height:44px;background:var(--surface);color:var(--ink);box-shadow:none}
+:is(#time,#everyday) .tm-tabs button,:is(#time,#everyday) .tm-cal button{border-color:transparent}
+:is(#time,#everyday) button:not(:disabled):hover{background:var(--tint);color:var(--violet-dark)}
+:is(#time,#everyday) button[aria-pressed=true],:is(#time,#everyday) .tm-go,:is(#time,#everyday) .tm-cal button[aria-pressed=true]{color:var(--on-sea);background:var(--sea);border-color:var(--sea)}
+:is(#time,#everyday) button:focus-visible,:is(#time,#everyday) summary:focus-visible{outline:2px solid var(--violet-dark);outline-offset:1px}
+:is(#time,#everyday) .tm-grid{direction:ltr;display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4.6vw,56px)}
+:is(#time,#everyday) .tm-combine{margin-top:20px;padding:4px 18px 16px;border-inline-start:3px solid var(--sea);background:var(--surface);border-radius:0 12px 12px 0}
+:is(#time,#everyday) .tm-combine .tm-line{border:0;padding-bottom:0}
+:is(#time,#everyday) .tm-combine .tm-line div{font-size:clamp(1.13rem,2vw,1.42rem)}
+:is(#time,#everyday) .tm-face,:is(#time,#everyday) .tm-cal{background:var(--tint);border-radius:20px;display:grid;justify-items:center;gap:12px;padding:24px;min-width:0}
+:is(#time,#everyday) .tm-clock{display:block;width:min(226px,100%);height:auto}
+:is(#time,#everyday) .tm-time time{font:650 2rem/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:120px;text-align:center}
+:is(#time,#everyday) .tm-time button{min-width:52px;font:600 1rem/1.2 system-ui}
+:is(#time,#everyday) .tm-controls{width:100%;gap:16px}
+:is(#time,#everyday) .tm-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+:is(#time,#everyday) select{height:auto;min-width:72px;padding:8px 10px}
+html[lang=fa] :is(#time,#everyday) .tm-reading{direction:rtl}
+:is(#time,#everyday) .tm-line{padding:14px 0;border-bottom:1px solid var(--line)}
+:is(#time,#everyday) small{color:var(--muted);font-size:.94rem;display:block;margin-bottom:5px;font-weight:600}
+:is(#time,#everyday) .tm-line div,:is(#time,#everyday) .tm-quiz h3{margin:0;font:400 clamp(1.36rem,2.3vw,1.9rem)/1.4 Georgia,serif;color:var(--ink);letter-spacing:-.012em}
+:is(#time,#everyday) b{color:var(--sea)}
+:is(#time,#everyday) .tm-note{margin:16px 0 0;max-width:70ch;line-height:1.8}
+:is(#time,#everyday) bdi{font-weight:600}
+:is(#time,#everyday) .tm-strip{margin:22px 0;gap:8px}
+:is(#time,#everyday) .tm-strip button{flex:1;min-width:max-content;font-variant-numeric:tabular-nums}
+:is(#time,#everyday) .tm-list{border-top:1px solid var(--line);margin:18px 0 0}
+:is(#time,#everyday) .tm-list+.tm-list{margin-top:0}
+:is(#time,#everyday) summary{padding:16px 4px;cursor:pointer;color:var(--violet-dark);font-weight:650}
+:is(#time,#everyday) table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:0;color:var(--ink);background:none}
+:is(#time,#everyday) table :is(td,th){border:0;border-bottom:1px solid var(--line);white-space:normal;text-align:start;padding:14px 16px;font-size:1rem;background:none;color:inherit;line-height:1.7;vertical-align:middle}
+:is(#time,#everyday) .tm-list th{width:34%;background:var(--surface);text-align:left}
+:is(#time,#everyday) .tm-list caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+:is(#time,#everyday) .tm-cal{display:block;padding:18px}
+:is(#time,#everyday) .tm-cal caption{font:600 1rem/1.5 system-ui;color:var(--ink);padding:14px 0;text-align:center}
+:is(#time,#everyday) .tm-cal table :is(th,td){text-align:center;padding:2px;border:0;height:44px;font:500 .92rem/1.2 system-ui}
+:is(#time,#everyday) .tm-cal table th{height:30px;color:var(--muted)}
+:is(#time,#everyday) .tm-cal abbr{text-decoration:none}
+:is(#time,#everyday) .tm-cal button{width:100%;padding:5px;font:600 .94rem/1.2 system-ui}
+:is(#time,#everyday) .tm-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:25px 0}
+:is(#time,#everyday) .tm-day{display:grid;text-align:center;grid-template-rows:32px 32px auto;justify-items:center;align-items:center;font-size:.97rem}
+:is(#time,#everyday) .tm-day:before{content:"";grid-row:2;width:12px;height:12px;background:var(--surface);border:3px solid var(--tm-line);border-radius:50%;z-index:1}
+:is(#time,#everyday) .tm-day span{grid-row:1;color:var(--muted)}
+:is(#time,#everyday) .tm-day bdi{grid-row:3}
+:is(#time,#everyday) .tm-day.tm-on{color:var(--sea)}
+:is(#time,#everyday) .tm-day.tm-on:before{background:var(--sea);border-color:var(--sea)}
+:is(#time,#everyday) .tm-axis{position:absolute;inset:72px 10% auto;height:3px;background:var(--tm-line)}
+:is(#time,#everyday) .tm-axis i{position:absolute;background:var(--sea);height:5px;top:-1px}
+:is(#time,#everyday) .tm-axis i.tm-open:after{content:"";position:absolute;left:100%;width:32%;border-top:4px dotted var(--sea)}
+:is(#time,#everyday) .tm-live{margin:16px auto 22px;max-width:760px;min-height:175px}
+:is(#time,#everyday) .tm-order{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--tint);padding:25px 16px;border-radius:16px}
+:is(#time,#everyday) .tm-order div{display:grid;text-align:center;gap:8px;flex:1}
+:is(#time,#everyday) .tm-order time{font:600 clamp(1.45rem,3vw,2rem)/1.3 system-ui;color:var(--violet-dark)}
+:is(#time,#everyday) .tm-order span{font-size:1.6rem}
+:is(#time,#everyday) .tm-quiz{text-align:center;background:var(--surface);padding:clamp(20px,4vw,40px);max-width:750px;margin:auto;border-radius:18px}
+:is(#time,#everyday) .tm-answers{margin:20px 0;gap:14px}
+:is(#time,#everyday) .tm-answers button{min-width:120px;font-size:1.16rem;padding:12px 20px}
+:is(#time,#everyday) .tm-answers button[aria-pressed=true]:not(:disabled){background:var(--correction);color:var(--error-ink);text-decoration:line-through;border-color:currentColor}
+:is(#time,#everyday) .tm-feedback{min-height:88px;margin-bottom:16px}
+:is(#time,#everyday) .tm-feedback p{margin:5px auto}
+:is(#time,#everyday) .tm-quiz h3:not([lang]){font-family:inherit}
 @media(max-width:820px){
- #time .tm-grid{grid-template-columns:100%;max-width:540px;margin:auto;gap:8px}
- #time .tm-top{justify-content:center;gap:12px;margin-bottom:14px}
- #time .tm-face{grid-template-columns:1fr 1fr;padding:16px}
- #time .tm-face svg{grid-row:1/3;max-width:176px}
- #time .tm-face .tm-time{display:grid;grid-template-columns:auto auto;gap:4px 8px}
- #time .tm-time time{grid-area:1/1/2/3;font-size:1.6rem}
- #time .tm-face .tm-controls{gap:5px}
- #time .tm-face .tm-controls label{width:100%;justify-content:space-between;font-size:.84rem}
- #time .tm-strip button{padding-inline:10px}
- #time .tm-cal table td,#time .tm-cal button{min-height:38px;height:38px}
+ :is(#time,#everyday) .tm-grid{grid-template-columns:100%;max-width:540px;margin:auto;gap:8px}
+ :is(#time,#everyday) .tm-top{justify-content:center;gap:12px;margin-bottom:14px}
+ :is(#time,#everyday) .tm-face{grid-template-columns:1fr 1fr;padding:16px}
+ :is(#time,#everyday) .tm-face svg{grid-row:1/3;max-width:176px}
+ :is(#time,#everyday) .tm-face .tm-time{display:grid;grid-template-columns:auto auto;gap:4px 8px}
+ :is(#time,#everyday) .tm-time time{grid-area:1/1/2/3;font-size:1.6rem}
+ :is(#time,#everyday) .tm-face .tm-controls{gap:5px}
+ :is(#time,#everyday) .tm-face .tm-controls label{width:100%;justify-content:space-between;font-size:.84rem}
+ :is(#time,#everyday) .tm-strip button{padding-inline:10px}
+ :is(#time,#everyday) .tm-cal table td,:is(#time,#everyday) .tm-cal button{min-height:38px;height:38px}
 }
 @media(max-width:610px){
- #time .tm-tabs{width:100%;display:grid;grid-template-columns:repeat(6,1fr)}
- #time .tm-tabs button{grid-column:span 2;font-size:.88rem;padding:7px 3px}
- #time .tm-tabs button:nth-child(n+4){grid-column:span 3}
- #time .tm-cal{padding:12px 8px}
- #time .tm-track{grid-template-columns:1fr;padding:14px 0}
- #time .tm-day{grid-template-columns:46% 8% 46%;grid-template-rows:42px}
- #time .tm-day:before,#time .tm-day span,#time .tm-day bdi{grid-row:1}
- #time .tm-day:before{grid-column:2}
- #time .tm-day span{grid-column:1}
- #time .tm-day bdi{grid-column:3}
- #time .tm-axis{inset:35px auto auto 50%;width:168px;transform:rotate(90deg);transform-origin:0 0}
- #time .tm-list :is(td,th){padding:10px 8px;font-size:.91rem}
- #time .tm-list th{width:37%}
- #time .tm-order{gap:6px;padding:18px 7px}
- #time .tm-order bdi{font-size:.88rem}
+ :is(#time,#everyday) .tm-tabs{width:100%;display:grid;grid-template-columns:repeat(6,1fr)}
+ :is(#time,#everyday) .tm-tabs button{grid-column:span 2;font-size:.88rem;padding:7px 3px}
+ :is(#time,#everyday) .tm-tabs button:nth-child(n+4){grid-column:span 3}
+ :is(#time,#everyday) .tm-cal{padding:12px 8px}
+ :is(#time,#everyday) .tm-track{grid-template-columns:1fr;padding:14px 0}
+ :is(#time,#everyday) .tm-day{grid-template-columns:46% 8% 46%;grid-template-rows:42px}
+ :is(#time,#everyday) .tm-day:before,:is(#time,#everyday) .tm-day span,:is(#time,#everyday) .tm-day bdi{grid-row:1}
+ :is(#time,#everyday) .tm-day:before{grid-column:2}
+ :is(#time,#everyday) .tm-day span{grid-column:1}
+ :is(#time,#everyday) .tm-day bdi{grid-column:3}
+ :is(#time,#everyday) .tm-axis{inset:35px auto auto 50%;width:168px;transform:rotate(90deg);transform-origin:0 0}
+ :is(#time,#everyday) .tm-list :is(td,th){padding:10px 8px;font-size:.91rem}
+ :is(#time,#everyday) .tm-list th{width:37%}
+ :is(#time,#everyday) .tm-order{gap:6px;padding:18px 7px}
+ :is(#time,#everyday) .tm-order bdi{font-size:.88rem}
 }
 @media(max-width:410px){
- #time .tm-face{padding:12px 9px;gap:7px;grid-template-columns:minmax(0,1fr) 128px}
- #time .tm-controls label{gap:3px}
- #time .tm-face select{min-width:62px;padding:6px}
- #time .tm-tabs button{font-size:.8rem}
+ :is(#time,#everyday) .tm-face{padding:12px 9px;gap:7px;grid-template-columns:minmax(0,1fr) 128px}
+ :is(#time,#everyday) .tm-controls label{gap:3px}
+ :is(#time,#everyday) .tm-face select{min-width:62px;padding:6px}
+ :is(#time,#everyday) .tm-tabs button{font-size:.8rem}
 }
-@media print{#time .tm-list>table{display:table}#time .tm-tabs{display:none}}
+@media print{:is(#time,#everyday) .tm-list>table{display:table}:is(#time,#everyday) .tm-tabs{display:none}}
 
 </style>
 </head><body>
@@ -8535,8 +8535,56 @@ const timeLab=(()=>{
  return {body,link,tell,yearWord,ordinal,weekDay,countDays};
 })();
 
-let homePanel=location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
-const homeSections={map:'.line-map',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
+const everydayRows=[["Exact time","ساعت دقیق","Der Bus fährt ___ sieben Uhr ab.","um","am","Use um for a clock time.","برای ساعت از um استفاده کنید."],["Eight sharp","رأس ساعت هشت","Wir starten ___ acht.","Punkt","gegen","Punkt means exactly. Gegen allows some leeway.","Punkt یعنی دقیقاً و gegen یعنی حدود."],["Around noon","حدود ظهر","Ich komme ___ zwölf Uhr.","gegen","Punkt","Gegen gives an approximate time.","برای ساعت تقریبی از gegen استفاده می‌کنیم."],["About two hours","حدود دو ساعت","Die Fahrt dauert ___ zwei Stunden.","rund","um","Rund estimates a quantity or duration.","rund مقدار یا مدت تقریبی را نشان می‌دهد."],["Open 24 hours","شبانه‌روز باز است","Die Apotheke ist rund ___ die Uhr geöffnet.","um","an","Rund um die Uhr means all day and night.","عبارت rund um die Uhr یعنی شبانه‌روزی."],["A quarter to six","یک ربع به شش","Es ist Viertel ___ sechs.","vor","nach","Count fifteen minutes back from six.","از شش یک ربع به عقب برگردید."],["One brother","یک برادر","Ich habe ___ Bruder.","einen","ein","Haben takes a direct object. Bruder is masculine.","بعد از haben مفعول مذکر آکوزاتیو می‌گیرد."],["Introduce your sister","معرفی خواهر","Das ist ___ Schwester.","meine","meinen","Schwester is feminine. After sein the identity stays nominative.","Schwester مؤنث است و بعد از sein حالت فاعلی دارد."],["Order politely","سفارش مؤدبانه","Ich ___ bitte einen Tee.","möchte","möchtest","Ich takes möchte. Du takes möchtest.","با ich می‌گوییم möchte و با du می‌گوییم möchtest."],["With a salad","همراه سالاد","Ich nehme die Suppe mit ___ Salat.","einem","einen","Mit takes dative.","بعد از mit داتیو می‌آید."],["Without onions","بدون پیاز","Bitte ohne ___ Zwiebeln.","die","den","Ohne takes accusative. The plural article stays die.","بعد از ohne آکوزاتیو می‌آید و حرف تعریف جمع die است."],["Separate bills","پرداخت جداگانه","Wir möchten ___ bezahlen.","getrennt","zusammen","Getrennt means separately. Zusammen means together.","getrennt یعنی جداگانه و zusammen یعنی با هم."],["The shirt is too tight","پیراهن زیادی تنگ است","Das Hemd ist ___ eng.","zu","zum","Zu before an adjective means too.","قبل از صفت، zu یعنی بیش از حد."],["A larger size","یک سایز بزرگ‌تر","Haben Sie das eine Nummer ___?","größer","größte","A comparison needs größer.","برای مقایسه از größer استفاده می‌کنیم."],["I like the shoes","از کفش‌ها خوشم می‌آید","Die Schuhe gefallen ___.","mir","mich","The shoes are the subject. The person takes dative.","کفش‌ها فاعل‌اند و شخص با gefallen داتیو می‌گیرد."],["View a flat","بازدید از خانه","Wann kann ich die Wohnung ___?","besichtigen","besichtige","The modal carries the ending. The second verb stays infinitive.","با فعل وجهی، فعل دوم به صورت مصدر می‌آید."],["Move the chair","صندلی را کنار پنجره بگذار","Stell den Stuhl ans ___.","Fenster","Fenstern","Ans combines an and das. Fenster is singular here.","ans همان an das است و Fenster اینجا مفرد است."],["Already by the window","صندلی کنار پنجره است","Der Stuhl steht ___ Fenster.","am","ans","A location with an takes dative, here an dem.","برای مکان ثابت، an با داتیو می‌آید و an dem می‌شود am."],["A repair in progress","تعمیر در حال انجام است","Die Heizung ___ gerade repariert.","wird","hat","The action passive uses werden and a participle.","مجهول فرایندی با werden و قسمت سوم فعل ساخته می‌شود."],["A completed repair yesterday","تعمیر دیروز انجام شد","Das Fenster ___ gestern repariert.","wurde","warst","The past passive with a singular subject takes wurde.","برای مجهول گذشته با فاعل مفرد از wurde استفاده کنید."],["The door is now locked","در اکنون قفل است","Die Tür ___ jetzt abgeschlossen.","ist","hat","Sein describes the resulting state.","فعل sein وضعیت حاصل از کار را نشان می‌دهد."],["Have someone fix it","تعمیر را به کسی بسپارید","Ich lasse den Hahn ___.","reparieren","zu reparieren","Lassen takes an infinitive without zu.","بعد از lassen مصدر بدون zu می‌آید."],["No need to come","لازم نیست بیایی","Du brauchst nicht ___ kommen.","zu","für","Nicht brauchen normally takes zu in standard written German.","در آلمانی معیار نوشتاری معمولاً بعد از nicht brauchen از zu استفاده می‌کنیم."],["Despite the rent","با وجود اجارهٔ بالا","Obwohl die Miete hoch ___, bleiben wir.","ist","sein","Obwohl sends the finite verb to the end of its clause.","بعد از obwohl فعل صرف‌شده آخر جمله‌واره می‌آید."],["Either bus or train","یا اتوبوس یا قطار","Wir nehmen entweder den Bus ___ den Zug.","oder","noch","Entweder pairs with oder.","entweder و oder یک جفت‌اند."],["Neither cash nor card","نه پول نقد نه کارت","Ich habe weder Bargeld ___ eine Karte dabei.","noch","oder","Weder pairs with noch to rule out both.","weder و noch هر دو گزینه را نفی می‌کنند."],["Waiting for the connection","منتظر قطار بعدی","Wir warten ___ den Anschlusszug.","auf","an","Learn warten auf with accusative.","ترکیب warten auf آکوزاتیو می‌گیرد."],["Ask about the train","پرسش دربارهٔ قطار","___ wartest du? Auf den Zug.","Worauf","Woran","For a thing use wo plus r before the vowel in auf.","برای پرسش دربارهٔ چیزها، بین wo و auf حرف r می‌آید."],["Tickets bought first","اول بلیت خریدیم","Nachdem wir die Tickets gekauft ___, stiegen wir ein.","hatten","waren","Kaufen uses haben. The earlier event is in the past perfect.","kaufen با haben می‌آید. کار زودتر در گذشتهٔ بعید است."],["The train is late","قطار تأخیر دارد","Der Zug hat Verspätung. Deshalb ___ später.","komme ich","ich komme","Deshalb fills the first slot. Put the verb next.","deshalb جایگاه اول را می‌گیرد. بعد از آن فعل می‌آید."],["Apply to a company","درخواست کار در یک شرکت","Ich bewerbe mich ___ einer Firma.","bei","um","Bei names the employer. Um introduces the position.","با bei کارفرما و با um موقعیت شغلی را می‌گوییم."],["Prepare for an interview","آمادگی برای مصاحبه","Ich bereite mich ___ das Gespräch vor.","auf","über","The pattern is sich auf etwas vorbereiten.","ترکیب درست sich auf etwas vorbereiten است."],["Looking forward to tomorrow","مشتاق جلسهٔ فردا هستم","Ich freue mich ___ das Treffen morgen.","auf","mit","Use sich freuen auf for anticipation.","برای اشتیاق به اتفاق آینده از sich freuen auf استفاده می‌کنیم."],["Glad about the invitation just received","از دعوتی که همین حالا رسید خوشحالم","Ich freue mich ___ die Einladung, die gerade angekommen ist.","über","an","Über names the reason for your present happiness.","über دلیل خوشحالی فعلی را نشان می‌دهد."],["Handle registration","رسیدگی به ثبت‌نام","Ich kümmere mich ___ die Anmeldung.","um","mit","Sich kümmern um takes accusative.","ترکیب sich kümmern um آکوزاتیو می‌گیرد."],["As soon as I finish","به‌محض اینکه تمام کنم","Sobald ich fertig bin, ___ dir Bescheid.","sage ich","ich sage","The entire first clause takes one slot. The main verb comes next.","کل جمله‌وارهٔ اول یک جایگاه است. بعد از ویرگول فعل اصلی می‌آید."]];
+const everyday=(()=>{
+ const topics=[['Times','زمان'],['At the café','کافه'],['Shopping & housing','خرید و خانه'],['Repairs','تعمیرات'],['Travel','سفر'],['Applications','درخواست کار']];
+ let group=0;
+ const rounds=[],key='berlin-everyday-1';
+ function fresh(){return {ids:[0,1,2,3,4,5],choice:-1,flip:Math.random()<.5,miss:[]}}
+ for(let i=0;i<6;i++)rounds.push(fresh());
+ try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ for(let i=0;i<6;i++){
+ const r=saved.rounds[i];
+ if([r.ids,r.miss].every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>=0&&n<6))&&[-1,0,1].includes(r.choice))rounds[i]=r;
+ }
+ if(Number.isInteger(saved.group)&&topics[saved.group])group=saved.group;
+ }catch{}
+ function body(){
+ const t=voice,r=rounds[group],q=everydayRows[6*group+r.ids[0]],done=r.choice===0;
+ const btn=(k,i,label,attrs='')=>`<button data-ed="${k}" data-i="${i}" ${attrs}>${label}</button>`;
+ const choice=i=>btn('answer',i,q[3+i],'lang="de" aria-pressed="'+(i===r.choice)+'" '+(done?'disabled':''));
+ return `<div class="tm-top"><h2 id="ed-heading">${t('Everyday German','آلمانی روزمره')}</h2></div>
+ <div class="tm-strip">${topics.map((v,i)=>btn('topic',i,t(...v),'aria-pressed="'+(i===group)+'"')).join('')}</div>
+ <div class="tm-quiz">${!q?`<h3 tabindex="-1">${t('Round complete','پایان تمرین')}</h3><p><bdi>${6-r.miss.length} / 6</bdi> · ${t('right on the first try','پاسخ درست در تلاش اول')}</p>${btn('reset',0,t('Again','تکرار'))} ${btn('topic',(group+1)%6,t('Next topic','موضوع بعدی'),'class="tm-go"')}`:
+ `<small>${r.miss.includes(r.ids[0])?t('Review','مرور'):t('Remaining','باقی‌مانده')} · ${r.ids.length}</small><p>${t(q[0],q[1])}</p>
+ <h3 lang="de" dir="ltr" tabindex="-1">${q[2].replace('___',done?'<b>'+q[3]+'</b>':'___')}</h3>
+ <div dir="ltr" class="tm-answers">${r.flip?choice(1)+choice(0):choice(0)+choice(1)}</div>
+ <div class="tm-feedback" role="status">${r.choice===-1?'':'<strong>'+(done?t('Correct','درست است'):t('Try again','دوباره امتحان کنید'))+'</strong><p>'+visText(t(q[5],q[6])).replace(/[A-Za-zÄÖÜäöüß]+(?: [A-Za-zÄÖÜäöüß]+)*/g,x=>language==='fa'?'<bdi lang="de">'+x+'</bdi>':x)+'</p>'}</div>
+ ${done?btn('next',0,t('Next','بعدی'),'class="tm-go"'):''}`}</div>`;
+ }
+ main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ed]');if(!b)return;
+ const r=rounds[group],k=b.dataset.ed,i=+b.dataset.i;
+ let target='h3';
+ if(k==='topic'){group=i;target='.tm-strip [aria-pressed=true]'}
+ if(k==='reset')rounds[group]=fresh();
+ if(k==='answer'){
+ if(r.choice===0||r.choice===i)return;
+ r.choice=i;
+ if(i){if(!r.miss.includes(r.ids[0]))r.miss.push(r.ids[0]);r.ids.splice(3,0,r.ids[0]);}
+ chime(i?'retry':'yes');target=i?'[data-ed=answer][aria-pressed=true]':'[data-ed=next]';
+ }
+ if(k==='next'){r.ids.shift();r.choice=-1;r.flip=Math.random()<.5}
+ try{localStorage.setItem(key,JSON.stringify({rounds,group}))}catch{}
+ const host=query('#everyday');host.innerHTML=body();query(target,host)?.focus({preventScroll:true});
+ });
+ window.addEventListener('hashchange',()=>{if(location.hash==='#everyday'){homePanel='everyday';go('home');showCaseLink()}});
+ return {body};
+})();
+
+let homePanel=location.hash==='#everyday'?'everyday':location.hash==='#time'?'time':location.hash==='#cases'?'cases':'map';
+const homeSections={map:'.line-map',everyday:'#everyday',cases:'#cases',time:'#time',visual:'#visual-room',mini:'#pairs',atlas:'.studio',story:'#home-story'};
 let openedStory=false;
 function drawHomeStory(focus=''){
  const host=query('#home-story');
@@ -8567,12 +8615,13 @@ function setHomePanel(key){
  if(key==='story'){
   if(!story.firstChild)drawHomeStory();
  }else story.replaceChildren();
+ const daily=query('#everyday');if(key==='everyday')daily.innerHTML=everyday.body();else daily.replaceChildren();
  const clock=query('#time');
  if(key==='time'){
   if(!clock.firstChild)clock.innerHTML=timeLab.body();
  }else clock.replaceChildren();
- const link=['cases','time'].includes(key);
- if(link||['#cases','#time'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
+ const link=['cases','time','everyday'].includes(key);
+ if(link||['#cases','#time','#everyday'].includes(location.hash))try{history.replaceState(null,'',link?'#'+key:location.href.split('#')[0])}catch{}
  for(const [name,sel] of Object.entries(homeSections)){
   const panel=query(sel);
   if(!panel)continue;
@@ -8584,9 +8633,9 @@ function setHomePanel(key){
  }
 }
 function showCaseLink(){
- if(['cases','time'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
+ if(['cases','time','everyday'].includes(homePanel)&&view==='home')query('.quick-trips')?.scrollIntoView({block:'start',behavior:'instant'});
 }
-if(['#cases','#time'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
+if(['#cases','#time','#everyday'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(showCaseLink),{once:true});
 function homeNav(){
  const mapIcon='<svg class="trip-art" aria-hidden="true" width="42" height="40" viewBox="0 0 42 40" fill="#a4cdf9" stroke="#25467a" stroke-width="2.5"><path d="M10 8h19a6 6 0 0 1 0 12H14a6 6 0 0 0 0 12h17" fill="none"/><circle cx="10" cy="8" r="5"/><circle cx="21" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></svg>';
  return `<div class="quick-trips" role="group" aria-label="${voice('Activities','فعالیت‌ها')}">
@@ -8596,7 +8645,7 @@ function homeNav(){
  <button data-panel="time"><svg class="trip-art" width="42" height="40" viewBox="0 0 42 40" fill="none" stroke="#262542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="32" height="29" rx="5" fill="#99dfc6"/><path d="M5 15h30M12 3v6m14-6v6"/><circle cx="27" cy="25" r="12" fill="#ffda87"/><path d="M27 18v7l5 3"/></svg>${voice('Dates & time','ساعت و تاریخ')}</button>
  <button data-panel="mini">${tripIcon(0)}${voice('Mini lessons','درس کوتاه')}</button>
  <button data-panel="atlas">${tripIcon(2)}${voice('Sentences','جمله‌ها')}</button>
- <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button></div><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="time" aria-labelledby="tm-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
+ <button class="story-link" data-panel="story">${tripIcon(1)}${voice('Story','داستان')}</button><button data-panel="everyday"><svg class="trip-art" aria-hidden="true" viewBox="0 0 42 40" stroke="#262542" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffc59d" d="M5 6h32v22H20L9 36v-8H5z"/><path d="M12 14h18M12 20h12"/></svg>${voice("Everyday","روزمره")}</button></div><section hidden id="everyday" aria-labelledby="ed-heading"></section><section hidden id="cases" aria-labelledby="cx-title"></section><section hidden id="time" aria-labelledby="tm-title"></section><section hidden id="home-story" aria-labelledby="story-title"></section>`;
 }
 main.addEventListener('click',e=>{
  if(e.target.closest('#home-story [data-nav="home"]')){
