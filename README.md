@@ -1,44 +1,58 @@
-# Berlin Lines
+<div dir="rtl">
 
-[Open Berlin Lines](https://atomicglance.github.io/berlin-lines/) · [فارسی](#فارسی)
+# خطوط برلین | Berlin Lines
 
-A German grammar workbook for English and Persian speakers. Each line on the Berlin map is a level, from A1 to B2. Each stop is a short unit.
+**[شروع تمرین به فارسی](https://atomicglance.github.io/berlin-lines/?lang=fa)** · [۳۰ درس منتخب](https://atomicglance.github.io/berlin-lines/?lang=fa#study) · [دانلود نسخهٔ آفلاین](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html)
 
-![A yellow train crosses the Spree at sunset above the course map](preview.png)
+تا حالا شده وسط حرف زدن به آلمانی مکث کنی و از خودت بپرسی «اینجا باید بگم *im Park* یا *in den Park*؟»
 
-### Where to start
+این دو جمله رو ببین.
 
-- **Placement test** suggests a starting point.
-- Pick a unit on the **Map** or compare two phrases in **Mini lessons**.
-- **Pictures** has 48 illustrated comparisons. Choose **Picture quiz** to match a sentence to a scene.
-- [**Dates & time**](https://atomicglance.github.io/berlin-lines/#time) lets you set the clock, pick a date and see the two together in an appointment. Compare *seit*, *vor* and *in* on a timeline, then try the 48 questions.
-- [**Akkusativ vs. Dativ**](https://atomicglance.github.io/berlin-lines/#cases) starts with a bike ride. Compare *in den Park* and *im Park*, then try a mixed round or practise one of six pairs. A mistake brings back the sentence and another example of the same rule.
-- **Sentences** shows how word order changes meaning.
-- **Cheat sheets** includes [138 topics and 48 quick checks](coverage.md). Try searching for *dennoch*.
-- **Review** brings topics back after a break.
+<p dir="ltr"><strong>Ich fahre mit dem Rad in den Park.</strong></p>
 
-Switch languages with **Alt + L**. Tap the speaker to mute or the arrow beside it to adjust the sound. Reading sentences aloud needs a German voice on your device.
+با دوچرخه می‌رم توی پارک.
 
-### Using it offline
+<p dir="ltr"><strong>Ich fahre mit dem Rad im Park.</strong></p>
 
-Download [index.html](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html) and open it in a browser. The lessons, illustrations, font and sounds are built in.
+دارم توی پارک دوچرخه‌سواری می‌کنم.
 
-Progress stays in the browser you use. To move course progress between devices or editions, export a backup from **Progress** and import it in the other copy. The separate practice rounds in **Cases** and **Dates & time** stay in the current browser.
+در هر دو جمله در حال حرکتی. فرقش اینه که توی اولی پارک مقصدته و توی دومی از قبل توی پارکی. [اینجا می‌تونی فرقشون رو ببینی و خودت امتحان کنی.](https://atomicglance.github.io/berlin-lines/?lang=fa#cases)
 
-The writing checker uses local grammar rules and examples. It can miss mistakes or be unsure about a good sentence. The placement test is a starting point for study, not a certificate.
+خطوط برلین رو برای همین مکث‌های وسط جمله ساختم. اینجا می‌تونی از A1 تا B2 دستور زبان آلمانی رو با مثال و تصویر تمرین کنی. توضیح‌ها فارسی یا انگلیسی‌ان و جمله‌هایی که می‌سازی آلمانی می‌مونن.
 
-### فارسی
+![صفحهٔ فارسی خطوط برلین با قطار زرد و نقشهٔ چهار سطح دوره](preview-fa.png)
 
-در بخش [ساعت و تاریخ](https://atomicglance.github.io/berlin-lines/#time) ساعت را تنظیم کنید و از تقویم یک روز را انتخاب کنید. حالا ببینید چطور برای همان روز و ساعت قرار می‌گذاریم. در چهار مجموعهٔ دوازده‌سؤالی می‌توانید خواندن ساعت و تاریخ، مدت و مهلت و ترتیب رویدادها را تمرین کنید.
+## از کجا شروع کنم؟
 
-با آزمون تعیین سطح شروع کنید یا از روی نقشه درس دلخواهتان را انتخاب کنید. در «تصویرها» می‌توانید دو جمله را مقایسه کنید و در «آزمون تصویری» تصویر درست را پیدا کنید.
+- **تازه شروع کردی؟** روی نقشه ایستگاه اول خط A1 رو بزن. اولین تمرین دربارهٔ معرفی خودته.
+- **قبلاً آلمانی خوندی؟** «تعیین سطح» رو امتحان کن تا برای شروع یه پیشنهاد بگیری. نتیجه‌اش فقط راهنمای تمرینه.
+- **چند دقیقه وقت داری؟** از [منتخب‌ها](https://atomicglance.github.io/berlin-lines/?lang=fa#study) سطح خودت رو انتخاب کن. مثلاً یاد بگیر چطور یه آگهی اجاره رو بخونی یا دعوتی رو مؤدبانه رد کنی.
+- **برای آزمون آماده می‌شی؟** توی [آزمون‌ها](https://atomicglance.github.io/berlin-lines/?lang=fa#exams) هشت تمرین کوتاه و غیررسمی هست. برای خواندن و شنیدن نمره می‌گیری. برای نوشتن و صحبت کردن می‌تونی جوابت رو با نمونه مقایسه کنی.
 
-در بخش [حالت‌ها](https://atomicglance.github.io/berlin-lines/#cases) ببینید چرا برای ورود به پارک می‌گوییم *in den Park* و برای دوچرخه‌سواری داخل پارک می‌گوییم *im Park*. اگر اشتباه کنید، همان نکته را با یک مثال دیگر هم تمرین می‌کنید. تمرین‌های این بخش فقط در همین مرورگر ذخیره می‌شوند.
+## اگه یه نکته هنوز جا نیفتاده
 
-در راهنمای دستور زبان، [۱۳۸ مبحث و ۴۸ تمرین کوتاه](coverage.md) دارید. برای نمونه، واژهٔ dennoch را جست‌وجو کنید.
+توی «راهنماهای دستور زبان» بین [۱۳۸ مبحث](coverage.md) جست‌وجو کن. مثلاً *dennoch* رو بنویس. برای تمرین [ساعت و تاریخ](https://atomicglance.github.io/berlin-lines/?lang=fa#time) هم می‌تونی عقربه‌ها رو جابه‌جا کنی و ببینی قرارت رو چطور باید بگی.
 
-پیشرفتتان در همین مرورگر ذخیره می‌شود. اگر می‌خواهید تمرین را روی دستگاه دیگری ادامه بدهید یا از نسخهٔ آنلاین به نسخهٔ آفلاین بروید، اول در بخش «پیشرفت» یک نسخهٔ پشتیبان بگیرید و بعد آن را در مرورگر مقصد باز کنید.
+بخش نوشتن با چند قاعده و مثال، جمله‌ات رو بررسی می‌کنه. ممکنه اشتباهی از چشمش دور بمونه یا یه جواب درست رو نشناسه. اگه به چنین موردی برخوردی، [همون جمله و بازخوردی که گرفتی رو اینجا بنویس](https://github.com/AtomicGlance/berlin-lines/issues/new). فارسی هم کاملاً خوبه.
 
-### Type
+## بدون اینترنت هم می‌شه؟
 
-The Persian text uses [Vazirmatn](https://github.com/rastikerdar/vazirmatn). Its SIL Open Font License is included in the HTML.
+آره. [این فایل رو دانلود کن](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html) و با مرورگرت باز کن. درس‌ها، تصویرها و قلم فارسی داخل همین یک فایل هستن. برای شنیدن تلفظ جمله‌ها لازمه دستگاهت صدای آلمانی داشته باشه.
+
+پیشرفتت توی مرورگر ذخیره می‌شه. قبل از عوض کردن دستگاه یا رفتن از سایت به نسخهٔ آفلاین، از بخش «پیشرفت» پشتیبان بگیر و توی نسخهٔ جدید واردش کن. این پشتیبان برای مسیر اصلی دوره‌ست. روی انتقال تمرین‌های جانبی و پیش‌نویس آزمون‌ها حساب نکن.
+
+برای عوض کردن زبان، بالای صفحه «فارسی» یا «EN» رو انتخاب کن. میان‌برش هم <kbd>Alt</kbd> + <kbd>L</kbd> هست.
+
+</div>
+
+---
+
+## English
+
+[Open Berlin Lines in English](https://atomicglance.github.io/berlin-lines/?lang=en) · [Study Picks](https://atomicglance.github.io/berlin-lines/?lang=en#study) · [Download the offline workbook](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html)
+
+Berlin Lines is a German grammar workbook for Persian and English speakers. Follow the A1–B2 map, try the placement test, or start with a single question like [why a bike ride can take either the accusative or the dative](https://atomicglance.github.io/berlin-lines/?lang=en#cases).
+
+Switch languages with **Alt + L**. Progress stays in your browser. Use **Progress** to back up the main course before changing devices. Exam drafts and separate practice activities stay local. The writing checker uses local rules and can miss valid alternatives.
+
+Persian typography uses [Vazirmatn](https://github.com/rastikerdar/vazirmatn). Its SIL Open Font License is included in the HTML.
