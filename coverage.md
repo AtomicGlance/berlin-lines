@@ -1,6 +1,6 @@
 # Berlin Lines · Bilingual grammar index
 
-48 units · 138 topics · 1,053 adaptive exercises · 48 quick checks
+60 units · 174 topics · 1,269 adaptive exercises · 84 quick checks
 
 Search either topic title or a German expression in **Cheat sheets**. Quick checks give feedback without changing your mastery score.
 
@@ -12,6 +12,7 @@ A1 | 31 | 252 | 12
 A2 | 36 | 282 | 12
 B1 | 36 | 266 | 12
 B2 | 35 | 253 | 12
+C1 | 36 | 216 | 36
 
 ## [Dates and time](https://atomicglance.github.io/berlin-lines/#time)
 
@@ -204,3 +205,107 @@ B2.11.2 | Modal particles and correlative es | ذره‌های گفتاری و �
 B2.11.3 | Position after the closing verb bracket | جایگاه بعد از پایانِ چارچوب فعلی | 7 | Nachfeld
 B2.12.1 | Paired connectors and parallel structure | پیوندهای دوتایی و عبارت‌های هم‌ساخت | 7 | —
 B2.12.2 | Cohesion, reference and punctuation | انسجام، ارجاع و نشانه‌گذاری | 7 | dennoch
+
+## C1
+
+[Course](https://atomicglance.github.io/berlin-lines/#course/C1) · [Study Picks](https://atomicglance.github.io/berlin-lines/#study/C1) · [Writing](https://atomicglance.github.io/berlin-lines/#writing/C1) · [Practice exams](https://atomicglance.github.io/berlin-lines/#exams/9)
+
+The sequence revisits earlier structures in formal, academic and professional contexts. Topics include nominal style, verb–noun combinations and precise attribution. For comparison see [Hueber’s Sicher! C1 grammar overview](https://exercises.hueber.de/media/36/Sicher_C1_Grammatikuebersicht.pdf). The two short practice sets are original, unofficial exercises.
+
+در هر درس ابتدا مثال و خطای رایج را مقایسه کن. بعد سراغ تمرین‌های جای‌خالی، تشخیص معنی و اصلاح جمله برو. روی شمارهٔ هر مبحث بزن تا راهنمای همان درس باز شود.
+
+### Report without endorsing · نقل قول بدون تأیید
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.01.1](https://atomicglance.github.io/berlin-lines/#reference/C1.01.1) | Indirect speech across time | زمان در نقل غیرمستقیم | 6
+[C1.01.2](https://atomicglance.github.io/berlin-lines/#reference/C1.01.2) | Substitute forms in reported speech | صورت جایگزین در نقل قول | 6
+[C1.01.3](https://atomicglance.github.io/berlin-lines/#reference/C1.01.3) | Hearsay and personal claims | شنیده‌ها و ادعای شخصی | 6
+
+### Weigh the evidence · سنجش شواهد
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.02.1](https://atomicglance.github.io/berlin-lines/#reference/C1.02.1) | Degrees of probability | درجهٔ احتمال | 6
+[C1.02.2](https://atomicglance.github.io/berlin-lines/#reference/C1.02.2) | Past deductions | حدس دربارهٔ گذشته | 6
+[C1.02.3](https://atomicglance.github.io/berlin-lines/#reference/C1.02.3) | Future perfect as inference | آیندهٔ کامل برای بیان حدس | 6
+
+### Unreal situations · موقعیت‌های خلاف واقع
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.03.1](https://atomicglance.github.io/berlin-lines/#reference/C1.03.1) | Mixed conditionals | شرط و نتیجه در دو زمان | 6
+[C1.03.2](https://atomicglance.github.io/berlin-lines/#reference/C1.03.2) | Conditions without wenn | شرط بدون wenn | 6
+[C1.03.3](https://atomicglance.github.io/berlin-lines/#reference/C1.03.3) | Unreal comparisons | مقایسهٔ غیرواقعی | 6
+
+### Control complex verb groups · ترتیب فعل‌های چندبخشی
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.04.1](https://atomicglance.github.io/berlin-lines/#reference/C1.04.1) | Double infinitives | مصدر دوگانه | 6
+[C1.04.2](https://atomicglance.github.io/berlin-lines/#reference/C1.04.2) | Auxiliary before two infinitives | جای فعل کمکی در بند وابسته | 6
+[C1.04.3](https://atomicglance.github.io/berlin-lines/#reference/C1.04.3) | Passive with past obligation | الزام گذشته در مجهول | 6
+
+### Shift the focus · تغییر کانون جمله
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.05.1](https://atomicglance.github.io/berlin-lines/#reference/C1.05.1) | Recipient passive | مجهول با bekommen | 6
+[C1.05.2](https://atomicglance.github.io/berlin-lines/#reference/C1.05.2) | Impersonal passive | مجهول بدون فاعل | 6
+[C1.05.3](https://atomicglance.github.io/berlin-lines/#reference/C1.05.3) | Possibility or requirement | امکان یا الزام | 6
+
+### Condense a relative clause · فشرده کردن جملهٔ موصولی
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.06.1](https://atomicglance.github.io/berlin-lines/#reference/C1.06.1) | Extended present participles | صفت فاعلی گسترش‌یافته | 6
+[C1.06.2](https://atomicglance.github.io/berlin-lines/#reference/C1.06.2) | Past participles as modifiers | صفت ساخته‌شده از قسمت سوم فعل | 6
+[C1.06.3](https://atomicglance.github.io/berlin-lines/#reference/C1.06.3) | Attributive obligation | الزام و امکان پیش از اسم | 6
+
+### From clauses to noun phrases · از جمله به گروه اسمی
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.07.1](https://atomicglance.github.io/berlin-lines/#reference/C1.07.1) | Nominalization and agency | اسم‌سازی و عامل عمل | 6
+[C1.07.2](https://atomicglance.github.io/berlin-lines/#reference/C1.07.2) | Keep the governed preposition | حفظ حرف اضافه در اسم‌سازی | 6
+[C1.07.3](https://atomicglance.github.io/berlin-lines/#reference/C1.07.3) | Genitive prepositions in reports | حروف اضافهٔ گنیتیو در گزارش | 6
+
+### Formal verb combinations · ترکیب‌های فعلی رسمی
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.08.1](https://atomicglance.github.io/berlin-lines/#reference/C1.08.1) | Cause or undergo a change | ایجاد تغییر یا تجربهٔ آن | 6
+[C1.08.2](https://atomicglance.github.io/berlin-lines/#reference/C1.08.2) | State or transition | وضعیت یا ورود به آن | 6
+[C1.08.3](https://atomicglance.github.io/berlin-lines/#reference/C1.08.3) | Fixed noun–verb partnerships | هم‌نشینی اسم و فعل | 6
+
+### Link arguments precisely · پیوند دقیق استدلال‌ها
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.09.1](https://atomicglance.github.io/berlin-lines/#reference/C1.09.1) | Adding a supporting reason | افزودن دلیل تکمیلی | 6
+[C1.09.2](https://atomicglance.github.io/berlin-lines/#reference/C1.09.2) | Concession with so and auch | پذیرش یک نکته با وجود مخالفت | 6
+[C1.09.3](https://atomicglance.github.io/berlin-lines/#reference/C1.09.3) | Limiting a claim | محدود کردن دامنهٔ ادعا | 6
+
+### Build complex references · ارجاع در جمله‌های پیچیده
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.10.1](https://atomicglance.github.io/berlin-lines/#reference/C1.10.1) | Relative clauses with prepositions | حروف اضافه در بند موصولی | 6
+[C1.10.2](https://atomicglance.github.io/berlin-lines/#reference/C1.10.2) | Referring to a whole statement | ارجاع به کل گزاره | 6
+[C1.10.3](https://atomicglance.github.io/berlin-lines/#reference/C1.10.3) | Free relatives and case changes | موصول آزاد و تغییر حالت | 6
+
+### Manage information flow · سازمان‌دهی اطلاعات
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.11.1](https://atomicglance.github.io/berlin-lines/#reference/C1.11.1) | Fronting a subordinate clause | آوردن بند وابسته در آغاز | 6
+[C1.11.2](https://atomicglance.github.io/berlin-lines/#reference/C1.11.2) | Anticipatory es and clauses | کاربرد پیش‌نگر es | 6
+[C1.11.3](https://atomicglance.github.io/berlin-lines/#reference/C1.11.3) | Correlates before infinitive clauses | ضمیر قیدی پیش از گروه مصدری | 6
+
+### Edit advanced prose · ویرایش متن پیشرفته
+
+Topic | English | فارسی | Exercises
+---|---|---|---:
+[C1.12.1](https://atomicglance.github.io/berlin-lines/#reference/C1.12.1) | Agreement in apposition | هماهنگی حالت در بدل | 6
+[C1.12.2](https://atomicglance.github.io/berlin-lines/#reference/C1.12.2) | Proportional comparisons | مقایسهٔ تناسبی | 6
+[C1.12.3](https://atomicglance.github.io/berlin-lines/#reference/C1.12.3) | Substitution and omission | جایگزینی و حذف | 6
