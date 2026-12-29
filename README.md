@@ -1,8 +1,10 @@
 <div dir="rtl">
 
-# خطوط برلین | Berlin Lines
+# خطوط برلین | تمرین گرامر آلمانی از A1 تا B2
 
-**[شروع تمرین به فارسی](https://atomicglance.github.io/berlin-lines/?lang=fa)** · [۳۰ درس منتخب](https://atomicglance.github.io/berlin-lines/?lang=fa#study) · [دانلود نسخهٔ آفلاین](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html)
+**خطوط برلین یه دفتر تمرین تعاملی برای گرامر آلمانیه.** توی ۱۳۸ مبحث، از انتخاب آرتیکل تا جای فعل توی جمله‌های پیچیده، با مثال و تصویر تمرین می‌کنی. توضیح‌ها رو می‌تونی به فارسی یا انگلیسی بخونی.
+
+**[شروع تمرین گرامر به فارسی](https://atomicglance.github.io/berlin-lines/?lang=fa)** · [۳۰ درس منتخب](https://atomicglance.github.io/berlin-lines/?lang=fa#study) · [دانلود نسخهٔ آفلاین](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html)
 
 تا حالا شده وسط حرف زدن به آلمانی مکث کنی و از خودت بپرسی «اینجا باید بگم *im Park* یا *in den Park*؟»
 
@@ -18,14 +20,14 @@
 
 در هر دو جمله در حال حرکتی. فرقش اینه که توی اولی پارک مقصدته و توی دومی از قبل توی پارکی. [اینجا می‌تونی فرقشون رو ببینی و خودت امتحان کنی.](https://atomicglance.github.io/berlin-lines/?lang=fa#cases)
 
-خطوط برلین رو برای همین مکث‌های وسط جمله ساختم. اینجا می‌تونی از A1 تا B2 دستور زبان آلمانی رو با مثال و تصویر تمرین کنی. توضیح‌ها فارسی یا انگلیسی‌ان و جمله‌هایی که می‌سازی آلمانی می‌مونن.
+خطوط برلین رو برای همین مکث‌های وسط جمله ساختم. اگه بین دو گزینه شک داشتی، می‌تونی دلیل جواب رو بخونی و همون نکته رو توی یه جملهٔ دیگه امتحان کنی.
 
 ![صفحهٔ فارسی خطوط برلین با قطار زرد و نقشهٔ چهار سطح دوره](preview-fa.png)
 
 ## از کجا شروع کنم؟
 
 - **تازه شروع کردی؟** روی نقشه ایستگاه اول خط A1 رو بزن. اولین تمرین دربارهٔ معرفی خودته.
-- **قبلاً آلمانی خوندی؟** «تعیین سطح» رو امتحان کن تا برای شروع یه پیشنهاد بگیری. نتیجه‌اش فقط راهنمای تمرینه.
+- **قبلاً آلمانی خوندی؟** با «تعیین سطح» ببین کدوم مباحث گرامری رو بهتره اول تمرین کنی.
 - **چند دقیقه وقت داری؟** از [منتخب‌ها](https://atomicglance.github.io/berlin-lines/?lang=fa#study) سطح خودت رو انتخاب کن. مثلاً یاد بگیر چطور یه آگهی اجاره رو بخونی یا دعوتی رو مؤدبانه رد کنی.
 - **برای آزمون آماده می‌شی؟** توی [آزمون‌ها](https://atomicglance.github.io/berlin-lines/?lang=fa#exams) هشت تمرین کوتاه و غیررسمی هست. برای خواندن و شنیدن نمره می‌گیری. برای نوشتن و صحبت کردن می‌تونی جوابت رو با نمونه مقایسه کنی.
 
@@ -47,11 +49,11 @@
 
 ---
 
-## English
+## Berlin Lines | German grammar practice from A1 to B2
 
 [Open Berlin Lines in English](https://atomicglance.github.io/berlin-lines/?lang=en) · [Study Picks](https://atomicglance.github.io/berlin-lines/?lang=en#study) · [Download the offline workbook](https://github.com/AtomicGlance/berlin-lines/raw/refs/heads/main/index.html)
 
-Berlin Lines is a German grammar workbook for Persian and English speakers. Follow the A1–B2 map, try the placement test, or start with a single question like [why a bike ride can take either the accusative or the dative](https://atomicglance.github.io/berlin-lines/?lang=en#cases).
+Berlin Lines is an interactive workbook covering **138 German grammar topics**, from articles and cases to word order in complex sentences. Explanations are available in Persian and English. Follow the course map, try the grammar placement test, or start with a single question like [why a bike ride can take either the accusative or the dative](https://atomicglance.github.io/berlin-lines/?lang=en#cases).
 
 Switch languages with **Alt + L**. Progress stays in your browser. Use **Progress** to back up the main course before changing devices. Exam drafts and separate practice activities stay local. The writing checker uses local rules and can miss valid alternatives.
 
